@@ -178,3 +178,48 @@ sources:
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cloud-wave-guardrails/assumptions.yaml"
+  - id: vault-handbook
+    title: "Security Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.0.0"
+  - id: vault-handbook-4-6
+    title: "Security Architecture Handbook, Section 4.6: Quantifying ransomware risk for store operations"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch04-security-risk-engineering.qmd"
+  - id: vault-handbook-21-1
+    title: "Security Architecture Handbook, Section 21.1: Assume breach and blast radius"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-handbook-21-2
+    title: "Security Architecture Handbook, Section 21.2: Cyber recovery: immutable backups, vaults and clean rooms"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-handbook-21-3
+    title: "Security Architecture Handbook, Section 21.3: Ransomware-resilient design"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-handbook-21-4
+    title: "Security Architecture Handbook, Section 21.4: Minimum viable company"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-handbook-21-5
+    title: "Security Architecture Handbook, Section 21.5: Testing resilience"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-handbook-21-6
+    title: "Security Architecture Handbook, Section 21.6: A cyber recovery vault for important business services"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: vault-assumptions
+    title: "Cyber recovery vault case: illustrative assumptions (cases/cyber-recovery-vault/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cyber-recovery-vault/assumptions.yaml"

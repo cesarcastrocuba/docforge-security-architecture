@@ -1,0 +1,147 @@
+---
+title: Cyber recovery vault for important business services
+summary: The retailer builds a vault and clean room that can restore its minimum viable company within 24 hours after a destructive attack on central systems, using the risk quantification that already decided its store ransomware investment.
+source:
+  title: Security Architecture Handbook (release v1.0.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
+  section: "21.6"
+---
+# Cyber recovery vault for important business services
+
+This is the brief the security architecture team works from. Facts marked
+*(handbook 21.6)* or similar come from the section of the *Security Architecture
+Handbook* named in brackets; figures marked *(assumed)* are illustrative and listed
+in `assumptions.yaml`.
+
+## 1. Enterprise and background
+
+Quillmere Retail Group's analysis of ransomware in stores showed it to be the largest
+contributor to the retailer's expected cyber loss. The risk committee approved the
+option that cut the modelled 90th-percentile annual loss from about 21 million to
+about 5 million euros: supplier access through the zero trust gateway, tiering of store
+servers, a separate identity domain for backup administration and isolated, immutable
+store backups *(handbook 4.6)*. Quarterly tests now restore a sample store's back-office
+systems in 1 hour 40 minutes *(handbook 4.6)*.
+
+With the stores addressed, the risk committee asks how the central systems would
+recover from a destructive attack *(handbook 21.6)*. The board has defined the
+minimum viable company: stores trading with cards and cash, online ordering for the
+core range with home delivery, replenishment from the two largest distribution
+centres, customer refunds in stores, and payment of suppliers and staff, with a
+severe-scenario objective of 24 hours to restore it *(handbook 21.4)*.
+
+## 2. Business context and drivers
+
+- **A board objective that cannot be met.** A recovery exercise estimated about five
+  days to rebuild workforce identity, PKI, the secrets manager, the order platform and
+  the payment integration after a full compromise *(handbook 21.6)*.
+- **Regulation.** The operational resilience regulation applies from 1 January 2026
+  and expects tested recovery within impact tolerances, as the enterprise
+  architecture cases' resilience plan describes *(assumed)*.
+- **Insurance and ransom.** The board will not pay a ransom except under conditions
+  the crisis committee sets with legal advice; recovery must not depend on paying
+  *(handbook 21.3)*.
+
+## 3. Current state
+
+| Area | Central systems today |
+| --- | --- |
+| Backups | Cloud backups with compliance-mode retention locks for 35 days *(handbook 21.2)* |
+| Replication | Second region receives every write, including any encryption *(handbook 21.6)* |
+| Administration | Some backup policies administered through the cloud organization that production administrators can reach *(handbook 21.6)* |
+| Keys | Keys for the order database and the customer data product only in the production key service *(handbook 21.6)* |
+| Dependencies | Every important service depends on workforce identity, PKI and the secrets manager *(handbook 21.2)* |
+| Recovery estimate | About five days for the central systems of the minimum viable company *(handbook 21.6)* |
+
+## 4. The problem
+
+*How can the retailer restore the central systems of its minimum viable company within
+24 hours when the attacker may control production identity, the cloud organization
+and the keys, without duplicating the whole estate?*
+
+## 5. Objectives and success measures
+
+| Objective | Measure | Target |
+| --- | --- | --- |
+| Recover in time | Central systems of the minimum viable company restored in a full exercise using only vault assets | within 24 hours *(handbook 21.4)* |
+| Copies out of reach | Minimum viable company data copied daily into storage that production administrators cannot reach | all of it *(handbook 21.6)* |
+| Keys with the copies | Keys needed to decrypt the copies held in escrow in the vault | every one *(handbook 21.6)* |
+| Practised | Full exercises a year | two *(handbook 21.6)* |
+
+## 6. Scope
+
+In scope: the vault's cloud organization and identity, the copies, the escrowed keys,
+the clean room, the recovery sequence for central systems and its exercises. Out of
+scope: store back-office recovery, already in place *(handbook 4.6)*, and the
+operational resilience plan for all six important business services, which the
+enterprise architecture cases hold.
+
+## 7. Stakeholders
+
+| Stakeholder | Interest |
+| --- | --- |
+| Risk committee | Sponsor; asked the question and approves the investment |
+| Chief information security officer | Owns the vault and its custodians |
+| Head of infrastructure | Runs the recovery and the exercises |
+| Chief financial officer | Cost; finance and payroll exports in scope |
+| Business owners of the minimum viable company | Degraded operations while central systems recover |
+| Cyber insurer | Evidence of tested recovery |
+
+## 8. Requirements
+
+1. Justify the investment against its alternatives, quantified in the same terms as
+   the store decision.
+2. State the recovery plan for the minimum viable company's central systems: tolerances,
+   sequence, roles and test results.
+3. Plan the full exercise that proves the 24-hour objective, including what the first
+   exercise found.
+
+## 9. Constraints
+
+- The vault must not share identity, administration or keys with production
+  *(handbook 21.2)*.
+- The vault's scope must follow the minimum viable company, not the whole estate
+  *(handbook 21.6)*.
+
+## 10. Assumptions and open questions
+
+Dates, the cash flows and loss estimates of the business case, the exercise's injects
+and objectives, and the recovery plan's per-service objectives are illustrative;
+`assumptions.yaml` lists them.
+
+## 11. What is asked of the architects
+
+1. A **business case** for the vault.
+2. A **cyber recovery plan** for the minimum viable company's central systems.
+3. An **exercise plan** for the second full exercise.
+4. A **presentation** of the results for the risk committee.
+
+## How the documents answer the brief
+
+| Document | Answers |
+| --- | --- |
+| [Business case](business-case/draft.md) | Requirement 1 |
+| [Cyber recovery plan](bcdr/draft.md) | Requirement 2 |
+| [Exercise plan](exercise-plan/draft.md) | Requirement 3 |
+| [Presentation](deck/draft.md) | The results for the risk committee |
+
+## Trade-offs accepted
+
+The vault costs about 1.9 million euros to build and about 420,000 euros a year to run,
+and its scope must be kept current whenever an important service gains a dependency
+*(handbook 21.6)*.
+
+## What happened
+
+The first full exercise stopped for about nine hours at the data step: the order
+database copies were encrypted under a key that had been created after the vault's scope
+was set and was never escrowed. In the second full exercise the team restored the
+minimum viable company's central systems in about 22 hours using only vault assets,
+with online ordering taking its first orders at hour 20 *(handbook 21.6)*.
+
+## Provenance
+
+The cyber recovery vault is not the immutable backup vault of the store systems in the
+enterprise architecture cases. The figures come from Sections 4.6 and 21.2 to 21.6 of the *Security Architecture
+Handbook* v1.0.0. The important business services and the store recovery domain are
+those of the enterprise architecture cases' operational resilience case.

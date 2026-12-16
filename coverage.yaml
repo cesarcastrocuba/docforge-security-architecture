@@ -7,6 +7,6 @@
 # cesarcastrocuba/docforge-detection-response) cover the operational types; each
 # entry leaves this list when a case here uses it.
 pending:
-  document_types: [detection-spec, ir-playbook, exercise-plan, incident-report, disclosure-policy]
+  document_types: [detection-spec, ir-playbook, incident-report, disclosure-policy]
   diagram_types: [units]
   styles: [outline]

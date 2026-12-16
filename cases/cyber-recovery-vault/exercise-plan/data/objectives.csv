@@ -1,0 +1,8 @@
+id,objective,capability,criteria
+O-1,Declare a destructive attack on central systems and move the response to the out-of-band tenant within one hour,Incident management,Declaration and first out-of-band call recorded by the controller within 60 minutes of the first inject
+O-2,Deploy the clean room and choose a recovery point with forensics before any restore,Cyber recovery,Clean room deployed with two custodian approvals; recovery point recorded with the retainer's reasoning
+O-3,Restore directory and identity provider from vault material only,Identity recovery,Administrators sign in to the clean room's identity provider; no production credential or system used
+O-4,Decrypt every in-scope copy with escrowed keys,Key management,The customer data product and the order database restore with keys from the vault's HSM partition; no simulated access to production keys
+O-5,Restore the central systems of the minimum viable company within 24 hours,Recovery sequencing,First online order accepted and supplier payment run started within 24 hours of declaration
+O-6,Run degraded operations while central systems are down,Business continuity,Stores trade on the last price file; replenishment from the two largest distribution centres follows the manual list
+O-7,Keep the crisis committee's decisions and communication on record,Crisis management,Decisions on ransom position and external statements logged with owner and time
