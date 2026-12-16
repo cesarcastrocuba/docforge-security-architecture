@@ -54,16 +54,16 @@ id: fig-dfd
 orientation: landscape
 title: Payment page data flow
 elements:
-  - {id: customer, kind: external, label: Customer, at: [0, 0]}
-  - {id: page, kind: process, label: 1. Payment page, at: [0, 1]}
-  - {id: fields, kind: process, label: 4. Hosted fields (provider), at: [0, 2]}
-  - {id: acs, kind: external, label: Issuer 3-D Secure, at: [0, 3]}
+  - {id: customer, kind: external, label: Customer, at: [0, 1]}
+  - {id: page, kind: process, label: 1. Payment page, at: [1, 1]}
+  - {id: fields, kind: process, label: 4. Hosted fields (provider), at: [1, 2]}
+  - {id: acs, kind: external, label: Issuer 3-D Secure, at: [1, 3]}
   - {id: thirdparty, kind: external, label: Third-party scripts, at: [1, 0]}
-  - {id: bff, kind: process, label: 2. Checkout BFF, at: [1, 1]}
-  - {id: reports, kind: store, label: D1 CSP reports, at: [1, 2]}
-  - {id: soc, kind: external, label: Security operations, at: [1, 3]}
-  - {id: inventory, kind: store, label: D2 Script inventory, at: [2, 1]}
-  - {id: monitor, kind: process, label: 3. Synthetic browser, at: [2, 2]}
+  - {id: bff, kind: process, label: 2. Checkout BFF, at: [2, 1]}
+  - {id: reports, kind: store, label: D1 CSP reports, at: [2, 2]}
+  - {id: soc, kind: external, label: Security operations, at: [2, 3]}
+  - {id: inventory, kind: store, label: D2 Script inventory, at: [3, 1]}
+  - {id: monitor, kind: process, label: 3. Synthetic browser, at: [3, 2]}
 boundaries:
   - {id: platform, label: Checkout platform, contains: [bff, reports, inventory, monitor]}
 relations:
