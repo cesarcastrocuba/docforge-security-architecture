@@ -197,10 +197,10 @@ The availability target and gateway protections are this case's assumptions. A r
 Kicker: Targets we will report against
 # Five targets decide whether the rollout worked
 
-- Store sessions tied to a named person and a known device: 100%
+- Sessions tied to a named person and known device: 100%
 - Broad store-network rules: from 46 to ten or fewer
 - Access decisions taken with device posture: from none to 95% or more
-- Revoked sessions end within 5 minutes for money, 60 for sales and stock
+- Revoked sessions end: 5 minutes for money, 60 for sales
 - Shift sign-in: under the 10 seconds store operations set
 
 Source: [@zt-handbook, Section 10.6]
@@ -223,8 +223,8 @@ Kicker: What we ask you to approve
 - Outage test in every store before go-live
 
 ## Releases
-- 140 access scenarios before each release
-- Staged: one store, one region, the estate
+- 140 access scenarios per release
+- One store, one region, the estate
 
 Source: [@zt-handbook, Section 10.6]
 
