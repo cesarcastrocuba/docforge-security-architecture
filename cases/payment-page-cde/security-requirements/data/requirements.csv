@@ -2,10 +2,10 @@ id,asvs,requirement,level,status,verification,evidence,owner
 PP-01,V3.4.3,The payment page sends a Content-Security-Policy with a fresh nonce per response and object-src 'none' and base-uri 'none',2,met,test,CSP header test in the checkout pipeline; enforced after four weeks in report-only mode,Checkout team
 PP-02,V3.4.7,The CSP names a reporting endpoint and the reports reach security operations,3,met,inspection,CSP report collector dashboard and alert rule,Security operations
 PP-03,V3.4.6,The payment page sets frame-ancestors so that no other site can embed it,2,met,test,Header test in the checkout pipeline,Checkout team
-PP-04,V3.6.1,Externally hosted scripts are versioned and checked with Subresource Integrity or have a documented decision,3,partial,review,SRI on first-party bundles; pinned versions for suppliers that allow it; decisions recorded for the provider's 3-D Secure and fraud scripts,Security architecture
+PP-04,V3.6.1,Externally hosted scripts are pinned to reviewed versions with Subresource Integrity or have a documented decision in the inventory,3,met,review,Pinned versions with SRI for suppliers that allow it; decisions recorded for the provider 3-D Secure and fraud scripts with hash comparison every 15 minutes,Security architecture
 PP-05,V15.1.2,The payment page has an inventory of every script with its owner purpose and approval,2,met,inspection,Script inventory; additions only through a design authority change,Design authority
 PP-06,V14.2.3,No customer or order data from the payment page is sent to analytics or advertising trackers,2,met,test,No tag manager on the page; connect-src allowlist; synthetic browser baseline,Checkout team
-PP-07,V13.2.4,The page may connect only to an allowlist of origins: the checkout platform the provider and the 3-D Secure sources,2,met,test,CSP connect-src and frame-src tested against the provider's documented configuration,Checkout team
+PP-07,V13.2.4,The page may connect only to the checkout platform and the provider API and the fraud supplier collector; it may frame only the provider and the 3-D Secure sources,2,met,test,CSP connect-src and frame-src tested against the provider's documented configuration,Checkout team
 PP-08,V3.5.5,Payment page scripts discard postMessage messages from untrusted origins or with invalid syntax,2,met,test,Unit tests of the message handlers in the checkout bundle,Checkout team
 PP-09,V3.4.1,Every response sends HSTS for at least one year including subdomains,2,met,inspection,Edge configuration scan,Platform team
 PP-10,V12.2.1,The page and every call it makes use TLS with no fallback to plain HTTP,1,met,inspection,Edge configuration scan,Platform team
@@ -15,5 +15,6 @@ PP-13,V14.2.1,No personal data or token appears in a payment page URL or query s
 PP-14,V16.3.3,Attempts to load an unapproved script or connect to an unapproved origin are logged as security events,2,met,inspection,CSP reports and synthetic browser differences forwarded to security operations,Security operations
 PP-15,V16.4.3,Change detection results and CSP reports are sent to a system separate from the checkout platform,2,met,inspection,Forwarding to the security operations platform,Security operations
 PP-16,V15.2.1,Scripts on the payment page are within the documented update time frames,1,partial,inspection,Pinned scripts reviewed quarterly; two pinned supplier versions overdue at the review,Security architecture
-PP-17,V3.7.1,The payment page uses only supported client-side technologies,2,met,review,Front-end architecture review,Checkout team
+PP-17,V14.3.2,The payment page is sent with Cache-Control no-store so no cache keeps a copy with its nonce,2,met,test,Header test in the checkout pipeline,Checkout team
 PP-18,V16.5.3,If the fraud script or consent manager fails to load the payment fails safe and does not skip the provider's checks,2,met,test,Synthetic tests with each script blocked,Checkout team
+PP-19,V3.4.3,The CSP limits form-action to the page and the provider's documented 3-D Secure sources,2,met,test,CSP header test; directive ran in report-only mode before enforcement,Checkout team

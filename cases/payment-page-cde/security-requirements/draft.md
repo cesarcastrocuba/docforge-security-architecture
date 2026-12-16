@@ -47,19 +47,19 @@ Card entry, tokenization and the 3-D Secure flow belong to the payment provider,
 
 ## How the set was chosen {#sec-selection}
 
-The team started from every ASVS 5.0.0 level 2 requirement that applies to a browser page, removed those already met by the checkout platform's shared components for all pages (authentication, session management and server-side input handling are inherited from the platform's service template), and kept those whose failure would let a script read, overlay or redirect card entry, or would leave the PCI DSS evidence incomplete. That left 18 requirements in five areas:
+The team started from every ASVS 5.0.0 level 2 requirement that applies to a browser page, removed those already met by the checkout platform's shared components for all pages (authentication, session management and server-side input handling are inherited from the platform's service template), and kept those whose failure would let a script read, overlay or redirect card entry, or would leave the PCI DSS evidence incomplete. That left 19 requirements in five areas:
 
 | Area | Requirements | Answers threats | PCI DSS |
 | :--- | :--- | :--- | :--- |
-| Scripts allowed on the page | PP-01, PP-04, PP-05, PP-16, PP-17 | T-01, T-03, T-05, T-07 | 6.4.3 |
-| Where the page may send data or be framed | PP-03, PP-06, PP-07, PP-08 | T-02, T-04, T-10 | 6.4.3 |
+| Scripts allowed on the page | PP-01, PP-04, PP-05, PP-16, PP-17 | T-01, T-03, T-05, T-07, T-11 | 6.4.3 |
+| Where the page may send data or be framed | PP-03, PP-06, PP-07, PP-08, PP-19 | T-02, T-04, T-10, T-12 | 6.4.3 |
 | Transport and browser state | PP-09, PP-10, PP-11, PP-12, PP-13 | T-04 | — |
 | Detection and evidence | PP-02, PP-14, PP-15 | T-08, T-09 | 11.6.1, 10.4 |
 | Failing safely | PP-18 | T-06 | — |
 
 : Requirement areas, threats and obligations {#tbl-areas}
 
-The threat ids refer to the threat model of the same page; the PCI DSS column names the requirement whose evidence the area produces. The mapping to PCI DSS is the case's own reading [@pay-assumptions].
+The threat ids refer to the threat model of the same page. T-13, a fake payment page reached from an earlier checkout page, is answered on those pages and not here; the PCI DSS column names the requirement whose evidence the area produces. The mapping to PCI DSS is the case's own reading [@pay-assumptions].
 
 # Target Level {#sec-target_level}
 
@@ -75,15 +75,15 @@ The page handles payments and personal data, so it targets ASVS level 2. Two lev
 
 <!-- requirements-gaps -->
 
-Two requirements are partial, and both concern supplier scripts rather than Quillmere's own code.
+One requirement is partial, and it concerns supplier scripts rather than Quillmere's own code.
 
-PP-04 stays partial by design: the payment provider's 3-D Secure scripts and the fraud fingerprinting script are served by their suppliers without fixed versions. The decision for each is recorded in the script inventory, as ASVS allows, and the synthetic browser compares their hashes with the baseline every 15 minutes [@pay-handbook-17-6]. PP-16 closes when the two overdue supplier versions are reviewed; the owner reports at the next design authority [@pay-assumptions]. The review of a new supplier version is not a formality: the reviewer reads the change log, loads the version in the synthetic browser against the full CSP, runs the 3-D Secure challenge tests and only then updates the pinned version and its hash in the inventory. An overdue review is therefore a security debt with an owner and a date, not a reason to unpin.
+PP-04 is met although two scripts cannot be pinned: the payment provider's 3-D Secure scripts and the fraud fingerprinting script are served by their suppliers without fixed versions. ASVS accepts a documented decision for such scripts; the decision for each is recorded in the script inventory, and the synthetic browser compares their hashes with the baseline every 15 minutes [@pay-handbook-17-6]. The threat model carries the remaining risk as T-03. PP-16 closes when the two overdue supplier versions are reviewed; the owner reports at the next design authority [@pay-assumptions]. The review of a new supplier version is not a formality: the reviewer reads the change log, loads the version in the synthetic browser against the full CSP, runs the 3-D Secure challenge tests and only then updates the pinned version and its hash in the inventory. An overdue review is therefore a security debt with an owner and a date, not a reason to unpin.
 
 No requirement is not-met. The version 1.0 set had three: the CSP reporting endpoint (PP-02), frame-ancestors (PP-03) and the browser-storage check (PP-12). All three were closed during the four weeks of report-only mode, before enforcement.
 
 # Verification {#sec-verification}
 
-"Test" means an automated test in the checkout pipeline or a synthetic browser check; "inspection" a recurring scan or dashboard; "review" a reviewed pull request or design review. Ten of the 18 requirements are verified by tests that run on every release, so a release that breaks one of them does not reach customers.
+"Test" means an automated test in the checkout pipeline or a synthetic browser check; "inspection" a recurring scan or dashboard; "review" a reviewed pull request or design review. Eight of the 19 requirements are verified by tests in the release pipeline, so a release that breaks one of them does not reach customers; two more (PP-12, PP-18) are verified by the synthetic browser.
 
 The synthetic browser carries most of the run-time verification. Every 15 minutes it loads the page, compares the scripts and their hashes, the headers and the frames with the approved baseline, and completes a test payment that checks browser storage (PP-12) [@pay-handbook-17-6]. After the 3-D Secure failure two weeks after enforcement, it also runs challenge flows with test cards from several issuers, and a payment with each optional script blocked (PP-18). Evidence for PCI DSS requirements 6.4.3 and 11.6.1 is drawn from PP-01, PP-02, PP-04, PP-05 and PP-14 and lands in the common control framework's evidence store, so the assessor, the ISO/IEC 27001 auditor and the NIS2 questionnaire read the same records [@pay-handbook-5-6].
 

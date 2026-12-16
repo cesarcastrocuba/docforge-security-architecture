@@ -16,8 +16,8 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group, the retailer of the architecture cases, takes card payments
-in its stores on about 1,600 payment terminals and online through a payment
-provider's hosted fields *(handbook 11.6, Appendix A.6)*. In the year that started
+in its stores on about 1,600 payment terminals *(handbook 11.6)* and online through a payment
+provider's hosted fields *(handbook 17.6)*. In the year that started
 its security programme it found a card-skimming script on a marketing page
 *(handbook Appendix A.1)*. Card data is tokenized at the provider, which keeps the
 order services out of most of the PCI DSS scope *(handbook 11.6)*.

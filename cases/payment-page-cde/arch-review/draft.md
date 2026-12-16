@@ -8,11 +8,11 @@ reviewers:
   - "Lead reviewer (security architect)"
   - "Network architect"
   - "Payments lead"
-  - "Internal audit"
+  - "Internal audit (observer)"
 scope: "Terminal and terminal management segments in all stores, the site template in the 40 acquired stores, the payment page and the monitoring and evidence of the cardholder data environment"
 method: "lightweight"
 language: "en"
-date: "2025-01-31"
+date: "2025-11-07"
 data:
   findings: "data/findings.csv"
 document_control:
@@ -29,7 +29,7 @@ document_control:
       author: "Lead reviewer"
       changes: "Review of the design before the assessment: five findings"
     - version: "1.1.0"
-      date: "2025-10-03"
+      date: "2025-11-07"
       author: "Lead reviewer"
       changes: "Two findings the review missed: AR-06 from the assessor, AR-07 from the semi-annual segmentation test; review method changed"
 ---
@@ -40,7 +40,7 @@ Quillmere's cardholder data environment is small by design: card data is tokeniz
 
 **Verdict at version 1.0: ready for the assessment once AR-01 to AR-04 close.** All five findings of version 1.0 closed before the assessment. Version 1.1 records two high findings the review did not find: the assessor rejected the log review evidence because collection excluded the terminal management segment (AR-06) [@pay-handbook-5-6], and the next segmentation test found an unmanaged device on a terminal port (AR-07) [@pay-handbook-11-6]. Both had the same cause: the review compared designs, not the scope that controls and evidence actually covered. Version 1.1 changes the method so that the next review would have found both.
 
-| Question | Answer |
+| Question | Answer at version 1.1 |
 | :--- | :--- |
 | Can a device on another segment reach a terminal? | No path in the segmentation tests of 40 acquired and 20 sampled original stores [@pay-handbook-11-6] |
 | Can anything on the store network read card data? | No: P2PE encrypts card data from the terminal to the provider [@pay-handbook-11-6] |
@@ -52,7 +52,7 @@ Quillmere's cardholder data environment is small by design: card data is tokeniz
 
 # Scope and Method {#sec-scope_and_method}
 
-A lightweight review by a panel of four, over two days, against the PCI DSS v4.0.1 requirements in scope and the review checklists of the *Security Architecture Handbook* for network and application security. Severities, dates and participants are illustrative [@pay-assumptions].
+A lightweight review by a panel of three, with internal audit as an observer so that its later independent audit is not compromised, over two days, against the PCI DSS v4.0.1 requirements in scope and the review checklists of the *Security Architecture Handbook* for network and application security. Severities, dates and participants are illustrative [@pay-assumptions].
 
 The panel used the review checklists as its questions: is the regulated environment segmented, tested at the required frequency and monitored for drift [@pay-handbook-11-6]; do payment pages run a minimal, inventoried set of scripts under a strict, nonce-based CSP with change detection [@pay-handbook-17-6]; and are mappings to obligations reviewed for scope, strength and evidence [@pay-handbook-5-6]. Each finding is rated by its effect on the assessment: high blocks it, medium weakens the evidence, low is an improvement.
 
@@ -103,7 +103,7 @@ elements:
   - {id: tms, kind: container, label: "Terminal management segment", technology: "Central", description: "Manages every terminal", at: [0, 1]}
   - {id: logs, kind: container, label: "Central log platform", technology: "Collection rules per segment", description: "Evidence for log review", at: [0, 2]}
   - {id: terminals, kind: container, label: "Terminal segment", technology: "P2PE terminals", description: "Card data encrypted at the terminal", at: [1, 1]}
-  - {id: gateway, kind: container, label: "Enclave gateway", technology: "Allowed flows", description: "Terminal traffic only to the provider", at: [1, 2]}
+  - {id: gateway, kind: container, label: "Enclave gateway", technology: "Allowed flows", description: "Terminal traffic only to provider and management", at: [1, 2]}
   - {id: nac, kind: container, label: "Network access control", technology: "Device certificates", description: "Admits devices per port", at: [1, 0]}
   - {id: other, kind: container, label: "Other store segments", technology: "Tills, PCs, cameras, guest Wi-Fi", description: "No route to terminals", at: [1, 3]}
   - {id: provider, kind: system, external: true, label: "Payment provider", description: "P2PE decryption, tokenization", at: [0, 3]}
@@ -126,7 +126,7 @@ relations:
 ## Finding details {#sec-finding-details}
 
 - **AR-01 (high).** Two supplier scripts on the payment page, the provider's 3-D Secure scripts and fraud fingerprinting, cannot be pinned. The design accepted this but recorded no decision, which leaves requirement 6.4.3's integrity assurance unevidenced for those scripts. Closed by a recorded decision per script and hash comparison in the synthetic browser [@pay-handbook-17-6].
-- **AR-02 (medium).** The CSP had been tested against the page's own scripts, not against a 3-D Secure challenge from an issuer. The panel asked for synthetic challenge flows before enforcement. They were planned, but did not cover the issuer whose frame failed two weeks after enforcement; the threat model records that failure as T-06 [@pay-handbook-17-6].
+- **AR-02 (medium).** The CSP had been tested against the page's own scripts, not against a 3-D Secure challenge. The panel asked for one challenge run with the provider's test cards before enforcement, and it passed. It did not reveal that one issuer framed its challenge from a domain outside the policy: two weeks after enforcement, about 1.5% of card payments failed for two hours [@pay-handbook-17-6]. The finding was right and its recommendation too narrow; the response after the failure (frame sources from the provider's documented configuration, challenge tests with test cards from several issuers, report-only periods for every new or tightened directive) is recorded in the threat model as T-06.
 - **AR-03 (medium).** The test plan covered only the acquired stores. An assessor samples the whole environment, so the panel added 20 original stores.
 - **AR-04 (medium).** Terminals in acquired stores were still managed from the store, which would have kept the store's back-office segment in scope. Closed by moving management to the central segment [@pay-handbook-11-6].
 - **AR-05 (low).** CSP reports reached security operations one by one; a noisy page would have buried a real violation.

@@ -116,21 +116,20 @@ This answers PCI DSS requirements 6.4.3 and 11.6.1, mandatory from 31 March 2025
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: What a skimmer would need
-# A script on the page and a way out: we close both
+# A script, a fake form and a way out: we answer all three
 
 ```diagram
 type: attack-tree
 id: fig-deck-skim
 title: "Capture card details on the payment page"
-alt: "Attack tree. To capture card details an attacker needs both a script on the payment page and a way to get the data out. A script can arrive through the tag manager, removed from the page, or through a changed supplier script, answered by pinning and a hash check every 15 minutes. Data can leave through a connection to a collection domain, blocked by the CSP allowlist, or through a fake form over the provider's fields, caught by the baseline comparison."
+alt: "Attack tree. To capture card details an attacker needs all three: a script on the payment page, a way to capture what the customer types and a way to get the data out. A script can arrive through the tag manager, removed from the page, or through a changed supplier script, answered by a hash check every 15 minutes. The hosted fields cannot be read across origins, so the script must draw a fake form over them, caught by the baseline comparison. The data then has to reach a collection domain, blocked by the CSP allowlist."
 nodes:
   - {id: goal, label: Capture card details on the payment page, gate: and}
   - {id: run, label: Run a script on the page, parent: goal}
   - {id: tag, label: Add a tag through the tag manager, parent: run, feasibility: low, mitigations: [No tag manager on the page]}
-  - {id: supplier, label: Change a supplier script, parent: run, feasibility: medium, mitigations: [Pinning and hash check]}
-  - {id: out, label: Get the data out, parent: goal}
-  - {id: connect, label: Send data to a collection domain, parent: out, feasibility: low, mitigations: [CSP connect allowlist]}
-  - {id: overlay, label: Draw a fake form over the fields, parent: out, feasibility: medium, mitigations: [Baseline compared every 15 min]}
+  - {id: supplier, label: Change a supplier script, parent: run, feasibility: medium, mitigations: [Hash check every 15 min]}
+  - {id: overlay, label: Draw a fake form over the fields, parent: goal, feasibility: medium, mitigations: [Baseline compared every 15 min]}
+  - {id: connect, label: Send data to a collection domain, parent: goal, feasibility: low, mitigations: [CSP connect allowlist]}
 ```
 
 Source: [@pay-handbook, Section 17.6]
@@ -146,17 +145,17 @@ Kicker: What could go wrong in the change itself
 
 ## Blocking real payments
 - CSP report-only for four weeks
-- Watch payment failures by issuer
+- Policy rolled back in one release
 
 ## Supplier scripts we cannot pin
 - A recorded decision per script
 - Hash compared every 15 minutes
 
-## Evidence that misses scope
+## Evidence the assessor rejects
 - One common control set
-- Evidence filtered by the CDE inventory
+- Each PCI DSS mapping reviewed
 
-Source: [@pay-handbook, Section 5.6]
+Source: [@pay-handbook, Section 17.6]
 
 Note:
 The page change is planned for about three months and the store programme for about seven; both finish before the assessment with time for the segmentation tests. Requests for evidence move to the common control set, which already serves ISO 27001 and NIS2.
@@ -175,10 +174,10 @@ Kicker: Targets we will report against
 - Conversion on the payment step: no measurable change
 - Requirements 6.4.3 and 11.6.1: in place with automated evidence
 
-Source: [@pay-handbook, Section 11.6]
+Source: [@pay-handbook, Section 17.6]
 
 Note:
-The script, detection and conversion targets come from the payment page design in handbook Section 17.6. We report against them to this group monthly until the assessment.
+The scope and segmentation targets come from the store design in handbook Section 11.6. We report against them to this group monthly until the assessment.
 
 ---
 
