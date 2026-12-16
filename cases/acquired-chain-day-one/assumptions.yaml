@@ -1,0 +1,34 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: acquired-chain-day-one
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group and Vantmoor Stores, closing on 1 November 2024, as in the enterprise architecture acquisition case"
+    used_in: [case, gap-analysis, roadmap]
+    why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the companies unnamed."
+    status: proposed
+  - id: control-statuses
+    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; exclusions of A.8.4 and A.8.28"
+    used_in: [control-matrix]
+    why: "The handbook gives the Day-1 controls and the gap counts, not a Statement of Applicability."
+    status: proposed
+  - id: gap-blocks
+    value: "the names and results of the 18 critical standards, the building blocks of the gap analysis, the bridging controls named as endpoint detection, log collection and the connection zone, and the work package for each gap"
+    used_in: [gap-analysis, roadmap]
+    why: "The handbook gives 18 standards, 11 gaps and 3 bridging controls without listing them."
+    status: proposed
+  - id: work-package-dates
+    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria"
+    used_in: [roadmap]
+    why: "The handbook gives durations of the related programmes, not one security roadmap."
+    status: proposed
+  - id: day3-times
+    value: "the times between the Day-3 reset, the failed nightly job, opening and the tracing of the failure"
+    used_in: [roadmap]
+    why: "The handbook gives the Day-3 failure and its four hours of manual discounts, not the hour-by-hour sequence."
+    status: proposed
+  - id: document-dates
+    value: "deck 2024-07-05, gap analysis and control matrix 2024-12-06, roadmap 2024-12-13, baseline 2024-12-01, tranche months mapped to November 2024 to October 2026, the trust's selective authentication and SID filtering, and the alert on failed price jobs"
+    used_in: [deck, gap-analysis, control-matrix, roadmap]
+    why: "The handbook gives durations and the one-way trust, not dates or the trust's configuration."
+    status: proposed

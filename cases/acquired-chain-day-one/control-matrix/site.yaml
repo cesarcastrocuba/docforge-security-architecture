@@ -1,0 +1,5 @@
+summary: "Which ISO/IEC 27001:2022 Annex A controls apply to the acquired chain and how far each is in place 30 days after closing."
+section: "19.6, 2.6"
+shows:
+  - "A 93-control Statement of Applicability with a summary, exclusions and a coverage matrix generated from a CSV file"
+  - "NIST CSF 2.0 subcategories next to Annex A controls"
