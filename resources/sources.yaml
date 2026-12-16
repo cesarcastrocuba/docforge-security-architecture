@@ -223,3 +223,38 @@ sources:
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cyber-recovery-vault/assumptions.yaml"
+  - id: asst-handbook
+    title: "Security Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.0.0"
+  - id: asst-handbook-14-6
+    title: "Security Architecture Handbook, Section 14.6: Protecting the customer data product"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch14-data-security-architecture.qmd"
+  - id: asst-handbook-16-6
+    title: "Security Architecture Handbook, Section 16.6: Deletion across 150 applications"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch16-privacy-engineering-architecture.qmd"
+  - id: asst-handbook-20-6
+    title: "Security Architecture Handbook, Section 20.6: Securing the customer service assistant"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: asst-assumptions
+    title: "Customer assistant case: illustrative assumptions (cases/customer-assistant/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/customer-assistant/assumptions.yaml"
+  - id: asst-owasp-llm
+    title: "OWASP Top 10 for LLM Applications 2025"
+    publisher: "OWASP GenAI Security Project"
+    date: "2024-11-18"
+    url: "https://genai.owasp.org/llm-top-10/"
+  - id: asst-atlas
+    title: "MITRE ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-16"
+    url: "https://atlas.mitre.org/"

@@ -1,0 +1,10 @@
+entity,domain,owner,steward,classification,system_of_record,retention,quality_dimensions
+Conversation,Customer service,Head of customer operations,Customer assistant team,restricted,Conversation log store,90 days then deleted,Completeness; Timeliness
+Tool call record,Customer service,Head of customer operations,Customer assistant team,restricted,Conversation log store,90 days with its conversation,Completeness; Accuracy
+Customer profile,Customer,Data domain owner customer,Customer data product team,restricted,Customer data product,As the customer data product,Accuracy; Consistency
+Order and order notes,Commerce,Head of e-commerce,Order platform team,confidential,Orders API,Order retention rules then personal fields anonymized,Accuracy; Completeness
+Policy document,Customer service,Head of customer operations,Customer service content team,internal,Content management system,Until replaced; versions 2 years,Validity; Completeness
+Customer index passage,Customer service,Head of customer operations,AI platform team,internal,Customer policy index,Rebuilt from approved documents,Consistency; Timeliness
+Goodwill voucher,Commerce,Head of customer operations,Voucher service team,confidential,Voucher service,As financial records (legal obligation),Accuracy; Uniqueness
+Erasure receipt,Customer,Data protection officer,Privacy team,confidential,Privacy request service,As the privacy request service,Completeness; Timeliness
+Analytics extract,Customer service,Head of customer operations,Customer service analytics,confidential,Data platform,13 months under a pseudonym,Completeness; Validity

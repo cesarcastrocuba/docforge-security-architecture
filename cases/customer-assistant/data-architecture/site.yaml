@@ -1,0 +1,5 @@
+summary: "What the customer assistant reads, creates and keeps: owners, classification, purposes, the policy index, 90-day logs and erasure."
+section: "20.6"
+shows:
+  - "A DAMA-DMBOK data architecture with a catalogue generated from a CSV file"
+  - "A data flow diagram from policy content and customer data to the assistant, its logs and their deletion"
