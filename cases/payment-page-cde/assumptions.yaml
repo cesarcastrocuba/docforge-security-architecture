@@ -1,0 +1,39 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: payment-page-cde
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group and the acquired Vantmoor Stores, as in the architecture cases; the Security Architecture Handbook leaves them unnamed"
+    used_in: [case]
+    why: "The security cases reuse the architecture trilogy's enterprise."
+    status: proposed
+  - id: dates
+    value: "document dates from November 2024 to November 2025, the review on 2025-01-31, the PCI DSS assessment at the end of July 2025, the last acquired store migrated at the end of June 2025, and the finding due dates"
+    used_in: [threat-model, security-requirements, arch-review, deck]
+    why: "The handbook gives durations (eight months to the assessment, seven months of work, three months for the page), not dates."
+    status: proposed
+  - id: requirement-set
+    value: "the 19 payment page requirements, their ASVS 5.0.0 mapping, statuses and evidence, the three not-met at version 1.0, the selection method and the mapping of areas to PCI DSS requirements, including the two overdue supplier versions (PP-16)"
+    used_in: [security-requirements]
+    why: "The handbook describes the controls of the page, not a requirement set; the ASVS ids are real, the statuses are illustrative."
+    status: proposed
+  - id: threat-ratings
+    value: "threat list, likelihood, impact and residual ratings, the attacker profiles, the CSP directive values and the design details the handbook does not name: no-store on the page, postMessage tests, monitoring from several networks, report grouping and quarterly supplier version reviews"
+    used_in: [threat-model]
+    why: "The handbook gives the design and the failure, not a threat model."
+    status: proposed
+  - id: review-findings
+    value: "review panel, method, findings AR-01 to AR-05, severities and due dates; AR-06 and AR-07 follow the handbook's failure scenarios"
+    used_in: [arch-review]
+    why: "The handbook does not describe an architecture review of the environment."
+    status: proposed
+  - id: soc-triage
+    value: "security operations triages change-detection alerts in hours"
+    used_in: [threat-model]
+    why: "The handbook says alerts go to the security operations centre, without a response time."
+    status: proposed
+  - id: failure-alert
+    value: "an alert that joins CSP frame-src violations with the payment failure rate by issuer"
+    used_in: [threat-model]
+    why: "The handbook says the correlation was made by people after two hours; the rule is this case's answer."
+    status: proposed

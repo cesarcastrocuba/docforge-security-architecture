@@ -18,3 +18,4 @@ The cases are being written; this table lists each one as it is merged.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [Zero trust access in stores](cases/store-zero-trust/case.md) | How can every store session be decided by person and device without stopping trading when the store link fails? | Reference architecture, ADR, migration plan, presentation |
+| [Card data environment and payment page scripts](cases/payment-page-cde/case.md) | How can the acquired stores leave PCI DSS scope and the payment page run only approved scripts before the assessment? | Threat model, security requirements, architecture review, presentation |
