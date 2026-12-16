@@ -92,6 +92,26 @@ Source: [@zt-handbook, Section 10.6]
 
 ---
 
+<!-- layout: content -->
+Kicker: What a compromised PC reaches
+# Today every store system, after the rollout only a sign-in page
+
+```diagram
+type: units
+id: fig-deck-posture
+title: "Store access decisions taken with device posture"
+alt: "Store access decisions taken with device posture: none before the rollout, 97 percent after it, drawn as ten blocks of about ten percent."
+unit: "about 10% of decisions"
+steps: ["Before", "After rollout"]
+series:
+  - {label: "With posture", counts: [0, 10]}
+```
+
+Note:
+The target is the purple-team result the design is built for: a simulated compromised back-office PC reaches only the store system's sign-in page [@zt-handbook, Section 10.6]. Posture in 97% of decisions, up from none, is how the decision service shows it; broad store-network rules fall from 46 to 9.
+
+---
+
 <!-- layout: section -->
 # How we roll it out
 A pilot region first, then the estate in waves

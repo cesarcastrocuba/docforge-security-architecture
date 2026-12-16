@@ -51,6 +51,33 @@ The waves, regions and dates are illustrative; the handbook gives the design, th
 
 # Baseline {#sec-baseline}
 
+@fig-baseline shows a store today. Every device on the store network reaches the three store applications directly; the only segment of its own is the payment terminals'.
+
+```diagram
+type: c4-container
+id: fig-baseline
+title: "A store today: the network decides"
+alt: "In a store today, handhelds, back-office PCs and any other device on the store network reach the store system, the stock application and the order back office directly over the flat store network. Payment terminals sit on their own segment and reach only the payment provider."
+legend: auto
+orientation: landscape
+contrast: aa
+boundaries:
+  - {id: flat, label: "Store network (46 broad rules)", contains: [handheld, pc, other, resources]}
+  - {id: pay, label: "Terminal segment", contains: [terminal]}
+elements:
+  - {id: handheld, kind: container, label: "Shared handhelds", technology: "Shared across shifts", description: "No device identity in decisions", at: [0, 0]}
+  - {id: pc, kind: container, label: "Back-office PCs", technology: "Store managers are local admins", description: "Trusted by location", at: [1, 0]}
+  - {id: other, kind: container, label: "Any other device", technology: "Cameras, signage, guests", description: "Same network", at: [2, 0]}
+  - {id: resources, kind: container, label: "Store applications", technology: "Store system, stock, order back office", description: "Open to the store network", at: [1, 1]}
+  - {id: terminal, kind: container, label: "Payment terminals", technology: "Own segment", description: "Out of scope here", at: [1, 3]}
+  - {id: provider, kind: system, external: true, label: "Payment provider", description: "Card authorisation", at: [0, 3]}
+relations:
+  - {from: handheld, to: resources, label: "Direct access"}
+  - {from: pc, to: resources, label: "Direct access"}
+  - {from: other, to: resources, label: "Direct access"}
+  - {from: terminal, to: provider, label: "Payments"}
+```
+
 | Area | Baseline | Constraint |
 | :--- | :--- | :--- |
 | Store network | 46 broad rules; any device on it reaches every store application | Payment terminals already segmented [@zt-handbook-10-6] |
@@ -64,6 +91,33 @@ The waves, regions and dates are illustrative; the handbook gives the design, th
 # Target {#sec-target}
 
 Every staff session in a store or distribution centre passes through the site's gateway pair and is tied to a named person and a known device. Sales and stock continue from cached decisions through a 4-hour outage; refunds and price changes fail closed. Every decision reaches security operations. The broad store-network rules fall from 46 to 9 [@zt-handbook-10-6].
+
+@fig-target shows the same store after its wave. No device reaches a store application except through the gateway pair, and the gateway admits a session only with a decision, live or cached.
+
+```diagram
+type: c4-container
+id: fig-target
+title: "The same store after its wave: a decision for every session"
+alt: "After the wave, handhelds and back-office PCs open sessions at the site gateway pair with device certificates. The gateway asks the central policy decision service, caches decisions for 4 hours and admits sessions to the store applications. Any other device reaches nothing. Payment terminals stay on their own segment."
+legend: auto
+orientation: landscape
+contrast: aa
+boundaries:
+  - {id: site, label: "Store", contains: [handheld, pc, other, gateway, resources]}
+elements:
+  - {id: handheld, kind: container, label: "Shared handhelds", technology: "Device certificate", description: "Badge and PIN per shift", at: [0, 0]}
+  - {id: pc, kind: container, label: "Back-office PCs", technology: "Device certificate", description: "No local admin rights", at: [1, 0]}
+  - {id: other, kind: container, label: "Any other device", technology: "No certificate", description: "Reaches nothing", at: [2, 0]}
+  - {id: gateway, kind: container, label: "Site gateway pair", technology: "Enforcement gateway", description: "Cache 4 hours", at: [1, 1]}
+  - {id: resources, kind: container, label: "Store applications", technology: "Store system, stock, order back office", description: "Only through the gateway", at: [1, 2]}
+  - {id: pdp, kind: container, label: "Policy decision service", technology: "Central", description: "Decides each new session", at: [0, 3]}
+relations:
+  - {from: handheld, to: gateway, label: "Session", technology: "mTLS"}
+  - {from: pc, to: gateway, label: "Session", technology: "mTLS"}
+  - {from: gateway, to: pdp, label: "Asks for a decision"}
+  - {from: gateway, to: resources, label: "Admits"}
+```
+
 
 Acceptance for a wave means: every site of the wave passes the outage test, its staff sign in under 10 seconds, its decisions appear in security operations, and the store-network rules the wave replaced are removed.
 
@@ -106,7 +160,29 @@ The criteria of wave 2 were added after the pilot region's failure: they are the
 
 The first region ran with the gateways enforcing from the start, with no monitor-only period, because a monitor-only gateway would not show whether cached decisions kept stores trading [@zt-assumptions]. Each store passed an outage test before go-live.
 
-On a Saturday in the pilot, a rule that required a fresh posture signal for stock functions was released. Handheld posture was updated only once a day, so by mid-morning every handheld in 30 stores was refused stock access; the new rule invalidated the cache, so the cache did not help. The rule was rolled back from the policy repository within 40 minutes [@zt-handbook-10-6]. The review added a test that checks each rule against the freshness of its signals, moved posture updates to hourly, and made releases on peak trading days need the store operations owner's approval. Wave 2 did not start until all three were in place.
+On a Saturday in the pilot, a rule that required a fresh posture signal for stock functions was released. Handheld posture was updated only once a day, so by mid-morning every handheld in 30 stores was refused stock access; the new rule invalidated the cache, so the cache did not help. The rule was rolled back from the policy repository within 40 minutes [@zt-handbook-10-6]. The review added a test that checks each rule against the freshness of its signals, moved posture updates to hourly, and made releases on peak trading days need the store operations owner's approval. Wave 2 did not start until all three were in place. @fig-pilot-timeline lays out the day.
+
+```diagram
+type: incident-timeline
+id: fig-pilot-timeline
+title: "The pilot-region Saturday, from release to the review's actions"
+alt: "Timeline of the pilot failure. Before trading, a rule requiring fresh posture for stock functions is released. Posture was updated only once a day, so handhelds are refused stock access as stores open; by mid-morning every handheld in 30 stores is refused and an incident is declared. The rule is reverted from the policy repository and stock access returns within 40 minutes. The review then adds a signal-freshness test, moves posture to hourly and requires the store operations owner's approval for peak-day releases."
+phases:
+  - {id: detect, label: Detect}
+  - {id: respond, label: Respond}
+  - {id: recover, label: Recover}
+events:
+  - {id: release, time: "T-0", label: Rule needing fresh posture released, phase: detect}
+  - {id: refused, time: "Opening", label: Handhelds refused stock access, phase: detect}
+  - {id: thirty, time: "Mid-morning", label: All handhelds in 30 stores refused, phase: detect}
+  - {id: declared, time: "T+0", label: Incident declared, kind: milestone, phase: respond}
+  - {id: revert, time: "Within 40 min", label: Rule reverted; stock access back, kind: action, phase: respond}
+  - {id: test, time: "Review", label: Signal-freshness test added, kind: action, phase: recover}
+  - {id: hourly, time: "Review", label: Posture updated hourly, kind: action, phase: recover}
+  - {id: approval, time: "Review", label: Peak-day approval by store operations, kind: action, phase: recover}
+```
+
+The handbook gives the morning and the 40 minutes; the exact times are not recorded, so the figure uses relative times [@zt-assumptions].
 
 # Cutover {#sec-cutover}
 
@@ -120,6 +196,43 @@ On a Saturday in the pilot, a rule that required a fresh posture signal for stoc
 | Day 14 | Site's store-network rules for staff access removed | Network team | No traffic to store applications outside the gateway |
 
 : Cutover per site {#tbl-cutover}
+
+@fig-cutover-lanes shows who does what in a site's cutover when the outage test passes; a failed test sends the gateway back to bypass, as the rollback table says.
+
+```diagram
+type: swimlane
+id: fig-cutover-lanes
+title: "Cutover of one site"
+alt: "Swimlanes for one site's cutover. The network team installs the gateway pair in bypass; end-user computing enrols the devices; the store manager enrols staff badges and PINs. After closing, the network team switches the gateway to enforce and runs the outage test. After the outage test passes, store support is on site for the first shift and security architecture reviews refusals for 14 days before the network team removes the old rules."
+lanes:
+  - {id: net, label: Network team}
+  - {id: euc, label: End-user computing}
+  - {id: mgr, label: Store manager}
+  - {id: sup, label: Store support}
+  - {id: sec, label: Security architecture}
+steps:
+  - {id: s, lane: net, kind: start}
+  - {id: bypass, lane: net, kind: task, label: Gateway pair in bypass}
+  - {id: enrol, lane: euc, kind: task, label: Enrol devices}
+  - {id: badges, lane: mgr, kind: task, label: Enrol badges and PINs}
+  - {id: enforce, lane: net, kind: task, label: Enforce and cut the link}
+  - {id: ok, lane: net, kind: task, label: Outage test passed}
+  - {id: shift, lane: sup, kind: task, label: On site for first shift}
+  - {id: review, lane: sec, kind: task, label: Review refusals 14 days}
+  - {id: rules, lane: net, kind: task, label: Remove old rules}
+  - {id: e, lane: net, kind: end}
+flows:
+  - {from: s, to: bypass}
+  - {from: bypass, to: enrol}
+  - {from: enrol, to: badges}
+  - {from: badges, to: enforce}
+  - {from: enforce, to: ok}
+  - {from: ok, to: shift}
+  - {from: shift, to: review}
+  - {from: review, to: rules}
+  - {from: rules, to: e}
+```
+
 
 # Rollback {#sec-rollback}
 

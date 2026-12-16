@@ -67,6 +67,8 @@ Each site gets a gateway pair in front of its store applications. The gateway as
 - Bad, because cached decisions must expire safely, and a rule change can invalidate the cache for every device at once.
 - Neutral, because the badge becomes a credential, revoked like a password when lost.
 
+The cost is mostly hardware and operation: 184 gateway pairs, four cache services, and a policy repository that now carries store rules beside office rules. The decision moves effort from the network team's rule sets, which fall from 46 broad rules to 9, to the security architecture team's policy releases, which must be tested and staged [@zt-handbook-10-6].
+
 ## Confirmation {#sec-confirmation}
 
 | Evidence | When | Expected |
@@ -81,6 +83,18 @@ Each site gets a gateway pair in front of its store applications. The gateway as
 : Confirmation evidence {#tbl-confirmation}
 
 The figures in the expected column are the outcomes the handbook reports after rollout [@zt-handbook-10-6]. Review trigger: an outage longer than the cache lifetime in a site, or a rule that refuses legitimate trading.
+
+## Failure behaviour decided here {#sec-failure-behaviour}
+
+The decision fixes how each resource class behaves when the store link fails, so that no later design reopens it:
+
+| Resource class | Link down | Reason |
+| :--- | :--- | :--- |
+| Store sales | Cached decision, up to 4 hours | Sales tolerate 2 hours on offline tills; the cache outlasts most outages |
+| Stock functions | Cached decision, up to 4 hours | Picking and replenishment continue |
+| Order refunds, price changes | Refused | Money and prices never move on stale trust |
+
+: Failure behaviour per resource class {#tbl-failure-behaviour}
 
 # Pros and Cons of the Options {#sec-pros_and_cons}
 

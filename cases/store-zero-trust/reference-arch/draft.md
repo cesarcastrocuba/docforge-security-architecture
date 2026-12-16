@@ -104,6 +104,39 @@ relations:
 
 A distribution centre has the same blocks, with a cache service that holds decisions for all the gateways of the site, because picking waves run through the night and many devices start sessions at once [@zt-handbook-10-6].
 
+## A shift, online and offline {#sec-shift-sequence}
+
+@fig-shift-sequence follows one member of staff through a shift. The first session of the shift goes to the central decision service; later sessions on the same device and the same shift reuse nothing but the cached decision for the same resource class, and only while it is under 4 hours old. When the link fails mid-shift, the gateway answers from the cache for sales and stock and refuses a refund, and every answer is written to the site log store.
+
+```diagram
+type: sequence
+id: fig-shift-sequence
+title: "A shift on a shared handheld, before and during a link failure"
+alt: "The member of staff taps a badge and enters a PIN on the handheld. The handheld opens a session at the site gateway with its device certificate. The gateway asks the policy decision service, which returns a decision with the device posture; the gateway caches it and admits the session to the stock application. Later the store link fails: a new stock session is admitted from the cache, a refund request is refused, and both answers are written to the site log store, which forwards them to security operations when the link returns."
+participants:
+  - {id: staff, kind: person, label: Store staff}
+  - {id: handheld, kind: container, label: Shared handheld}
+  - {id: gateway, kind: container, label: Site gateway}
+  - {id: pdp, kind: container, label: Policy decision service}
+  - {id: logs, kind: database, label: Site log store}
+messages:
+  - {from: staff, to: handheld, label: Badge tap and PIN}
+  - {from: handheld, to: gateway, label: Open stock session, technology: mTLS}
+  - {from: gateway, to: pdp, label: Decide session}
+  - {from: pdp, to: gateway, label: Allow with posture, kind: reply}
+  - {from: gateway, to: gateway, label: Cache for 4 hours}
+  - {from: gateway, to: logs, label: Live decision, kind: async}
+  - {from: handheld, to: gateway, label: New stock session}
+  - {from: gateway, to: gateway, label: Allow from cache}
+  - {from: handheld, to: gateway, label: Order refund}
+  - {from: gateway, to: handheld, label: Refused, kind: reply}
+  - {from: gateway, to: logs, label: Cached and refused decisions, kind: async}
+fragments:
+  - {kind: critical, label: store link down, first: 7, last: 11}
+```
+
+The shift session itself lasts at most 10 hours; a new shift starts with a new badge tap and PIN, whatever the cache holds [@zt-handbook-10-6].
+
 ## Behaviour when the connection fails {#sec-offline}
 
 | Resource class | Online | Link down | Why |
@@ -167,6 +200,28 @@ The handbook leaves products open, and so does this document: each solution buil
 
 : Quality attributes {#tbl-quality}
 
+# Threats the Design Answers {#sec-threats-answered}
+
+## What a compromised device can still reach {#sec-attack-tree}
+
+The design was tested against one attacker goal: reach the stock application or the order back office from a device in the store. @fig-store-attack-tree shows the paths and what blocks each; the purple-team exercise after rollout found that a compromised back-office PC reached only the store system's sign-in page [@zt-handbook-10-6].
+
+```diagram
+type: attack-tree
+id: fig-store-attack-tree
+title: "Reach store applications from a device in the store"
+alt: "Attack tree. The goal is to reach the stock application or the order back office from a device in a store. Three alternatives: use a compromised back-office PC, blocked because the gateway admits no session without a decision; use a stolen handheld, which needs both the device and a badge with its PIN, blocked by the 10-hour shift session and badge revocation; or abuse the cache during an outage, which needs both a link failure and a request for a refund or price change, blocked because those functions fail closed."
+nodes:
+  - {id: goal, label: Reach stock or order back office from a store device}
+  - {id: pc, label: Use a compromised back-office PC, parent: goal, feasibility: medium, mitigations: [No session without a decision, Posture in 97% of decisions]}
+  - {id: stolen, label: Use a stolen handheld, parent: goal, gate: and}
+  - {id: device, label: Hold an enrolled handheld, parent: stolen, feasibility: medium, mitigations: [Device certificate revoked when reported]}
+  - {id: badge, label: Hold a badge and its PIN, parent: stolen, feasibility: low, mitigations: [Shift session at most 10 hours, Badge revoked like a password]}
+  - {id: cache, label: Abuse the cache in an outage, parent: goal, gate: and}
+  - {id: outage, label: Cut or wait for a link failure, parent: cache, feasibility: medium, mitigations: [Gateway pair; cache 4 hours]}
+  - {id: money, label: Request a refund or price change, parent: cache, feasibility: low, mitigations: [Refunds and price changes fail closed]}
+```
+
 # Variations and Options {#sec-variations_and_options}
 
 - **Distribution centre.** Adds the cache service for all gateways of the site; night shifts make many sessions start at once.
@@ -193,6 +248,14 @@ A site conforms when every staff session to a store application passes through t
 | No standing store administrator | Privileged access report for the site's servers and PCs [@zt-handbook-7-6] |
 
 : Conformance checks {#tbl-conformance}
+
+# Operations {#sec-operations}
+
+A reference architecture that every site runs needs an operating model as much as a design. The network team runs the gateway pairs as one fleet: one configuration from the policy repository's release, patched in the same overnight window as the store network, with the second gateway of each pair taking traffic during the change. The cache service in each distribution centre is patched outside picking waves, which run through the night [@zt-assumptions].
+
+Security operations receives three kinds of signal from the design. **Decisions** arrive from every site's log store; a site whose forwarding falls silent for more than an hour while its link is up raises an alert, because a gateway that stops logging is either broken or tampered with. **Refusals** are watched by resource class: a sudden rise in refused stock sessions across many stores is more likely a bad rule than an attack, and the first person called is the policy owner, not the incident responder. **Cache use** is watched by site: a store that runs on cached decisions for more than two hours has a link problem that the network team must already know about [@zt-assumptions].
+
+The pilot showed why the second signal matters. When a rule required a posture signal fresher than the device-management service delivered, 30 stores lost stock access by mid-morning, and the cache did not help because the new rule invalidated it [@zt-handbook-10-6]. The refusal alert by resource class, the signal-freshness test in the release pipeline and the hourly posture update now stand between a rule and the stores.
 
 # Governance {#sec-governance}
 

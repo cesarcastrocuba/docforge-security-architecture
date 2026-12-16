@@ -37,3 +37,13 @@ assumptions:
     used_in: [reference-arch]
     why: "The handbook stays vendor-neutral; mutual TLS follows from device certificates issued at enrolment."
     status: proposed
+  - id: operations
+    value: "gateway fleet patched in the overnight network window with the pair's second gateway taking traffic; alerts when a site's decision forwarding is silent for more than an hour, on rises in refusals by resource class, and when a store runs on cached decisions for more than two hours"
+    used_in: [reference-arch]
+    why: "The handbook describes the design and its failure, not how the fleet is operated."
+    status: proposed
+  - id: pilot-times
+    value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning)"
+    used_in: [migration-plan]
+    why: "The handbook says by mid-morning and within 40 minutes, without clock times."
+    status: proposed
