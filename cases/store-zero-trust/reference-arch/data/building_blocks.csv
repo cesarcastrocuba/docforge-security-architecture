@@ -1,0 +1,19 @@
+id,name,kind,domain,realises,description,standard,lifecycle,owner
+ABB-01,Workforce identity provider,abb,application,,One identity per person from the human resources system; the only provider for interactive sign-in and the source of identity and session-risk signals,OpenID Connect 1.0; SAML 2.0,current,Identity team
+ABB-02,Shift authentication on shared devices,abb,application,,Staff sign in to a shared device at the start of a shift with a badge they hold and a PIN they know; the session ends at sign-out or docking or after 10 hours,,current,Identity team
+ABB-03,Device identity and posture,abb,technology,,Each managed device carries a certificate from enrolment and reports its posture to one service,X.509; RFC 7030,current,End-user computing
+ABB-04,Policy decision point,abb,application,,One logical decision service that evaluates the eight signals of the catalogue for each new session and re-evaluates active sessions,NIST SP 800-207,current,Security architecture
+ABB-05,Site policy enforcement point,abb,technology,,An enclave gateway in front of a site's resources; enforces decisions and holds a bounded cache of decisions for use only when the decision point cannot be reached,NIST SP 800-207,current,Network team
+ABB-06,Policy as code,abb,application,,Policies versioned in one repository and tested against grant and deny scenarios and against the freshness of the signals they use before each staged release,,current,Security architecture
+ABB-07,Decision logging,abb,data,,Every decision live or cached is recorded with its inputs and forwarded to security operations,,current,Security operations
+ABB-08,Privileged access path,abb,application,,Just-in-time elevation for store support against a ticket; approval and a privileged access workstation for the top tier,,current,Identity team
+SBB-01,Cloud workforce identity provider,sbb,application,ABB-01,Identity provider chosen in the directory consolidation; the retained on-premises directory serves only 24 legacy applications,OpenID Connect 1.0; SAML 2.0,current,Identity team
+SBB-02,Badge reader and PIN on the handheld,sbb,technology,ABB-02,Badge tap and PIN bound to the person and the device; idle lock after 5 minutes; sign-out at docking,,current,Identity team
+SBB-03,Device management with certificate enrolment,sbb,technology,ABB-03,Unified endpoint management product issuing device certificates over EST and publishing posture hourly,X.509; RFC 7030,current,End-user computing
+SBB-04,Central policy decision service,sbb,application,ABB-04,Decision service in two cloud regions; also decides office access through the identity-aware proxy,NIST SP 800-207,current,Security architecture
+SBB-05,Enclave gateway pair per site,sbb,technology,ABB-05,Two gateway appliances per store for resilience; cache entries valid 4 hours from the decision and refreshed hourly while online,NIST SP 800-207,current,Network team
+SBB-06,Distribution centre cache service,sbb,technology,ABB-05,Shared decision cache for all gateways of a distribution centre so that a picking wave starts without a burst of central calls,,current,Network team
+SBB-07,Policy repository and release pipeline,sbb,application,ABB-06,Shared repository with 140 access scenarios and the signal-freshness test; peak-day releases need the store operations owner,,current,Security architecture
+SBB-08,Site log store and forwarder,sbb,data,ABB-07,Keeps decisions while the link is down and forwards them to the security operations platform when it returns,,current,Security operations
+SBB-09,Privileged access platform,sbb,application,ABB-08,Eligible roles activated for up to 4 hours against an incident or change ticket,,current,Identity team
+SBB-10,Flat store network access,sbb,technology,,Store-network trust with 46 broad rules; replaced site by site and retired,,retired,Network team

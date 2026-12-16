@@ -2,7 +2,7 @@
 
 Worked security architecture cases from the *Security Architecture Handbook*, each with the documents a security team writes
 for it, built with [DocForge](https://github.com/cesarcastrocuba/docforge) and its
-Architecture package.
+security and architecture packs.
 
 Every case happens in the handbook's reference retailer, Quillmere Retail Group, the same
 fictitious company as the
@@ -17,3 +17,4 @@ The cases are being written; this table lists each one as it is merged.
 
 | Case | The question | Documents |
 | --- | --- | --- |
+| [Zero trust access in stores](cases/store-zero-trust/case.md) | How can every store session be decided by person and device without stopping trading when the store link fails? | Reference architecture, ADR, migration plan, presentation |

@@ -1,0 +1,6 @@
+summary: "How 180 stores and four distribution centres move from store-network trust to a gateway in every site, in five waves."
+section: "10.6"
+shows:
+  - "Workload inventory, strategy summary and waves generated from a CSV file"
+  - "Entry criteria that carry the lessons of a failed pilot release"
+  - "A per-site cutover with an outage test and a rollback per stage"

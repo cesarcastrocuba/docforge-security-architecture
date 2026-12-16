@@ -1,0 +1,134 @@
+---
+title: "Enforce staff access in each site with an enclave gateway that caches central decisions"
+doc_type: "adr"
+adr_id: 1
+status: "accepted"
+date: "2025-02-14"
+decision_makers:
+  - "Chief information security officer"
+  - "Security design authority"
+consulted:
+  - "Store operations owner"
+  - "Network team"
+  - "Identity team"
+  - "End-user computing"
+informed:
+  - "Store and distribution centre managers"
+  - "Security operations"
+  - "Store support"
+tags:
+  - "zero-trust"
+  - "stores"
+  - "access"
+language: "en"
+---
+
+# Context and Problem Statement {#sec-context}
+
+Store and warehouse staff use shared handhelds and back-office PCs that trust the store network: any device on it reaches the store system, the stock application and the order back office [@zt-handbook-10-6]. Most of the 2,140 identities with a path to domain administrator rights run through store systems [@zt-handbook-7-6]. Payment terminals are already segmented; staff access in the 180 own stores and four distribution centres is next. The 40 acquired stores receive the same enforcement through the standard site template, so this decision applies to them as well [@zt-handbook-11-6].
+
+Where should access decisions be taken and enforced so that every session is tied to a named person on a known device, without slowing a till queue or a picking wave when a store loses its connection for hours?
+
+The forces:
+
+- **Trading.** Store sales tolerate 2 hours with offline tills; a store link can fail for longer [@zt-handbook-10-6].
+- **Shared devices.** Handhelds are shared across shifts, and most staff have no corporate mailbox or personal corporate device.
+- **Sign-in time.** Store operations set 10 seconds as the limit for a shift sign-in.
+- **One policy.** Offices already decide access through zero trust network access; two policy sources would drift [@zt-handbook-10-1].
+- **Revocation.** A leaver or a lost device must lose access within a stated time, also in a store [@zt-handbook-10-4].
+
+<!-- standards -->
+
+# Decision Drivers {#sec-decision_drivers}
+
+In order of weight:
+
+- A compromised device on the store network reaches nothing it was not granted.
+- Sales and stock keep running through a lost connection; money-moving functions never run on stale trust.
+- One authoritative source of policy, separate from enforcement, in the sense of NIST SP 800-207 [@zt-nist-800-207].
+- Revocation reaches a store within the targets of its resource class.
+- Shift sign-in under 10 seconds.
+- Components the network and store support teams can run in every site.
+
+# Considered Options {#sec-considered_options}
+
+- Keep the store network as the trust zone and add MFA at the back-office login
+- A central identity-aware proxy only
+- An enclave gateway per site with central decisions and a local cache
+
+# Decision Outcome {#sec-decision_outcome}
+
+Chosen option: "An enclave gateway per site with central decisions and a local cache", because it is the only option that both removes network trust and keeps stores trading when the link fails [@zt-handbook-10-6].
+
+Each site gets a gateway pair, a policy enforcement point in front of its store applications. While the central policy decision point can be reached, the gateway asks it for every new session and re-evaluates active sessions every hour; it records each decision in a cache whose entries are valid for 4 hours. Only when the decision point cannot be reached does the gateway read the cache: it admits known staff on known devices to sales and stock functions with a valid entry, and refuses order refunds, price changes and administration. Every decision, live or cached, is logged in the site and forwarded when the link returns. Handhelds receive a device certificate at enrolment; staff sign in for a shift with a badge tap and a PIN, and the shift session lasts at most 10 hours [@zt-handbook-10-6]. The hourly re-evaluation and the read-only-offline rule are this decision's own refinements of the handbook design [@zt-assumptions].
+
+## Consequences {#sec-consequences}
+
+- Good, because a device on the store network no longer reaches the store applications without a session decision.
+- Good, because staff active before an outage keep selling and counting stock for at least about three hours of it.
+- Good, because each resource class declares its own failure behaviour, so money never moves on stale trust.
+- Bad, because a person revoked during an outage keeps sales and stock access until their cache entry expires, at most 4 hours. This is the central security cost of the option, accepted because refusing all access when the link fails would stop trading.
+- Bad, because the gateway becomes a high-value target: it holds the cache and sits in front of every store application. It is administered only through the privileged access path and accepts only signed policy bundles.
+- Bad, because the central decision point becomes a dependency of every new session in every site; it runs in two regions, with an availability target of 99.95% a month, and an unreachable decision point is treated as a link failure [@zt-assumptions].
+- Bad, because the retailer runs two gateways in every site and a cache service in each distribution centre [@zt-handbook-10-6].
+- Neutral, because the badge becomes a credential, revoked like a password when lost; badge and PIN are not phishing-resistant and are accepted for store functions only.
+
+The effort moves from the network team's rule sets, which should fall from 46 broad rules to a handful, to the security architecture team's policy releases, which must be tested and staged.
+
+## Failure behaviour decided here {#sec-failure-behaviour}
+
+| Resource class | Decision point unreachable | Reason |
+| :--- | :--- | :--- |
+| Store sales | Valid cache entry admits; at expiry, offline tills | Sales tolerate 2 hours on offline tills |
+| Stock functions | Valid cache entry admits; at expiry, refused | Picking and replenishment continue for most outages |
+| Order refunds, price changes | Refused | Money and prices never move on stale trust |
+| Store server administration | Break-glass only | Elevation is a central decision [@zt-handbook-7-6] |
+
+: Failure behaviour per resource class {#tbl-failure-behaviour}
+
+## Confirmation {#sec-confirmation}
+
+The targets below were set when the decision was taken; the pilot and the rollout report against them.
+
+| Evidence | When | Target |
+| :--- | :--- | :--- |
+| Store sessions tied to a named person and a known device | Monthly | 100% |
+| Broad store-network rules | At each wave's close | Ten or fewer at the end of rollout, from 46 |
+| Decisions taken with device posture | Monthly | 95% or more |
+| Shift sign-in time | Per pilot store, then monthly | Under 10 seconds |
+| Outage test | Each site before go-live; a 4-hour test per region | Sales and stock continue; refunds, price changes and administration refused |
+| Revocation test | Each release | Revoked sessions end within 5 minutes for money and administration, 60 minutes for sales and stock |
+| Purple-team exercise | Yearly | A compromised back-office PC reaches only the store system's sign-in page |
+
+: Confirmation evidence {#tbl-confirmation}
+
+The targets are the decision makers' choices [@zt-assumptions]. Review trigger: an outage longer than the cache lifetime in a site, a rule that refuses legitimate trading, or a gateway compromise.
+
+# Pros and Cons of the Options {#sec-pros_and_cons}
+
+## Keep the store network as the trust zone and add MFA at the back-office login
+
+- Good, because it changes nothing in the stores' network and adds one control.
+- Bad, because any compromised device on the store network still reaches every store system [@zt-handbook-10-6].
+- Bad, because MFA at one login does nothing for the stock application and the handhelds.
+
+## A central identity-aware proxy only
+
+Every request goes to a cloud proxy that decides and enforces, as for office staff.
+
+- Good, because it reuses the office design and runs no component in stores.
+- Good, because revocation is immediate: there is no cache to outlive it.
+- Bad, because store operations stop when the connection fails [@zt-handbook-10-6].
+- Bad, because every scan on a handheld crosses the store link, which adds latency to picking.
+
+## An enclave gateway per site with central decisions and a local cache
+
+- Good, because decisions stay central while enforcement is local and survives an outage.
+- Good, because each resource class can declare its own failure behaviour.
+- Bad, because there are more components to run, cached decisions must expire safely, and revocation can lag during an outage [@zt-handbook-10-6].
+
+# More Information {#sec-more_information}
+
+The reference architecture describes the building blocks this decision introduces and the exact rules of the cache; the migration plan takes the sites to it in waves.
+
+**Amendment, 2025-06-27.** In the first pilot region a Saturday rule that required a fresh posture signal for stock functions was released. Handheld posture was updated only once a day, so handhelds were refused stock access from opening, and by mid-morning every handheld in 30 stores was refused; the new rule invalidated the cache, so the cache did not help. The rule was rolled back within 40 minutes of the incident [@zt-handbook-10-6]. The decision stands. The release process gained a signal-freshness test, posture moved to hourly, and releases on peak trading days need the store operations owner's approval.

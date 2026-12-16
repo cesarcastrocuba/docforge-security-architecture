@@ -1,0 +1,6 @@
+summary: "What every store and distribution centre runs so that each staff session is decided centrally and trading survives a lost connection."
+section: "10.6"
+shows:
+  - "Architecture and solution building blocks generated from a CSV file, with ABB coverage"
+  - "A container diagram of one store with its central services"
+  - "Failure behaviour per resource class and signals with owner and freshness"
