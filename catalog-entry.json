@@ -5,6 +5,6 @@
   "summary": "Worked security architecture cases from the Security Architecture Handbook, with the documents a security team writes for each, built with DocForge.",
   "site_url": "https://cesarcastrocuba.github.io/docforge-security-architecture/",
   "licence": "CC-BY-SA-4.0",
-  "docforge": "0.9.1",
+  "docforge": "0.9.2",
   "cases": []
 }
