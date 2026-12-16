@@ -1,0 +1,5 @@
+summary: "Why staff access in stores is enforced by a gateway in each site that caches central decisions."
+section: "10.6"
+shows:
+  - "A MADR 4.0.0 record with the handbook's three options and the chosen one"
+  - "Failure behaviour per resource class written into the decision"

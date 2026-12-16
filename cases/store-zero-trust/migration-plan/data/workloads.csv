@@ -1,0 +1,11 @@
+id,name,strategy,wave,depends_on,complexity,owner,target
+WL-01,Policy decision service and policy repository,retain,1,,medium,Security architecture,The office decision service also decides store sessions; store rules in the same repository with 140 access scenarios
+WL-02,Handheld fleet (about 1900 devices),replatform,1,,high,End-user computing,Device certificate at enrolment; posture published to the decision service
+WL-03,Shift sign-in on shared handhelds,refactor,1,WL-02,medium,Identity team,Badge tap and PIN; shift session of at most 10 hours
+WL-04,Pilot region (30 stores),replatform,1,WL-01;WL-02;WL-03,high,Network team,Gateway pair per store; sales and stock from cached decisions when the link fails
+WL-05,Northern and central regions (75 stores),replatform,2,WL-04,medium,Network team,Gateway pair per store
+WL-06,Southern and western regions (75 stores),replatform,3,WL-05,medium,Network team,Gateway pair per store
+WL-07,Distribution centres (4 sites),replatform,4,WL-04,high,Network team,Gateway pairs and a cache service per site; night picking waves tested
+WL-08,Supplier shared support accounts,retire,4,WL-04,medium,Identity team,Named supplier accounts on the gateway with approval per session
+WL-09,Back-office PCs (about 900),replatform,2,WL-04,medium,End-user computing,Device certificate and posture; no store manager is a local administrator
+WL-10,Broad store-network rules (46),retire,5,WL-05;WL-06;WL-07,medium,Network team,9 broad rules remain; staff traffic only through the gateways

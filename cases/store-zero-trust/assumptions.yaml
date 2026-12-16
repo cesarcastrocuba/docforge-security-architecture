@@ -1,0 +1,39 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: store-zero-trust
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, the retailer of the architecture cases (docforge-enterprise-architecture); the Security Architecture Handbook leaves it unnamed"
+    used_in: [case]
+    why: "The security cases reuse the architecture trilogy's enterprise so that books and cases can link to each other."
+    status: proposed
+  - id: rollout-calendar
+    value: "programme from 2025-03-03 to 2026-06-26; ADR dated 2025-02-14; five waves (pilot region of 30 stores; northern and central regions, 75 stores; southern and western regions, 75 stores; distribution centres and suppliers; store-network rules) with their decision dates"
+    used_in: [migration-plan, adr, reference-arch, deck]
+    why: "The handbook gives the design, the first pilot region and the outcome, not the calendar or the regions."
+    status: proposed
+  - id: pilot-size
+    value: "the pilot region has 30 stores"
+    used_in: [migration-plan, deck]
+    why: "The handbook says every handheld in 30 stores of the first pilot region was refused stock access; the region is assumed to be those 30 stores."
+    status: proposed
+  - id: cutover-steps
+    value: "per-site cutover (bypass two weeks before, badge enrolment in week -1, 30-minute outage test on day 0, rules removed on day 14), rollback stages and supplier account deletion after 30 days"
+    used_in: [migration-plan]
+    why: "The handbook requires staged releases and an outage behaviour per resource class, without a runbook."
+    status: proposed
+  - id: no-monitor-mode
+    value: "the pilot enforced from the start, with no monitor-only period"
+    used_in: [migration-plan]
+    why: "Consistent with the handbook's failure scenario, in which a rule release refused access in the pilot."
+    status: proposed
+  - id: peak-freeze
+    value: "no store change in the peak trading weeks (mid-November to early January)"
+    used_in: [case, migration-plan, reference-arch]
+    why: "The architecture cases use the same peak freeze; the security handbook does not state it for this programme."
+    status: proposed
+  - id: products-open
+    value: "solution building blocks named by kind of product, without vendors; mutual TLS between device and gateway"
+    used_in: [reference-arch]
+    why: "The handbook stays vendor-neutral; mutual TLS follows from device certificates issued at enrolment."
+    status: proposed
