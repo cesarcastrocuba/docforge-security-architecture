@@ -113,10 +113,10 @@ handbook's 90 days are illustrative; `assumptions.yaml` lists them.
 
 | Document | Answers |
 | --- | --- |
-| [ADR 0001](adr/0001-constrained-agent-with-delegated-access/draft.md) | Requirement 1 |
-| [Threat model](threat-model/draft.md) | Requirement 2 |
-| [Data architecture](data-architecture/draft.md) | Requirement 3 |
-| [Presentation](deck/draft.md) | Six months of results |
+| ADR 0001 | Requirement 1 |
+| Threat model | Requirement 2 |
+| Data architecture | Requirement 3 |
+| Presentation | Six months of results |
 
 ## Trade-offs accepted
 

@@ -118,10 +118,10 @@ their scripts to be pinned to a reviewed version?
 
 | Document | Answers |
 | --- | --- |
-| [Threat model](threat-model/draft.md) | Requirement 1: what can go wrong on the payment page |
-| [Security requirements](security-requirements/draft.md) | Requirement 2: what the page must do and the evidence |
-| [Architecture review](arch-review/draft.md) | Requirement 3: findings before the assessment |
-| [Presentation](deck/draft.md) | Scope, scripts and evidence for the steering group |
+| Threat model | Requirement 1: what can go wrong on the payment page |
+| Security requirements | Requirement 2: what the page must do and the evidence |
+| Architecture review | Requirement 3: findings before the assessment |
+| Presentation | Scope, scripts and evidence for the steering group |
 
 ## Trade-offs accepted
 

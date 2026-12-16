@@ -126,11 +126,11 @@ items and the wave calendar are illustrative; `assumptions.yaml` lists them.
 
 | Document | Answers |
 | --- | --- |
-| [ADR 0001](adr/0001-guardrails-as-a-migration-product/draft.md) | Requirement 1 |
-| [Principles](principles/draft.md) | Requirement 2 |
-| [Control matrix](control-matrix/draft.md) | Requirement 3 |
-| [Readiness review](readiness/draft.md) | Requirement 4 |
-| [Presentation](deck/draft.md) | Requirement 5 |
+| ADR 0001 | Requirement 1 |
+| Principles | Requirement 2 |
+| Control matrix | Requirement 3 |
+| Readiness review | Requirement 4 |
+| Presentation | Requirement 5 |
 
 ## Trade-offs accepted
 

@@ -120,10 +120,10 @@ and objectives, and the recovery plan's per-service objectives are illustrative;
 
 | Document | Answers |
 | --- | --- |
-| [Business case](business-case/draft.md) | Requirement 1 |
-| [Cyber recovery plan](bcdr/draft.md) | Requirement 2 |
-| [Exercise plan](exercise-plan/draft.md) | Requirement 3 |
-| [Presentation](deck/draft.md) | The results for the risk committee |
+| Business case | Requirement 1 |
+| Cyber recovery plan | Requirement 2 |
+| Exercise plan | Requirement 3 |
+| Presentation | The results for the risk committee |
 
 ## Trade-offs accepted
 

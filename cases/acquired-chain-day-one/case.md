@@ -103,10 +103,10 @@ Dates, the names of the work packages and the control statuses are illustrative;
 
 | Document | Answers |
 | --- | --- |
-| [Control matrix](control-matrix/draft.md) | Requirement 1 |
-| [Gap analysis](gap-analysis/draft.md) | Requirement 2 |
-| [Security roadmap](roadmap/draft.md) | Requirement 3 |
-| [Presentation](deck/draft.md) | The Day-1 approach for the integration board |
+| Control matrix | Requirement 1 |
+| Gap analysis | Requirement 2 |
+| Security roadmap | Requirement 3 |
+| Presentation | The Day-1 approach for the integration board |
 
 ## Trade-offs accepted
 
