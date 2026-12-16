@@ -9,7 +9,7 @@ A-01,Acquired workforce directory,application,yes,no,eliminate,,Consolidation in
 A-02,One workforce identity provider,application,no,yes,develop,tools,Human resources drives one identity per person,,SW-03
 A-03,Standing privilege on acquired servers,application,yes,no,eliminate,process,Tiering and just-in-time elevation,A-02,SW-05
 A-04,Former supplier remote access tool,application,yes,no,eliminate,tools,Removed in the first week; suppliers on named accounts,,SW-02
-A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired with the commerce migration,D-01,SW-07
+A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired with the commerce migration,D-01,SW-08
 T-01,Flat store networks in 40 stores,technology,yes,no,eliminate,facilities,Standard site template with enclave gateways and network access control,,SW-06
 T-02,Standard site template,technology,yes,yes,,,,,
 T-03,Terminal segment with P2PE in every store,technology,no,yes,develop,tools,Template and validated P2PE terminals,T-01,SW-06

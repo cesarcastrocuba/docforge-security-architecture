@@ -27,53 +27,134 @@ document_control:
 
 # Context and Drivers {#sec-context_and_drivers}
 
-The integration of Vantmoor runs over 24 months in three tranches [@day1-handbook-2-6]. The board required stores and the webshop to trade without interruption through closing, and the business needed email, collaboration and finance reporting across both organizations from the first week [@day1-handbook-19-6]. Security had to protect both estates from Day 1 and then bring the acquired estate onto the acquirer's architecture without slowing the tranches.
+Quillmere closed the acquisition of Vantmoor Stores on 1 November 2024: 40 stores, about 46 applications, one directory, a webshop with 1.4 million customer accounts, a supplier portal, flat store networks, endpoint detection on about 61% of devices and a security team of three [@day1-handbook-19-6]. The integration runs over 24 months in three tranches [@day1-handbook-2-6]. This roadmap places the security work of the integration in those tranches.
+
+Four drivers shape it:
+
+- **Trading continues.** Stores and the webshop trade without interruption; stores tolerate two hours offline at most, so store work runs overnight [@day1-handbook-6-6].
+- **The business works together from week one.** Email, collaboration and finance reporting cross both organizations from the first week [@day1-handbook-19-6].
+- **The acquirer must not inherit a compromise.** Detection on the acquired estate came before any connection, and every widening of the connection waits for checks.
+- **Deadlines outside security.** The acquired customer platform's contract ends 14 months after closing [@day1-handbook-8-6], and the next PCI DSS assessment includes the acquired stores [@day1-handbook-11-6].
 
 <!-- standards -->
 
 # Baseline Architecture {#sec-baseline_architecture}
 
-On Day 1 the acquired estate received endpoint detection, reset privileged credentials, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre. A connection zone allowed nine flows: email routing, collaboration federation, finance reporting and six application integrations; a one-way trust let acquired users reach three acquirer applications [@day1-handbook-19-6].
+The baseline is the acquired estate on 1 December 2024, 30 days after closing. On Day 1 it received endpoint detection on all endpoints and servers, reset privileged credentials, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre [@day1-handbook-19-6]. @fig-zone shows how the two estates are joined.
+
+```diagram
+type: c4-container
+id: fig-zone
+title: "The estates on Day 1: joined only through the connection zone"
+alt: "Two estates. The acquirer estate holds the security operations centre, the connection zone and the acquirer applications with email and collaboration. The acquired estate holds the log collector with endpoint detection, the acquired directory and the acquired applications and webshop. The connection zone, run by the acquirer, allows nine flows: email routing, collaboration federation, finance reporting and six application integrations; a one-way trust lets acquired users reach three acquirer applications. Logs and detections from the acquired estate flow to the security operations centre."
+legend: auto
+orientation: landscape
+contrast: aa
+boundaries:
+  - {id: acquirer, label: "Acquirer estate", contains: [soc, zone, apps]}
+  - {id: acquired, label: "Acquired estate", contains: [collector, dir, aapps]}
+elements:
+  - {id: soc, kind: container, label: "Security operations centre", technology: "Acquirer SOC", description: "Monitors both estates", at: [0, 0]}
+  - {id: zone, kind: container, label: "Connection zone", technology: "Filtered, logged", description: "Nine allowed flows", at: [0, 1]}
+  - {id: apps, kind: container, label: "Acquirer applications", technology: "Email, collaboration, finance", description: "Three reachable by acquired users", at: [0, 2]}
+  - {id: collector, kind: container, label: "Log collector", technology: "With endpoint detection", description: "99% of devices in three weeks", at: [1, 0]}
+  - {id: dir, kind: container, label: "Acquired directory", technology: "Privileged credentials reset", description: "One-way trust only", at: [1, 1]}
+  - {id: aapps, kind: container, label: "Acquired applications", technology: "About 46, webshop, portal", description: "Six integrations allowed", at: [1, 2]}
+relations:
+  - {from: collector, to: soc, label: "Logs, detections", technology: "TLS"}
+  - {from: dir, to: zone, label: "One-way trust", technology: "Kerberos"}
+  - {from: aapps, to: zone, label: "Integrations", technology: "HTTPS"}
+  - {from: zone, to: apps, label: "Allowed flows", technology: "HTTPS, SMTP"}
+```
+
+The connection zone is the bridging control between the estates: nothing crosses except the nine flows, and every flow has an owner and a check it passed. Two other bridges stand in for eliminations still to come: endpoint detection, for the flat networks and unmanaged devices, and central log collection, for the acquired directory's own logging [@day1-handbook-2-6].
 
 # Target Architecture {#sec-target_architecture}
 
-At the end of the third tranche the acquired stores, staff and customers use the acquirer's security architecture: one workforce identity provider with the acquired directory switched off [@day1-handbook-6-6], one customer identity platform [@day1-handbook-8-6], the site template with validated point-to-point encryption terminals [@day1-handbook-11-6] and no connection zone, because there is one estate.
+At the end of the third tranche the acquired stores, staff and customers use the acquirer's security architecture:
+
+- one workforce identity provider driven by human resources, with the acquired directory switched off after 30 days without authentication traffic [@day1-handbook-6-6];
+- one customer identity platform, with acquired accounts merged only after proof of control of the email [@day1-handbook-8-6];
+- the site template with validated point-to-point encryption terminals in every store [@day1-handbook-11-6];
+- just-in-time privilege instead of standing administrator rights [@day1-handbook-7-6];
+- one security operations centre, and no connection zone, because there is one estate.
 
 # Gap Analysis {#sec-gap_analysis}
 
-The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by domain; each became a work package below.
+The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by building block, and the control matrix shows the Annex A controls behind them. Each gap belongs to exactly one work package below; the four webshop information-handling controls that have no package yet are proposed for SW-04.
 
 # Transition Plateaus {#sec-transition_plateaus}
 
 ## T1 Stable Day 1 {#sec-plateau-t1}
 
-The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6].
+Months 0 to 6. The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6]. The federated practice takes in the acquired security team, and the joint incident response plan replaces the retainer-only arrangement. **Gate:** no open critical detection on the acquired estate, every flow in the zone owned and reviewed, service accounts of the acquired directory inventoried.
 
 ## T2 Shared Commerce {#sec-plateau-t2}
 
-One workforce identity, the customer accounts merged after proof of control, standing privilege removed and the stores on the site template.
+Months 6 to 15. Identity, privilege, customers and stores move onto the acquirer's architecture. The connection zone widens as each package passes its checks: acquired users reach more acquirer applications as their identities move to the one provider, and stores join the acquirer's store services as each is rebuilt on the site template. **Gate:** acquired stores on the template, customer accounts merged before the contract ends, standing privilege removed, restore tests passed for the applications that remain.
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-The webshop is retired, the acquired directory is switched off and the connection zone is closed.
+Months 15 to 24. The webshop is retired, the acquired directory is switched off and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
 <!-- roadmap-plan -->
 
+The packages follow one ordering rule: identity comes before what depends on who people are. Standing privilege cannot be removed from accounts that are about to disappear, and the connection zone cannot close while acquired users still sign in to the acquired directory. SW-08 therefore finishes after SW-03, although it may start once customers and stores have moved.
+
+| Package | Effort and cost | Basis |
+| :--- | :--- | :--- |
+| SW-02 Day-1 baseline | About 1.3 million euros over six months, with a temporary team of eight | [@day1-handbook-19-6] |
+| SW-03 One workforce identity | Part of a 20-month consolidation of about 9,000 days across both organizations | [@day1-handbook-6-6] |
+| SW-04 Customer account merge | About 11 months and 1,400 days | [@day1-handbook-8-6] |
+| SW-05 Standing privilege | Part of an eight-month programme of about 1,600 days | [@day1-handbook-7-6] |
+| SW-06 Site template and P2PE | Seven months, about 1.1 million euros | [@day1-handbook-11-6] |
+
+: Effort and cost of the largest packages {#tbl-effort}
+
+SW-03 and SW-05 are estate-wide programmes of which the acquired estate is one part; their figures are for the whole programme.
+
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
-| Risk | Mitigation |
-| :--- | :--- |
-| A credential reset breaks an unrecorded dependency | Discover service accounts from sign-in logs and scheduled tasks before any reset; staged resets with named application owners [@day1-handbook-19-6] |
-| A widened flow lets a compromise cross the estates | Widen the connection zone only when the tranche's checks pass |
-| Account linking creates a takeover path | Proof of control of the email at the time of linking [@day1-handbook-8-6] |
-| Store network work closes a store | Overnight changes, store by store [@day1-handbook-11-6] |
+| Risk | Likelihood | Mitigation |
+| :--- | :--- | :--- |
+| A credential reset breaks an unrecorded dependency | Happened on Day 3 | Discover service accounts from sign-in logs and scheduled tasks before any reset; staged resets with named application owners [@day1-handbook-19-6] |
+| A widened flow lets a compromise cross the estates | Low | Widen the connection zone only when the tranche's checks pass; detection on both sides of every flow |
+| Account linking creates a takeover path | Medium | Proof of control of the email at the time of linking; linking events in takeover detection [@day1-handbook-8-6] |
+| Store network work closes a store | Low | Overnight changes, store by store [@day1-handbook-11-6] |
+| Temporary trusts outlive their tranche | Medium | Every trust and flow has an end date at a tranche gate; two-way trusts removed by month 9 [@day1-handbook-6-6] |
+| A remote access tool left by a supplier is used | Found in week one | Remove on detection; suppliers only on named accounts [@day1-handbook-19-6] |
 
 : Dependencies and risks {#tbl-risks}
 
-On the third day after closing, the reset of privileged credentials included a service account that distributed nightly price and promotion files to the 40 acquired stores. The stores opened with the previous day's prices, and staff applied discounts by hand for about four hours [@day1-handbook-19-6]. The first risk above is that lesson.
+## The Day-3 price failure {#sec-day3}
+
+The first risk is not hypothetical. On the third day after closing, the reset of privileged credentials in the acquired directory included a service account that distributed nightly price and promotion files to the 40 acquired stores. Nobody had recorded it as a dependency. @fig-day3 follows the failure from the reset to the changes it caused [@day1-handbook-19-6].
+
+```diagram
+type: incident-timeline
+id: fig-day3
+title: "Day 3: a credential reset stops the nightly price files"
+alt: "Timeline. On the evening of Day 3 the privileged credential reset includes the price distribution service account. That night the price and promotion job cannot sign in. At opening the 40 acquired stores trade with the previous day's prices and without the week's promotions. Staff apply discounts by hand at the tills. The account is restored and the files resent about four hours later. The review adds service account discovery before any reset, staged resets with named application owners and the price flow on the Day-1 runbook's critical path."
+phases:
+  - {id: change, label: Change}
+  - {id: detect, label: Detect}
+  - {id: respond, label: Respond}
+  - {id: recover, label: Recover}
+events:
+  - {id: reset, time: "Day 3 evening", label: Privileged reset includes price service account, phase: change}
+  - {id: job, time: "Night", label: Price and promotion job cannot sign in, phase: change}
+  - {id: open, time: "Opening", label: 40 stores open with old prices, kind: milestone, phase: detect}
+  - {id: manual, time: "Opening", label: Staff apply discounts by hand, kind: action, phase: respond}
+  - {id: trace, time: "Morning", label: Failure traced to the reset, phase: respond}
+  - {id: restore, time: "About 4 h", label: Account restored; files resent, kind: action, phase: recover}
+  - {id: discover, time: "Review", label: Discovery and owners before every reset, kind: action, phase: recover}
+  - {id: runbook, time: "Review", label: Price flow on the runbook's critical path, kind: action, phase: recover}
+```
+
+The times between the reset and opening, and when the failure was traced, are not in the handbook; they are the case's reading [@day1-assumptions]. The lesson for the roadmap is that every later package that removes or replaces credentials (SW-03, SW-05, SW-08) starts with the same discovery step, and its gate checks it.
 
 # Governance {#sec-governance}
 
-The chief information security officer approves each widening of the connection zone. The security work packages report to the integration programme board with the tranches; a tranche is not closed while its security work package is open.
+The chief information security officer approves each widening of the connection zone. The security work packages report to the integration programme board with the tranches; a tranche is not closed while its security work package is open. The roadmap is reviewed at each tranche gate, and when a package's measures miss their target for two months in a row.

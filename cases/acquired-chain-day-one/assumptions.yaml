@@ -8,17 +8,22 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the companies unnamed."
     status: proposed
   - id: control-statuses
-    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate; exclusions of A.8.4 and A.8.28"
+    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; exclusions of A.8.4 and A.8.28"
     used_in: [control-matrix]
     why: "The handbook gives the Day-1 controls and the gap counts, not a Statement of Applicability."
     status: proposed
   - id: gap-blocks
-    value: "the building blocks of the gap analysis, the bridging controls named as endpoint detection, log collection and the connection zone, and the work package for each gap"
+    value: "the names and results of the 18 critical standards, the building blocks of the gap analysis, the bridging controls named as endpoint detection, log collection and the connection zone, and the work package for each gap"
     used_in: [gap-analysis, roadmap]
     why: "The handbook gives 18 standards, 11 gaps and 3 bridging controls without listing them."
     status: proposed
   - id: work-package-dates
-    value: "security work packages SW-01 to SW-07 and their quarters"
+    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria"
     used_in: [roadmap]
     why: "The handbook gives durations of the related programmes, not one security roadmap."
+    status: proposed
+  - id: day3-times
+    value: "the times between the Day-3 reset, the failed nightly job, opening and the tracing of the failure"
+    used_in: [roadmap]
+    why: "The handbook gives the Day-3 failure and its four hours of manual discounts, not the hour-by-hour sequence."
     status: proposed
