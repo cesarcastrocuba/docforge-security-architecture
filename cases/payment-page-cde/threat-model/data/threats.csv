@@ -9,3 +9,6 @@ T-07,inventory,R,Nobody can say who approved a script on the page,medium,medium,
 T-08,reports,D,A flood of CSP reports hides a real violation,medium,medium,Reports grouped by directive and source before alerting; alert on any new script source,mitigated,low
 T-09,monitor,S,The synthetic browser is served a clean page while customers get a changed one,low,high,Monitor runs from several networks and browser profiles; CSP reports from real customers cover the gap,accepted,medium
 T-10,page,E,A message from another frame is trusted by the payment page script,low,high,postMessage handlers check origin and message syntax; tested in the checkout bundle,mitigated,low
+T-11,bff,I,A cached copy of the page reuses one nonce so an injected script can carry it,low,high,Payment page marked no-store and never cached; nonce generated per response; header test in the pipeline,mitigated,low
+T-12,page,T,A script changes the form target so the payment step submits to another site,low,high,CSP form-action 'self'; synthetic browser compares the page with the baseline,mitigated,low
+T-13,page,S,A tag on an earlier checkout page sends customers to a fake payment page,medium,high,Same inventory and change detection on the other checkout pages; tag manager changes on checkout pages through the design authority,mitigated,low

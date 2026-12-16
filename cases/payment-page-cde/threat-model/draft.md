@@ -31,22 +31,35 @@ document_control:
 
 # Scope and Assets {#sec-scope_and_assets}
 
-This model covers the payment page of Quillmere's online checkout: the page type served by the checkout backend for frontend, the scripts it loads, the payment provider's hosted fields and the 3-D Secure challenge, and the controls that watch the page [@pay-handbook-17-6]. It follows the four questions of the OWASP Threat Modeling process and applies STRIDE to each element of the data-flow diagram.
+This model covers the payment page of Quillmere's online checkout: the page type served by the checkout backend for frontend, the scripts it loads, the payment provider's hosted fields and the 3-D Secure challenge, and the controls that watch the page [@pay-handbook-17-6]. It follows the four questions of the OWASP Threat Modeling process (what are we working on, what can go wrong, what are we going to do about it, did we do a good enough job) and applies STRIDE to each element of the data-flow diagram. Version 1.0 modelled the page as designed; version 1.1 adds what enforcement taught us.
 
-The assets are:
+The trigger was a card-skimming script found on a marketing page in the year the security programme started [@pay-handbook-a1]. That script did not reach the payment page, but the payment page loaded 47 scripts, marketing could add more through the tag manager without a release, and nothing compared what customers actually received with what had been approved [@pay-handbook-17-6]. PCI DSS v4.0.1 made two answers mandatory from 31 March 2025: requirement 6.4.3 (inventory, authorization and integrity of every payment page script) and requirement 11.6.1 (detection of unauthorized changes to the page and its security headers, at least weekly) [@pay-handbook-5-6].
 
-- **Card details**, typed by the customer into the provider's hosted fields; they never reach Quillmere's servers because the provider tokenizes them [@pay-handbook-11-6].
-- **The payment page itself**: the scripts it runs and its security headers, which PCI DSS requirements 6.4.3 and 11.6.1 protect [@pay-handbook-17-6].
-- **Customer and order data** shown on the page: name, address, basket and amount.
-- **The script inventory and baseline** that say what the page may contain.
+## Assets {#sec-assets}
 
-The trigger for the model was a card-skimming script found on a marketing page in the year the security programme started [@pay-handbook-a1].
+| Asset | Why it matters | Where it lives |
+| :--- | :--- | :--- |
+| Card details | The skimmer's target; their theft is a reportable breach and a PCI DSS failure | Typed into the provider's hosted fields; tokenized by the provider and never sent to Quillmere [@pay-handbook-11-6] |
+| The payment page | Every script on it runs with the page's privileges and can draw over the hosted fields | Built per request by the checkout backend for frontend |
+| Security headers | The CSP is the control that limits scripts, frames and connections; a weakened header disarms it | Set by the backend for frontend, checked by the synthetic browser |
+| Customer and order data | Name, address, basket and amount, visible to any script on the page | Rendered into the page |
+| Script inventory and baseline | Say what the page may contain; tampering with them hides an attack | Inventory store, changed only through the design authority |
+
+: Assets of the payment page {#tbl-assets}
+
+## Attackers we design against {#sec-attackers}
+
+- **Skimming groups** who inject a script that copies what customers type and sends it to a collection domain. They reach a page through a third-party script, a compromised library or a tag manager account, not through the retailer's servers.
+- **A compromised supplier.** A supplier whose script the page loads changes it at its own origin, deliberately or because the supplier itself was breached. The page cannot tell the new script from the old one unless the version is pinned or its hash is compared.
+- **A well-meaning insider.** A marketing user adds a tag to a checkout page to measure a campaign. The handbook records two such changes on the other checkout pages in the first six months; both were blocked before production [@pay-handbook-5-6].
+
+The model does not cover attacks on the provider's environment, which the provider evidences, nor attacks on customers' devices, which no page control can stop.
 
 <!-- standards -->
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
-The diagram shows the payment page in the customer's browser, the provider's hosted fields and the issuer's 3-D Secure challenge, the third-party scripts the page still loads, and the checkout platform: the backend for frontend, the synthetic browser, the CSP report collector and the script inventory.
+@fig-dfd shows the payment page in the customer's browser, the provider's hosted fields and the issuer's 3-D Secure challenge, the third-party scripts the page still loads, and the checkout platform: the backend for frontend, the synthetic browser, the CSP report collector and the script inventory.
 
 ```diagram
 type: dataflow
@@ -54,16 +67,16 @@ id: fig-dfd
 orientation: landscape
 title: Payment page data flow
 elements:
-  - {id: customer, kind: external, label: Customer, at: [0, 1]}
+  - {id: customer, kind: external, label: Customer, at: [1, 0]}
   - {id: page, kind: process, label: 1. Payment page, at: [1, 1]}
-  - {id: fields, kind: process, label: 4. Hosted fields (provider), at: [1, 2]}
-  - {id: acs, kind: external, label: Issuer 3-D Secure, at: [1, 3]}
-  - {id: thirdparty, kind: external, label: Third-party scripts, at: [1, 0]}
-  - {id: bff, kind: process, label: 2. Checkout BFF, at: [2, 1]}
-  - {id: reports, kind: store, label: D1 CSP reports, at: [2, 2]}
+  - {id: fields, kind: process, label: 4. Hosted fields (provider), at: [2, 1]}
+  - {id: acs, kind: external, label: Issuer 3-D Secure, at: [2, 0]}
+  - {id: thirdparty, kind: external, label: Third-party scripts, at: [0, 1]}
+  - {id: bff, kind: process, label: 2. Checkout BFF, at: [0, 2]}
+  - {id: reports, kind: store, label: D1 CSP reports, at: [1, 2]}
   - {id: soc, kind: external, label: Security operations, at: [2, 3]}
-  - {id: inventory, kind: store, label: D2 Script inventory, at: [3, 1]}
-  - {id: monitor, kind: process, label: 3. Synthetic browser, at: [3, 2]}
+  - {id: inventory, kind: store, label: D2 Script inventory, at: [0, 3]}
+  - {id: monitor, kind: process, label: 3. Synthetic browser, at: [1, 3]}
 boundaries:
   - {id: platform, label: Checkout platform, contains: [bff, reports, inventory, monitor]}
 relations:
@@ -79,40 +92,98 @@ relations:
   - {from: monitor, to: soc, label: differences}
 ```
 
+The nine scripts the page may load are the retailer's checkout bundle, the provider's hosted-fields and 3-D Secure scripts, fraud device fingerprinting and consent management, each in one or more files [@pay-handbook-17-6]. Card details travel only on the flow from the customer to the hosted fields; no flow carries them to the checkout platform.
+
 # Trust Boundaries {#sec-trust_boundaries}
 
-- **Browser to checkout platform.** The browser is untrusted. The page is built on the server with a fresh nonce per response, and everything it may load is named in its CSP.
-- **Page to hosted fields.** The provider's iframes are a separate origin. The page cannot read card details, but a script on the page could draw a form over them [@pay-handbook-17-6].
-- **Page to third-party scripts.** Fraud fingerprinting, consent management and the provider's scripts run with the page's privileges; each is an approved supplier with an owner in the inventory.
-- **Provider to issuer.** The 3-D Secure challenge is loaded in a frame from the issuer's domain, which Quillmere does not control.
+| Boundary | What crosses it | Why it is a boundary |
+| :--- | :--- | :--- |
+| Browser to checkout platform | Basket, address and the page with its nonce and headers | The browser is untrusted; the server builds each page with a fresh nonce, and everything the page may load is named in its CSP |
+| Page to hosted fields | Messages between the page and the provider's iframes | Separate origins: the page cannot read card details, but a script on the page could draw a form over them [@pay-handbook-17-6] |
+| Page to third-party scripts | Script code loaded from the supplier's origin | Fraud fingerprinting, consent management and the provider's scripts run with the page's privileges; each has an owner in the inventory |
+| Provider to issuer | The 3-D Secure challenge | Loaded in a frame from the issuer's domain, which neither Quillmere nor the provider controls |
+| Checkout platform to security operations | CSP reports and synthetic-browser differences | Alerts leave the team that owns the page; their quality decides how fast anyone reacts |
+
+: Trust boundaries of the payment page {#tbl-boundaries}
 
 # Threats {#sec-threats}
 
-Each threat is rated with the OWASP Risk Rating Methodology on three levels; the risk level is the product of likelihood and impact.
+Each threat is rated with the OWASP Risk Rating Methodology on three levels; the risk level is the product of likelihood and impact. Ratings are the team's judgement at version 1.1 [@pay-assumptions].
 
 <!-- threat-table -->
 
+## How an attacker would get the card details {#sec-attack-tree}
+
+@fig-attack-tree puts the threats together from the skimmer's side. An attacker needs both a script that runs on the page and a way to get the data out; every leaf names the control that answers it.
+
+```diagram
+type: attack-tree
+id: fig-attack-tree
+title: "Capture card details on the payment page"
+alt: "Attack tree. To capture card details the attacker needs both a script running on the payment page and a way to get the data out. A script can run through the tag manager, which the payment page no longer loads; through a changed supplier script, answered by pinning and hash comparison every 15 minutes; through a changed first-party bundle, answered by Subresource Integrity and pipeline-only releases; or through a cached page that reuses one nonce, answered by no caching of the page. Data can leave through a connection to the attacker's domain, blocked by the connect-src allowlist; through a fake form drawn over the hosted fields, blocked by frame-src and change detection; or through a form submitted elsewhere, blocked by form-action."
+nodes:
+  - {id: goal, label: Capture card details on the payment page, gate: and}
+  - {id: run, label: Run a script on the page, parent: goal}
+  - {id: tag, label: Add a tag through the tag manager, parent: run, feasibility: low, mitigations: [No tag manager on the payment page]}
+  - {id: supplier, label: Change a supplier script at its origin, parent: run, feasibility: medium, mitigations: [Pinned versions where allowed, Hash compared every 15 minutes]}
+  - {id: bundle, label: Change the first-party bundle, parent: run, feasibility: low, mitigations: [Subresource Integrity, Releases only through the pipeline]}
+  - {id: exfil, label: Get the data out, parent: goal}
+  - {id: connect, label: Send data to a collection domain, parent: exfil, feasibility: low, mitigations: [connect-src allowlist, Violation reports]}
+  - {id: overlay, label: Draw a fake card form over the fields, parent: exfil, feasibility: medium, mitigations: [Baseline comparison of the page]}
+  - {id: submit, label: Submit a form to another site, parent: exfil, feasibility: low, mitigations: ["form-action 'self'"]}
+```
+
+A cached page that reuses one nonce (T-11) is left out of the tree because the page is never cached. The tree has two consequences for the design. First, a single control on either side is not enough: CSP limits where data can go, but an overlay drawn inside the page's own origin and read by an allowed script still needs the baseline comparison to be noticed. Second, the cheapest branch left to an attacker is a supplier script that cannot be pinned, which is why it is the main residual risk below.
+
 # Mitigations {#sec-mitigations}
 
-- **Fewer scripts (T-01, T-04).** The payment step became its own page type, with no tag manager and only the scripts payment needs: the checkout bundle, the provider's hosted fields and 3-D Secure scripts, fraud fingerprinting and consent management, nine in total, down from 47 [@pay-handbook-17-6].
-- **Content Security Policy (T-01, T-02, T-04).** A nonce-based CSP restricts scripts, frames and connections. It ran in report-only mode for four weeks before enforcement.
-- **Integrity (T-03, T-05).** First-party bundles use Subresource Integrity; third-party scripts are pinned to reviewed versions where the provider allows it.
-- **Inventory and approval (T-07).** Each script has an owner, a purpose and an approval; adding one is a change through the design authority.
+- **Fewer scripts (T-01, T-04, T-13).** The payment step became its own page type, with no tag manager and only the scripts payment needs, nine in total, down from 47 [@pay-handbook-17-6]. Every script that is not on the page is one less supplier whose compromise reaches card entry.
+- **Content Security Policy (T-01, T-02, T-04, T-11, T-12).** A nonce-based CSP restricts scripts, frames, connections and form targets. It ran in report-only mode for four weeks before enforcement [@pay-handbook-17-6]. @tbl-csp lists the directives and the threats each one answers.
+- **Integrity (T-03, T-05).** First-party bundles use Subresource Integrity; third-party scripts are pinned to reviewed versions where the provider allows it [@pay-handbook-17-6].
+- **Inventory and approval (T-07).** Each script has an owner, a purpose and an approval; adding one is a change through the design authority [@pay-handbook-17-6].
 - **Change detection (T-02, T-05, T-08, T-09).** CSP violation reports and a synthetic browser that loads the page every 15 minutes, compares scripts and headers with the approved baseline and alerts security operations [@pay-handbook-17-6].
-- **3-D Secure (T-06).** Frame sources follow the provider's documented 3-D Secure configuration, synthetic tests run challenge flows with test cards from several issuers, and a new or tightened directive starts in report-only mode.
+- **3-D Secure (T-06).** Frame sources follow the provider's documented 3-D Secure configuration, synthetic tests run challenge flows with test cards from several issuers, and any new or tightened directive starts in report-only mode [@pay-handbook-17-6].
+
+| Directive | Value | Answers |
+| :--- | :--- | :--- |
+| `script-src` | A fresh nonce per response and the origins of the approved scripts | T-01, T-11 |
+| `frame-src` | The provider's hosted-fields origin and the 3-D Secure sources from the provider's documented configuration | T-02, T-06 |
+| `connect-src` | The checkout platform, the provider's API and the fraud supplier's collector | T-04 |
+| `form-action` | `'self'` | T-12 |
+| `object-src`, `base-uri` | `'none'` | T-01 |
+| `frame-ancestors` | `'none'` | Framing of the page by another site |
+| `report-to` | The CSP report collector | T-08, change detection |
+
+: Content Security Policy of the payment page {#tbl-csp}
+
+The directive values are the case's design, built from the controls the handbook names [@pay-assumptions].
+
+## Exposure window {#sec-exposure}
+
+Detection is not prevention, so the model states how long a missed threat could run. A changed script from a pinned supplier, or a changed first-party bundle, fails its integrity check in the browser and never runs. A changed script from an unpinned supplier runs until the synthetic browser's next load notices the new hash, at most 15 minutes, plus the time security operations takes to triage and the supplier or the checkout team takes to remove it [@pay-handbook-17-6]. CSP reports from real customers usually arrive sooner, but only when the changed script tries something the policy forbids. A script that stays within the policy and only reads the page is visible only to the baseline comparison.
 
 # Residual Risk {#sec-residual_risk}
 
 <!-- risk-matrix -->
 
-Two residual risks remain medium and are accepted by the design authority. Some suppliers do not allow their script to be pinned (T-03); the synthetic browser detects a change within 15 minutes, but not before customers load it. A changed page served only to customers (T-09) is seen by CSP reports, not by the synthetic browser. Both are reviewed when a supplier changes its delivery model.
+Two residual risks remain medium and are accepted by the design authority.
+
+- **Unpinned supplier scripts (T-03).** Some suppliers do not allow their script to be pinned. Each such script has a recorded decision in the inventory, and the synthetic browser compares its hash every 15 minutes, but a change still reaches customers before it is noticed. The acceptance is reviewed when a supplier changes its delivery model, and pinning is a selection criterion for any new supplier.
+- **A page changed only for customers (T-09).** A server-side change that serves the monitor a clean page is seen by CSP reports, not by the synthetic browser. Releases only through the pipeline and Subresource Integrity make the change hard to make; the monitor runs from several networks and browser profiles to make it hard to target.
+
+Accepted risks are re-rated when a threat-intelligence report names a technique against one of the nine scripts, and at every version of this model.
 
 # Assumptions {#sec-assumptions}
 
 - Card details are entered only in the provider's hosted fields; the provider tokenizes them [@pay-handbook-11-6].
-- The checkout backend for frontend is the only server that serves the payment page.
+- The checkout backend for frontend is the only server that serves the payment page, and the page is never cached by a content delivery network.
 - Security operations triages change-detection alerts in hours, not days [@pay-assumptions].
+- The provider's 3-D Secure configuration lists every issuer domain its challenge flow can frame.
 
 # Validation {#sec-validation}
 
-The model was reviewed with the checkout team before the redesign and again two weeks after CSP enforcement, when customers of one card issuer could not complete 3-D Secure challenges: about 1.5% of card payments failed for two hours on a weekday evening before CSP reports were correlated with the payment failures [@pay-handbook-17-6]. T-06 was added then. The model is reviewed again when a script is added to the page or the provider changes its 3-D Secure configuration.
+The model was reviewed with the checkout team before the redesign and again two weeks after CSP enforcement. On a weekday evening that week, customers of one card issuer could not complete 3-D Secure challenges, because the issuer's challenge page was loaded in a frame from a domain the frame directive did not allow; about 1.5% of card payments failed for two hours before CSP reports were correlated with the payment failures and the policy was adjusted [@pay-handbook-17-6].
+
+The lesson for the model was that version 1.0 treated the CSP only as a security control and never as a source of availability failures. T-06 was added as a denial-of-service threat against the issuer's element, with three answers: frame sources taken from the provider's documented configuration, synthetic challenge flows with test cards from several issuers, and a report-only period for any new or tightened directive [@pay-handbook-17-6]. The case also adds an alert that joins frame-src violations with the payment failure rate by issuer, so that the correlation that took two hours is made by a rule [@pay-assumptions].
+
+The model is reviewed again when a script is added to the page, when a supplier changes how it serves its script, when the provider changes its 3-D Secure configuration, and before the other checkout pages adopt the pattern.

@@ -16,13 +16,13 @@ Kicker: Security steering group
 The cardholder data environment before the PCI DSS assessment
 
 Note:
-The assessment is eight months away [@pay-handbook, Section 11.6]. Two changes decide it: the acquired stores' networks and the payment page. We ask the group to approve both and their cost.
+The assessment is eight months away [@pay-handbook, Section 11.6]. Two changes decide it: the acquired stores' networks and the payment page. We ask the group to approve both and their cost. Everything about results in this deck is a target.
 
 ---
 
 <!-- layout: section -->
 # The acquired stores
-About 2,300 devices in scope that need not be
+Thousands of devices in scope that need not be
 
 ---
 
@@ -39,13 +39,54 @@ Kicker: Three ways to handle the acquired stores
 Source: [@pay-handbook, Section 11.6]
 
 Note:
-With validated point-to-point encryption, card data is encrypted at the terminal and unreadable to anything on the store network. The work runs overnight, store by store, so no store closes.
+With validated point-to-point encryption, card data is encrypted at the terminal and unreadable to anything on the store network. The provider's solution is the one the original stores already use, so we add no new supplier.
+
+---
+
+<!-- layout: cards -->
+Kicker: How the stores change
+# Overnight, store by store, no store closes
+
+## Network
+- Standard seven-segment template
+- Network access control by device certificate
+
+## Terminals
+- P2PE models already used in original stores
+- Managed from the central segment
+
+## Proof
+- Segmentation test in all 40 acquired stores
+- And in 20 sampled original stores
+
+Source: [@pay-handbook, Section 11.6]
+
+Note:
+Stores tolerate two hours offline, so every cutover fits a night. Allowed flows from the terminal segment go only to the provider's endpoints and the management segment. The segmentation tests are what the assessor will read.
 
 ---
 
 <!-- layout: section -->
 # The payment page
-From 47 scripts to the 9 payment needs
+Only the scripts payment needs
+
+---
+
+<!-- layout: comparison -->
+<!-- condensed: keep -->
+Kicker: Three ways to protect the payment page
+# Isolating the page cuts the attack surface and keeps the checkout
+
+| Option | Reduces scripts | Main drawback |
+| :--- | :--- | :--- |
+| Redirect to the provider's hosted page | Yes | Loss of checkout experience; conversion risk |
+| Monitoring only | No | Detects changes, leaves 47 scripts in place |
+| Isolate and control the page {.highlight} | Yes, to 9 | Checkout redesign; scripts governed for good |
+
+Source: [@pay-handbook, Section 17.6]
+
+Note:
+Monitoring alone would meet the letter of requirement 11.6.1 but leave every script that could skim a card on the page. Redirecting moves the risk to the provider but takes the checkout out of our hands in the peak season.
 
 ---
 
@@ -68,7 +109,76 @@ Kicker: What changes on the payment page
 Source: [@pay-handbook, Section 17.6]
 
 Note:
-This answers PCI DSS requirements 6.4.3 and 11.6.1, mandatory since 31 March 2025, and the card-skimming script of the trigger year [@pay-handbook, Section 5.6].
+This answers PCI DSS requirements 6.4.3 and 11.6.1, mandatory from 31 March 2025, and the card-skimming script of the trigger year. Adding a script to the page becomes a change through the design authority.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: What a skimmer would need
+# A script on the page and a way out: we close both
+
+```diagram
+type: attack-tree
+id: fig-deck-skim
+title: "Capture card details on the payment page"
+alt: "Attack tree. To capture card details an attacker needs both a script on the payment page and a way to get the data out. A script can arrive through the tag manager, removed from the page, or through a changed supplier script, answered by pinning and a hash check every 15 minutes. Data can leave through a connection to a collection domain, blocked by the CSP allowlist, or through a fake form over the provider's fields, caught by the baseline comparison."
+nodes:
+  - {id: goal, label: Capture card details on the payment page, gate: and}
+  - {id: run, label: Run a script on the page, parent: goal}
+  - {id: tag, label: Add a tag through the tag manager, parent: run, feasibility: low, mitigations: [No tag manager on the page]}
+  - {id: supplier, label: Change a supplier script, parent: run, feasibility: medium, mitigations: [Pinning and hash check]}
+  - {id: out, label: Get the data out, parent: goal}
+  - {id: connect, label: Send data to a collection domain, parent: out, feasibility: low, mitigations: [CSP connect allowlist]}
+  - {id: overlay, label: Draw a fake form over the fields, parent: out, feasibility: medium, mitigations: [Baseline compared every 15 min]}
+```
+
+Source: [@pay-handbook, Section 17.6]
+
+Note:
+The medium branches are the ones we keep watching: supplier scripts that cannot be pinned, and an overlay that stays inside the policy. Both are seen by the synthetic browser within 15 minutes, not prevented; the threat model records them as accepted residual risk.
+
+---
+
+<!-- layout: cards -->
+Kicker: What could go wrong in the change itself
+# Three risks we manage from the start
+
+## Blocking real payments
+- CSP report-only for four weeks
+- Watch payment failures by issuer
+
+## Supplier scripts we cannot pin
+- A recorded decision per script
+- Hash compared every 15 minutes
+
+## Evidence that misses scope
+- One common control set
+- Evidence filtered by the CDE inventory
+
+Source: [@pay-handbook, Section 5.6]
+
+Note:
+The page change is planned for about three months and the store programme for about seven; both finish before the assessment with time for the segmentation tests. Requests for evidence move to the common control set, which already serves ISO 27001 and NIS2.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: Targets we will report against
+# Six targets decide whether we are ready
+
+- Acquired-store devices in PCI DSS scope: about 2,300 fewer
+- Paths to terminals in segmentation tests: none
+- Scripts on the payment page: from 47 to 9
+- Page checked against its baseline: every 15 minutes
+- Conversion on the payment step: no measurable change
+- Requirements 6.4.3 and 11.6.1: in place with automated evidence
+
+Source: [@pay-handbook, Section 11.6]
+
+Note:
+The script, detection and conversion targets come from the payment page design in handbook Section 17.6. We report against them to this group monthly until the assessment.
 
 ---
 
@@ -78,11 +188,11 @@ Kicker: What we ask you to approve
 
 ## Acquired stores
 - Site template and P2PE terminals
-- About 1.1 million euros
+- About 1.1 million euros, seven months
 
 ## Payment page
 - Isolation, CSP and detection
-- About 180,000 euros
+- About 180,000 euros, three months
 
 ## Evidence
 - From the common control set
