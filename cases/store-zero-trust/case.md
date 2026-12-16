@@ -134,10 +134,10 @@ lifetime grow for distribution centres, whose picking waves run through the nigh
 
 | Document | Answers |
 | --- | --- |
-| [Reference architecture](reference-arch/draft.md) | Requirements 1, 2 and 4: the decision service, the site gateways, the signals and the logging path |
-| [ADR 0001](adr/0001-enclave-gateway-per-site/draft.md) | Requirement 3: why an enforcement gateway per site with cached decisions |
-| [Migration plan](migration-plan/draft.md) | The waves, the pilot and the rollback |
-| [Presentation](deck/draft.md) | The decision and its measures for the steering group |
+| Reference architecture | Requirements 1, 2 and 4: the decision service, the site gateways, the signals and the logging path |
+| ADR 0001 | Requirement 3: why an enforcement gateway per site with cached decisions |
+| Migration plan | The waves, the pilot and the rollback |
+| Presentation | The decision and its measures for the steering group |
 
 ## Trade-offs accepted
 
