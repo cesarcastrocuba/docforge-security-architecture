@@ -1,0 +1,5 @@
+summary: "Why the customer assistant acts with the customer's own delegated token and four narrow tools instead of the back-office API."
+section: "20.6"
+shows:
+  - "A MADR 4.0.0 record with the handbook's three options and the chosen one"
+  - "The constrained agent as a C4 container diagram, with enforcement outside the model"

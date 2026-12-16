@@ -1,0 +1,6 @@
+summary: "STRIDE threat model of the customer assistant, including direct and indirect prompt injection, after the first incident in production."
+section: "20.6"
+shows:
+  - "A data-flow diagram with trust boundaries around the model and the tools"
+  - "An attack tree of how an attacker would get money or data through the assistant"
+  - "Threats generated from a CSV file with ratings, mitigations and residual risk"
