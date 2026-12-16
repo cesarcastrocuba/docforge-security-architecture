@@ -1,0 +1,5 @@
+summary: "The go-live review of the migration unit and its patterns before the first cut-over of wave 1."
+section: "12.6"
+shows:
+  - "A Well-Architected checklist with security weighted for a landing zone, generated from a CSV file"
+  - "A go-with-conditions decision with the open items that must close before the personal-data applications move"

@@ -1,0 +1,5 @@
+summary: "The design authority deck that reports wave 1's security results and asks to carry the unit and its patterns into waves 2 and 3."
+section: "12.6"
+shows:
+  - "Results against the wave's targets with the incident timeline of the product-image outage"
+  - "Full and condensed variants from one draft"
