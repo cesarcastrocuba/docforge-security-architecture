@@ -79,3 +79,47 @@ sources:
     title: "Payment page case: illustrative assumptions (cases/payment-page-cde/assumptions.yaml)"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
+  - id: day1-handbook
+    title: "Security Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.0.0"
+  - id: day1-handbook-a1
+    title: "Security Architecture Handbook, Appendix A.1: The reference organization"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-security-cases.qmd"
+  - id: day1-handbook-2-6
+    title: "Security Architecture Handbook, Section 2.6: Standing up the practice after the acquisition"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch02-security-architecture-practice.qmd"
+  - id: day1-handbook-6-6
+    title: "Security Architecture Handbook, Section 6.6: Consolidating three workforce directories"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch06-identity-architecture.qmd"
+  - id: day1-handbook-7-6
+    title: "Security Architecture Handbook, Section 7.6: Removing standing privilege from store systems"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch07-authorization-and-access-governance.qmd"
+  - id: day1-handbook-8-6
+    title: "Security Architecture Handbook, Section 8.6: Merging customer accounts after the acquisition"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch08-customer-and-partner-identity.qmd"
+  - id: day1-handbook-11-6
+    title: "Security Architecture Handbook, Section 11.6: Segmenting the cardholder data environment"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch11-network-security-architecture.qmd"
+  - id: day1-handbook-19-6
+    title: "Security Architecture Handbook, Section 19.6: Day-1 security for the acquired chain"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd"
+  - id: day1-assumptions
+    title: "Day-1 case: illustrative assumptions (cases/acquired-chain-day-one/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-16"

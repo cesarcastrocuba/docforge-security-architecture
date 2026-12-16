@@ -1,0 +1,18 @@
+id,name,domain,baseline,target,resolution,category,solution,depends_on,work_package
+B-01,Security operations centre of the acquirer,business,yes,yes,,,,,
+B-02,Three-person security team of the acquired chain,business,yes,no,eliminate,people,Staff join the federated practice; one trained as domain security architect for stores,,SW-01
+B-03,Incident response plan for both organizations,business,no,yes,develop,process,Retainer and Day-1 runbook become a joint plan,,SW-01
+D-01,Acquired customer accounts with fast password hashes and unverified email,data,yes,no,eliminate,information,Wrapped hashes and merge only after proof of control,A-02,SW-04
+D-02,Customer identity platform of the acquirer,data,yes,yes,,,,,
+D-03,Card data readable on acquired store networks,data,yes,no,eliminate,information,Validated point-to-point encryption terminals,T-03,SW-06
+A-01,Acquired workforce directory,application,yes,no,eliminate,,Consolidation into one cloud identity provider,,SW-03
+A-02,One workforce identity provider,application,no,yes,develop,tools,Human resources drives one identity per person,,SW-03
+A-03,Standing privilege on acquired servers,application,yes,no,eliminate,process,Tiering and just-in-time elevation,A-02,SW-05
+A-04,Former supplier remote access tool,application,yes,no,eliminate,tools,Removed in the first week; suppliers on named accounts,,SW-02
+A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired with the commerce migration,D-01,SW-07
+T-01,Flat store networks in 40 stores,technology,yes,no,eliminate,facilities,Standard site template with enclave gateways and network access control,,SW-06
+T-02,Standard site template,technology,yes,yes,,,,,
+T-03,Terminal segment with P2PE in every store,technology,no,yes,develop,tools,Template and validated P2PE terminals,T-01,SW-06
+T-04,Endpoint detection on every device,technology,no,yes,procure,tools,Licences pre-staged before closing; 61% to 99% in three weeks,,SW-02
+T-05,Central log collection for the acquired estate,technology,no,yes,develop,tools,Log collector forwarding to the acquirer SOC,,SW-02
+T-06,Connection zone between the estates,technology,no,yes,develop,tools,Nine allowed flows widened as tranche checks pass,,SW-02

@@ -1,0 +1,5 @@
+summary: "The security work packages that take the acquired chain from a Day-1 baseline to one architecture, in the three integration tranches."
+section: "19.6, 2.6"
+shows:
+  - "Work packages and a quarterly timeline generated from a CSV file"
+  - "Transition plateaus aligned with the integration tranches"
