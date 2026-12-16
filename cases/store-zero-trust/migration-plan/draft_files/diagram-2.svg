@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.0 612.0" width="678.0pt" height="612.0pt" role="img">
+<title>Diagram</title>
+<desc>After the wave, handhelds and back-office PCs open sessions at the site gateway pair with device certificates. The gateway asks the central policy decision point for each new session, keeps a bounded cache for use when the decision point cannot be reached, and admits sessions to the store applications. Any other device reaches nothing.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="2.0" y="2.0" width="656.0" height="448.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="176.7" y1="120.0" x2="253.3" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="253.3,170.0 244.4,169.0 248.8,162.3" fill="#707070"/>
+<line x1="180.0" y1="220.0" x2="250.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="250.0,220.0 242.0,224.0 242.0,216.0" fill="#707070"/>
+<line x1="330.0" y1="270.0" x2="330.0" y2="470.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,470.0 326.0,462.0 334.0,462.0" fill="#707070"/>
+<line x1="410.0" y1="220.0" x2="480.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,220.0 472.0,224.0 472.0,216.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared handhelds</text>
+<text x="100.0" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Device</text>
+<text x="100.0" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">certificate]</text>
+<text x="100.0" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Badge and PIN per shift</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Back-office PCs</text>
+<text x="100.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Device</text>
+<text x="100.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">certificate]</text>
+<text x="100.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">No local admin rights</text>
+<rect x="20.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Any other device</text>
+<text x="100.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: No certificate]</text>
+<text x="100.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Reaches nothing</text>
+<rect x="250.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site gateway pair</text>
+<text x="330.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Enforcement</text>
+<text x="330.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">gateway]</text>
+<text x="330.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Bounded cache</text>
+<rect x="480.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store applications</text>
+<text x="560.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Store system,</text>
+<text x="560.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">stock, order back office]</text>
+<text x="560.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Only through the gateway</text>
+<rect x="250.0" y="470.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="512.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Policy decision point</text>
+<text x="330.0" y="524.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Central]</text>
+<text x="330.0" y="535.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Decides each new session</text>
+<rect x="197.6" y="135.0" width="34.8" height="20.0" fill="#FFFFFF"/>
+<text x="215.0" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Session</text>
+<text x="215.0" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[mTLS]</text>
+<rect x="197.6" y="210.0" width="34.8" height="20.0" fill="#FFFFFF"/>
+<text x="215.0" y="219.0" font-size="8.0" text-anchor="middle" fill="#444444">Session</text>
+<text x="215.0" y="227.4" font-size="6.4" text-anchor="middle" fill="#444444">[mTLS]</text>
+<rect x="286.2" y="354.0" width="87.6" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="363.0" font-size="8.0" text-anchor="middle" fill="#444444">Asks for a decision</text>
+<rect x="429.8" y="214.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="223.0" font-size="8.0" text-anchor="middle" fill="#444444">Admits</text>
+<rect x="6.0" y="421.8" width="78.8" height="23.2" fill="#FFFFFF"/>
+<text x="8.0" y="434.0" font-size="9.0" text-anchor="start" fill="#444444">Store</text>
+<text x="8.0" y="444.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="579.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="137.6" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="188.8" y1="585.0" x2="214.8" y2="585.0" stroke="#707070" stroke-width="1"/>
+<polygon points="214.8,585.0 206.8,589.0 206.8,581.0" fill="#707070"/>
+<text x="219.8" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

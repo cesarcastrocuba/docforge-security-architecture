@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1754.0 520.0" width="1754.0pt" height="520.0pt" role="img">
+<title>Diagram</title>
+<desc>Swimlanes for one site's cutover. The network team installs the gateway pair in bypass; end-user computing enrols the devices; the store manager enrols staff badges and PINs. After closing, the network team switches the gateway to enforce and runs the outage test. After the outage test passes, store support is on site for the first shift and security architecture reviews refusals for 14 days before the network team removes the old rules.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="1714.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="20.0" x2="110.0" y2="116.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="116.0" width="1714.0" height="96.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="212.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="212.0" width="1714.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="212.0" x2="110.0" y2="308.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="308.0" width="1714.0" height="96.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="308.0" x2="110.0" y2="404.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="404.0" width="1714.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="404.0" x2="110.0" y2="500.0" stroke="#444444" stroke-width="1"/>
+<line x1="196.0" y1="68.0" x2="282.0" y2="68.0" stroke="#707070" stroke-width="1"/>
+<polygon points="282.0,68.0 274.0,72.0 274.0,64.0" fill="#707070"/>
+<polyline points="402.0,68.0 502.0,68.0 502.0,136.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="502.0,136.0 498.0,128.0 506.0,128.0" fill="#707070"/>
+<polyline points="562.0,164.0 662.0,164.0 662.0,232.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="662.0,232.0 658.0,224.0 666.0,224.0" fill="#707070"/>
+<polyline points="722.0,260.0 822.0,260.0 822.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="822.0,96.0 826.0,104.0 818.0,104.0" fill="#707070"/>
+<line x1="882.0" y1="68.0" x2="922.0" y2="68.0" stroke="#707070" stroke-width="1"/>
+<polygon points="922.0,68.0 914.0,72.0 914.0,64.0" fill="#707070"/>
+<polyline points="1042.0,68.0 1142.0,68.0 1142.0,328.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="1142.0,328.0 1138.0,320.0 1146.0,320.0" fill="#707070"/>
+<polyline points="1202.0,356.0 1302.0,356.0 1302.0,424.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="1302.0,424.0 1298.0,416.0 1306.0,416.0" fill="#707070"/>
+<polyline points="1362.0,452.0 1462.0,452.0 1462.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="1462.0,96.0 1466.0,104.0 1458.0,104.0" fill="#707070"/>
+<line x1="1522.0" y1="68.0" x2="1608.0" y2="68.0" stroke="#707070" stroke-width="1"/>
+<polygon points="1608.0,68.0 1600.0,72.0 1600.0,64.0" fill="#707070"/>
+<ellipse cx="182.0" cy="68.0" rx="14.0" ry="14.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<rect x="282.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="342.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Gateway pair in</text>
+<text x="342.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">bypass</text>
+<rect x="442.0" y="136.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="502.0" y="167.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Enrol devices</text>
+<rect x="602.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="662.0" y="257.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Enrol badges and</text>
+<text x="662.0" y="270.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">PINs</text>
+<rect x="762.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="822.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Enforce and cut the</text>
+<text x="822.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">link</text>
+<rect x="922.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="982.0" y="71.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Outage test passed</text>
+<rect x="1082.0" y="328.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="1142.0" y="353.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">On site for first</text>
+<text x="1142.0" y="366.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">shift</text>
+<rect x="1242.0" y="424.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="1302.0" y="449.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Review refusals 14</text>
+<text x="1302.0" y="462.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">days</text>
+<rect x="1402.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="1462.0" y="71.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Remove old rules</text>
+<ellipse cx="1622.0" cy="68.0" rx="14.0" ry="14.0" fill="#FFFFFF" stroke="#444444" stroke-width="2"/>
+<rect x="22.0" y="61.4" width="63.4" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="71.4" font-size="9.0" text-anchor="start" fill="#444444">Network team</text>
+<rect x="22.0" y="151.8" width="48.6" height="24.5" fill="#FFFFFF"/>
+<text x="24.0" y="161.8" font-size="9.0" text-anchor="start" fill="#444444">End-user</text>
+<text x="24.0" y="173.0" font-size="9.0" text-anchor="start" fill="#444444">computing</text>
+<rect x="22.0" y="253.4" width="68.4" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="263.4" font-size="9.0" text-anchor="start" fill="#444444">Store manager</text>
+<rect x="22.0" y="349.4" width="68.4" height="13.2" fill="#FFFFFF"/>
+<text x="24.0" y="359.4" font-size="9.0" text-anchor="start" fill="#444444">Store support</text>
+<rect x="22.0" y="439.8" width="63.4" height="24.5" fill="#F5F7FA"/>
+<text x="24.0" y="449.8" font-size="9.0" text-anchor="start" fill="#444444">Security</text>
+<text x="24.0" y="461.0" font-size="9.0" text-anchor="start" fill="#444444">architecture</text>
+</g>
+</svg>

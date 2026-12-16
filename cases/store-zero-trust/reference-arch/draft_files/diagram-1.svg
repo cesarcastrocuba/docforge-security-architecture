@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820.8 482.1" width="820.8pt" height="482.1pt" role="img">
+<title>Diagram</title>
+<desc>Store staff sign in to a shared handheld with a badge and a PIN. The handheld opens sessions at the site gateway pair, the policy enforcement point, which asks the central policy decision point for each new session and admits the session to the store applications. The decision point takes identity and session risk from the identity provider, posture from device management and rules from the policy repository. The gateway writes every decision to the site log store, which forwards decisions to security operations.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="7.4" y="7.4" width="793.4" height="141.8" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="7.4" y="157.2" width="612.8" height="261.9" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="180.0" y1="219.9" x2="231.6" y2="219.9" stroke="#707070" stroke-width="1"/>
+<polygon points="231.6,219.9 223.6,223.9 223.6,215.9" fill="#707070"/>
+<line x1="311.6" y1="169.8" x2="311.6" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="311.6,120.0 315.6,128.0 307.6,128.0" fill="#707070"/>
+<line x1="391.6" y1="219.9" x2="447.6" y2="219.9" stroke="#707070" stroke-width="1"/>
+<polygon points="447.6,219.9 439.6,223.9 439.6,215.9" fill="#707070"/>
+<line x1="180.0" y1="70.0" x2="231.6" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="231.6,70.0 223.6,74.0 223.6,66.0" fill="#707070"/>
+<line x1="447.6" y1="70.0" x2="391.6" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="391.6,70.0 399.6,66.0 399.6,74.0" fill="#707070"/>
+<polyline points="628.2,85.5 620.2,85.5 620.2,142.6 419.6,142.6 419.6,85.5 391.6,85.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="391.6,85.5 399.6,81.5 399.6,89.5" fill="#707070"/>
+<line x1="311.6" y1="269.9" x2="311.6" y2="289.9" stroke="#707070" stroke-width="1"/>
+<polygon points="311.6,289.9 307.6,281.9 315.6,281.9" fill="#707070"/>
+<line x1="391.6" y1="339.9" x2="628.2" y2="339.9" stroke="#707070" stroke-width="1"/>
+<polygon points="628.2,339.9 620.2,343.9 620.2,335.9" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Identity provider</text>
+<text x="100.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: OIDC, SAML]</text>
+<text x="100.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Identity, session risk</text>
+<rect x="231.6" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="311.6" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Policy decision point</text>
+<text x="311.6" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Central, two</text>
+<text x="311.6" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">regions]</text>
+<text x="311.6" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Decides each new session</text>
+<rect x="447.6" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="527.6" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Device management</text>
+<text x="527.6" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Certificates,</text>
+<text x="527.6" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">posture]</text>
+<text x="527.6" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Posture hourly</text>
+<rect x="628.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="708.2" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Policy repository</text>
+<text x="708.2" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Policy as code]</text>
+<text x="708.2" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">140 scenario tests</text>
+<rect x="20.0" y="169.8" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="207.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared handheld</text>
+<text x="100.0" y="218.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Device</text>
+<text x="100.0" y="230.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">certificate]</text>
+<text x="100.0" y="241.3" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Badge and PIN per shift</text>
+<rect x="231.6" y="169.8" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="311.6" y="207.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site gateway pair</text>
+<text x="311.6" y="218.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Policy enforcement</text>
+<text x="311.6" y="230.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">point]</text>
+<text x="311.6" y="241.3" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Bounded decision cache</text>
+<rect x="447.6" y="169.8" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="527.6" y="207.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store applications</text>
+<text x="527.6" y="218.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Store system,</text>
+<text x="527.6" y="230.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">stock, order back office]</text>
+<text x="527.6" y="241.3" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Only through the gateway</text>
+<path d="M 231.6,301.9 L 231.6,377.9 A 80.0,12.0 0 0 0 391.6,377.9 L 391.6,301.9 Z" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="311.6" cy="301.9" rx="80.0" ry="12.0" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="311.6" y="332.7" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site log store</text>
+<text x="311.6" y="344.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Store and forward]</text>
+<text x="311.6" y="355.7" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Keeps decisions offline</text>
+<rect x="628.2" y="289.9" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="708.2" y="332.7" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Security operations</text>
+<text x="708.2" y="344.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="708.2" y="355.7" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Detection platform</text>
+<rect x="188.4" y="204.9" width="34.8" height="30.0" fill="#FFFFFF"/>
+<text x="205.8" y="213.9" font-size="8.0" text-anchor="middle" fill="#444444">Opens a</text>
+<text x="205.8" y="223.9" font-size="8.0" text-anchor="middle" fill="#444444">session</text>
+<text x="205.8" y="232.3" font-size="6.4" text-anchor="middle" fill="#444444">[mTLS]</text>
+<circle cx="311.6" cy="144.9" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="311.6" y="147.9" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">1</text>
+<rect x="391.6" y="208.9" width="48.0" height="22.0" fill="#FFFFFF"/>
+<text x="415.6" y="217.9" font-size="8.0" text-anchor="middle" fill="#444444">Admits the</text>
+<text x="415.6" y="227.9" font-size="8.0" text-anchor="middle" fill="#444444">session</text>
+<rect x="180.0" y="59.0" width="43.6" height="22.0" fill="#FFFFFF"/>
+<text x="201.8" y="68.0" font-size="8.0" text-anchor="middle" fill="#444444">Identity,</text>
+<text x="201.8" y="78.0" font-size="8.0" text-anchor="middle" fill="#444444">risk</text>
+<rect x="402.2" y="64.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="419.6" y="73.0" font-size="8.0" text-anchor="middle" fill="#444444">Posture</text>
+<rect x="400.0" y="103.1" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="419.6" y="112.1" font-size="8.0" text-anchor="middle" fill="#444444">Released</text>
+<text x="419.6" y="122.1" font-size="8.0" text-anchor="middle" fill="#444444">rules</text>
+<rect x="278.8" y="269.9" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="311.6" y="278.9" font-size="8.0" text-anchor="middle" fill="#444444">Every decision</text>
+<rect x="486.3" y="333.9" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="505.9" y="342.9" font-size="8.0" text-anchor="middle" fill="#444444">Forwards</text>
+<rect x="11.4" y="121.0" width="83.2" height="23.2" fill="#FFFFFF"/>
+<text x="13.4" y="133.2" font-size="9.0" text-anchor="start" fill="#444444">Central services</text>
+<text x="13.4" y="143.2" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<rect x="11.4" y="390.9" width="78.8" height="23.2" fill="#FFFFFF"/>
+<text x="13.4" y="403.1" font-size="9.0" text-anchor="start" fill="#444444">Store</text>
+<text x="13.4" y="413.1" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-key">
+<text x="20.0" y="435.1" font-size="8.0" text-anchor="start" fill="#444444">1  Asks for a decision [HTTPS]</text>
+</g>
+<g class="diagram-legend">
+<rect x="20.0" y="448.1" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="458.1" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 106.6,451.6 L 106.6,458.6 A 13.0,3.5 0 0 0 132.6,458.6 L 132.6,451.6 Z" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="119.6" cy="451.6" rx="13.0" ry="3.5" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="137.6" y="458.1" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="188.8" y="448.1" width="26.0" height="14.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="219.8" y="458.1" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="341.4" y="449.1" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="372.4" y="458.1" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="423.6" y1="455.1" x2="449.6" y2="455.1" stroke="#707070" stroke-width="1"/>
+<polygon points="449.6,455.1 441.6,459.1 441.6,451.1" fill="#707070"/>
+<text x="454.6" y="458.1" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942.2 342.0" width="942.2pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>The cyber recovery vault is a separate cloud organization with its own identity provider, used by four custodians with hardware keys. Its collector pulls daily copies from production into immutable storage. Copies are scanned for malware and compared with expected volumes before they are marked clean. Escrowed keys sit in a dedicated HSM partition. Rebuild material holds infrastructure code, golden images, identity configuration and PKI materials. The clean room is deployed from the vault's template and restores from the clean copies, the keys and the rebuild material.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="264.3" y="2.0" width="657.8" height="298.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="282.3" y1="70.0" x2="180.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,70.0 188.0,66.0 188.0,74.0" fill="#707070"/>
+<line x1="442.3" y1="70.0" x2="512.3" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="512.3,70.0 504.3,74.0 504.3,66.0" fill="#707070"/>
+<line x1="746.9" y1="170.0" x2="669.6" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="669.6,120.0 678.5,121.0 674.1,127.7" fill="#707070"/>
+<polyline points="744.2,195.0 688.3,195.0 688.3,162.0 477.3,162.0 477.3,195.0 442.3,195.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="442.3,195.0 450.3,191.0 450.3,199.0" fill="#707070"/>
+<line x1="744.2" y1="220.0" x2="672.3" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="672.3,220.0 680.3,216.0 680.3,224.0" fill="#707070"/>
+<line x1="744.2" y1="96.0" x2="442.3" y2="194.0" stroke="#707070" stroke-width="1"/>
+<polygon points="442.3,194.0 448.7,187.7 451.2,195.4" fill="#707070"/>
+<line x1="282.3" y1="174.3" x2="180.0" y2="115.7" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,115.7 188.9,116.2 185.0,123.2" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Production estate</text>
+<text x="100.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Primary and second region</text>
+<rect x="744.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="824.2" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Vault identity provider</text>
+<text x="824.2" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Hardware keys]</text>
+<text x="824.2" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Four custodians, two approve</text>
+<rect x="282.3" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="362.3" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Collector</text>
+<text x="362.3" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Pull only]</text>
+<text x="362.3" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Daily copies</text>
+<rect x="512.3" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="592.3" y="51.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Immutable copies</text>
+<text x="592.3" y="63.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Compliance mode,</text>
+<text x="592.3" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">35 days and 1 year]</text>
+<text x="592.3" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Scanned for malware and volume</text>
+<text x="592.3" y="97.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">before marked clean</text>
+<rect x="282.3" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="362.3" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Escrowed keys</text>
+<text x="362.3" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Dedicated HSM</text>
+<text x="362.3" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">partition]</text>
+<text x="362.3" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Escrow on key creation</text>
+<rect x="512.3" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="592.3" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Rebuild material</text>
+<text x="592.3" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Code, images,</text>
+<text x="592.3" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">identity, PKI]</text>
+<text x="592.3" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Versioned</text>
+<rect x="744.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="824.2" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Clean room</text>
+<text x="824.2" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Template]</text>
+<text x="824.2" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Deployed in about 2 hours</text>
+<rect x="192.0" y="60.0" width="60.3" height="20.0" fill="#FFFFFF"/>
+<text x="222.2" y="69.0" font-size="8.0" text-anchor="middle" fill="#444444">Pulls copies</text>
+<text x="222.2" y="77.4" font-size="6.4" text-anchor="middle" fill="#444444">[Read-only role]</text>
+<rect x="452.4" y="60.0" width="49.8" height="20.0" fill="#FFFFFF"/>
+<text x="477.3" y="69.0" font-size="8.0" text-anchor="middle" fill="#444444">Writes</text>
+<text x="477.3" y="77.4" font-size="6.4" text-anchor="middle" fill="#444444">[Object lock]</text>
+<rect x="677.6" y="135.0" width="61.2" height="20.0" fill="#FFFFFF"/>
+<text x="708.2" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Restores from</text>
+<text x="708.2" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Clean copies]</text>
+<rect x="608.2" y="141.0" width="61.2" height="20.0" fill="#FFFFFF"/>
+<text x="638.8" y="150.0" font-size="8.0" text-anchor="middle" fill="#444444">Decrypts with</text>
+<text x="638.8" y="158.4" font-size="6.4" text-anchor="middle" fill="#444444">[Escrowed keys]</text>
+<rect x="680.3" y="210.0" width="63.8" height="20.0" fill="#FFFFFF"/>
+<text x="712.2" y="219.0" font-size="8.0" text-anchor="middle" fill="#444444">Rebuilds from</text>
+<text x="712.2" y="227.4" font-size="6.4" text-anchor="middle" fill="#444444">[Code and images]</text>
+<rect x="675.8" y="96.4" width="48.0" height="28.0" fill="#FFFFFF"/>
+<text x="699.8" y="105.4" font-size="8.0" text-anchor="middle" fill="#444444">Authorizes</text>
+<text x="699.8" y="113.8" font-size="6.4" text-anchor="middle" fill="#444444">[Two-person</text>
+<text x="699.8" y="121.8" font-size="6.4" text-anchor="middle" fill="#444444">approval]</text>
+<rect x="190.2" y="124.9" width="63.8" height="30.0" fill="#FFFFFF"/>
+<text x="222.2" y="133.9" font-size="8.0" text-anchor="middle" fill="#444444">Pulls wrapped</text>
+<text x="222.2" y="143.9" font-size="8.0" text-anchor="middle" fill="#444444">keys</text>
+<text x="222.2" y="152.3" font-size="6.4" text-anchor="middle" fill="#444444">[On key creation]</text>
+<rect x="268.3" y="271.8" width="122.8" height="23.2" fill="#FFFFFF"/>
+<text x="270.3" y="284.0" font-size="9.0" text-anchor="start" fill="#444444">Vault cloud organization</text>
+<text x="270.3" y="294.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="172.6" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="203.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="259.2" y="309.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="290.2" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="341.4" y1="315.0" x2="367.4" y2="315.0" stroke="#707070" stroke-width="1"/>
+<polygon points="367.4,315.0 359.4,319.0 359.4,311.0" fill="#707070"/>
+<text x="372.4" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

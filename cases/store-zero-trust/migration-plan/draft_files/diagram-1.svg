@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.0 492.0" width="678.0pt" height="492.0pt" role="img">
+<title>Diagram</title>
+<desc>In a store today, handhelds, back-office PCs and any other device on the store network reach the store system, the stock application and the order back office directly over the flat store network. Payment terminals sit on their own segment and reach only the payment provider.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="2.0" y="2.0" width="426.0" height="448.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="462.0" y="152.0" width="196.0" height="148.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="176.7" y1="120.0" x2="253.3" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="253.3,170.0 244.4,169.0 248.8,162.3" fill="#707070"/>
+<line x1="180.0" y1="220.0" x2="250.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="250.0,220.0 242.0,224.0 242.0,216.0" fill="#707070"/>
+<line x1="176.7" y1="320.0" x2="253.3" y2="270.0" stroke="#707070" stroke-width="1"/>
+<polygon points="253.3,270.0 248.8,277.7 244.4,271.0" fill="#707070"/>
+<line x1="560.0" y1="170.0" x2="560.0" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,120.0 564.0,128.0 556.0,128.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="51.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared handhelds</text>
+<text x="100.0" y="63.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Shared across</text>
+<text x="100.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">shifts]</text>
+<text x="100.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">No device identity in</text>
+<text x="100.0" y="97.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">decisions</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Back-office PCs</text>
+<text x="100.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Store managers are</text>
+<text x="100.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">local admins]</text>
+<text x="100.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Trusted by location</text>
+<rect x="20.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="357.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Any other device</text>
+<text x="100.0" y="369.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Cameras, signage,</text>
+<text x="100.0" y="380.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">guests]</text>
+<text x="100.0" y="391.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Same network</text>
+<rect x="250.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store applications</text>
+<text x="330.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Store system,</text>
+<text x="330.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">stock, order back office]</text>
+<text x="330.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Open to the store network</text>
+<rect x="480.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment terminals</text>
+<text x="560.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Own segment]</text>
+<text x="560.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Out of scope here</text>
+<rect x="480.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="560.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment provider</text>
+<text x="560.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="560.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Card authorisation</text>
+<rect x="184.4" y="139.0" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="148.0" font-size="8.0" text-anchor="middle" fill="#444444">Direct access</text>
+<rect x="199.8" y="209.0" width="30.4" height="22.0" fill="#FFFFFF"/>
+<text x="215.0" y="218.0" font-size="8.0" text-anchor="middle" fill="#444444">Direct</text>
+<text x="215.0" y="228.0" font-size="8.0" text-anchor="middle" fill="#444444">access</text>
+<rect x="184.4" y="289.0" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="298.0" font-size="8.0" text-anchor="middle" fill="#444444">Direct access</text>
+<rect x="540.4" y="130.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="560.0" y="139.0" font-size="8.0" text-anchor="middle" fill="#444444">Payments</text>
+<rect x="6.0" y="421.8" width="152.5" height="23.2" fill="#FFFFFF"/>
+<text x="8.0" y="434.0" font-size="9.0" text-anchor="start" fill="#444444">Store network (46 broad rules)</text>
+<text x="8.0" y="444.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<rect x="466.0" y="271.8" width="83.2" height="23.2" fill="#FFFFFF"/>
+<text x="468.0" y="284.0" font-size="9.0" text-anchor="start" fill="#444444">Terminal segment</text>
+<text x="468.0" y="294.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="458.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="468.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="458.0" width="26.0" height="14.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="137.6" y="468.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="259.2" y="459.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="290.2" y="468.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="341.4" y1="465.0" x2="367.4" y2="465.0" stroke="#707070" stroke-width="1"/>
+<polygon points="367.4,465.0 359.4,469.0 359.4,461.0" fill="#707070"/>
+<text x="372.4" y="468.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

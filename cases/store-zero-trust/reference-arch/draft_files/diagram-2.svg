@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120.0 646.0" width="1120.0pt" height="646.0pt" role="img">
+<title>Diagram</title>
+<desc>The member of staff taps a badge and enters a PIN on the handheld. The handheld opens a stock session at the gateway with its device certificate. The gateway asks the policy decision point, which allows with posture; the gateway records the decision in its cache and logs it. An hour later the gateway re-evaluates the session with the decision point. Then the store link fails: a new stock session is admitted from the cache, a refund request is refused, and both answers are written to the site log store for forwarding when the link returns.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="318.0" y="352.0" width="714.0" height="192.0" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="100.0" y1="80.0" x2="100.0" y2="566.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="566.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="566.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="790.0" y1="80.0" x2="790.0" y2="566.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="1020.0" y1="80.0" x2="1020.0" y2="566.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="114.0" x2="330.0" y2="114.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,114.0 322.0,118.0 322.0,110.0" fill="#707070"/>
+<line x1="330.0" y1="148.0" x2="560.0" y2="148.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,148.0 552.0,152.0 552.0,144.0" fill="#707070"/>
+<line x1="560.0" y1="182.0" x2="790.0" y2="182.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,182.0 782.0,186.0 782.0,178.0" fill="#707070"/>
+<line x1="790.0" y1="216.0" x2="560.0" y2="216.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="568.0,212.0 560.0,216.0 568.0,220.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="560.0" y1="250.0" x2="1020.0" y2="250.0" stroke="#707070" stroke-width="1"/>
+<polyline points="1012.0,254.0 1020.0,250.0 1012.0,246.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="560.0" y1="284.0" x2="790.0" y2="284.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,284.0 782.0,288.0 782.0,280.0" fill="#707070"/>
+<line x1="790.0" y1="318.0" x2="560.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="568.0,314.0 560.0,318.0 568.0,322.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="330.0" y1="396.0" x2="560.0" y2="396.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,396.0 552.0,400.0 552.0,392.0" fill="#707070"/>
+<polyline points="560.0,430.0 590.0,430.0 590.0,452.0 560.0,452.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,452.0 568.0,448.0 568.0,456.0" fill="#707070"/>
+<line x1="330.0" y1="464.0" x2="560.0" y2="464.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,464.0 552.0,468.0 552.0,460.0" fill="#707070"/>
+<line x1="560.0" y1="498.0" x2="330.0" y2="498.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="338.0,494.0 330.0,498.0 338.0,502.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="560.0" y1="532.0" x2="1020.0" y2="532.0" stroke="#707070" stroke-width="1"/>
+<polyline points="1012.0,536.0 1020.0,532.0 1012.0,528.0" fill="none" stroke="#707070" stroke-width="1"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store staff</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared handheld</text>
+<text x="330.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="480.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site gateway</text>
+<text x="560.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="710.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Decision point</text>
+<text x="790.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<path d="M 940.0,32.0 L 940.0,68.0 A 80.0,12.0 0 0 0 1100.0,68.0 L 1100.0,32.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="1020.0" cy="32.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="1020.0" y="60.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site log store</text>
+<text x="1020.0" y="72.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database]</text>
+<rect x="20.0" y="566.0" width="160.0" height="60.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="594.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store staff</text>
+<text x="100.0" y="606.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<rect x="250.0" y="566.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="594.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared handheld</text>
+<text x="330.0" y="606.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="480.0" y="566.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="594.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site gateway</text>
+<text x="560.0" y="606.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="710.0" y="566.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="594.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Decision point</text>
+<text x="790.0" y="606.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<path d="M 940.0,578.0 L 940.0,614.0 A 80.0,12.0 0 0 0 1100.0,614.0 L 1100.0,578.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="1020.0" cy="578.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="1020.0" y="606.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Site log store</text>
+<text x="1020.0" y="618.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database]</text>
+<rect x="175.6" y="95.0" width="78.8" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="104.0" font-size="8.0" text-anchor="middle" fill="#444444">Badge tap and PIN</text>
+<rect x="403.4" y="119.0" width="83.2" height="22.0" fill="#FFFFFF"/>
+<text x="445.0" y="128.0" font-size="8.0" text-anchor="middle" fill="#444444">Open stock session</text>
+<text x="445.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">[mTLS]</text>
+<rect x="642.2" y="163.0" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">Decide session</text>
+<rect x="633.4" y="197.0" width="83.2" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">Allow with posture</text>
+<rect x="644.4" y="231.0" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">Live decision</text>
+<rect x="629.0" y="265.0" width="92.0" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="274.0" font-size="8.0" text-anchor="middle" fill="#444444">Hourly re-evaluation</text>
+<rect x="644.4" y="299.0" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="308.0" font-size="8.0" text-anchor="middle" fill="#444444">Still allowed</text>
+<rect x="405.6" y="377.0" width="78.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="386.0" font-size="8.0" text-anchor="middle" fill="#444444">New stock session</text>
+<rect x="596.0" y="435.0" width="78.8" height="12.0" fill="#FFFFFF"/>
+<text x="635.4" y="444.0" font-size="8.0" text-anchor="middle" fill="#444444">Valid cache entry</text>
+<rect x="416.6" y="445.0" width="56.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="454.0" font-size="8.0" text-anchor="middle" fill="#444444">Order refund</text>
+<rect x="427.6" y="479.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="488.0" font-size="8.0" text-anchor="middle" fill="#444444">Refused</text>
+<rect x="633.4" y="513.0" width="83.2" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="522.0" font-size="8.0" text-anchor="middle" fill="#444444">Cached and refused</text>
+<rect x="320.0" y="354.0" width="47.6" height="20.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="343.8" y="367.4" font-size="9.0" text-anchor="middle" fill="#444444">critical</text>
+<rect x="369.6" y="354.0" width="82.8" height="20.0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="411.0" y="367.0" font-size="8.0" text-anchor="middle" fill="#444444">[store link down]</text>
+</g>
+</svg>

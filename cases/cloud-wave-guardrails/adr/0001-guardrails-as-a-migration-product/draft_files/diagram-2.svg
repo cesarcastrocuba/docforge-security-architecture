@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943.8 393.0" width="943.8pt" height="393.0pt" role="img">
+<title>Diagram</title>
+<desc>The organizational unit for migrated workloads. Its three patterns are the rehosted virtual machine behind the application gateway, the replatformed web application on the container platform, and the managed database with private endpoints. Templates from the pipeline deploy all three. Preventive organization policies constrain the unit; the CNAPP's 52 detective rules watch it and remediate 18 cases automatically; all accounts send logs to the log archive account. Management access reaches the patterns only from the hub.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="267.8" y="152.0" width="656.0" height="148.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="180.0" y1="115.1" x2="285.8" y2="174.9" stroke="#707070" stroke-width="1"/>
+<polygon points="285.8,174.9 276.9,174.4 280.8,167.4" fill="#707070"/>
+<polyline points="180.0,94.2 269.8,94.2 269.8,144.0 480.8,144.0 480.8,195.8 515.8,195.8" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="515.8,195.8 507.8,199.8 507.8,191.8" fill="#707070"/>
+<polyline points="180.0,53.3 269.8,53.3 269.8,12.0 710.8,12.0 710.8,203.5 745.8,203.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="745.8,203.5 737.8,207.5 737.8,199.5" fill="#707070"/>
+<line x1="365.8" y1="120.0" x2="365.8" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="365.8,170.0 361.8,162.0 369.8,162.0" fill="#707070"/>
+<line x1="672.5" y1="120.0" x2="749.2" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="749.2,170.0 740.3,169.0 744.7,162.3" fill="#707070"/>
+<line x1="180.0" y1="220.0" x2="285.8" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="285.8,220.0 277.8,224.0 277.8,216.0" fill="#707070"/>
+<line x1="825.8" y1="170.0" x2="825.8" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="825.8,120.0 829.8,128.0 821.8,128.0" fill="#707070"/>
+<line x1="672.5" y1="170.0" x2="749.2" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="749.2,120.0 744.7,127.7 740.3,121.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Pipeline and templates</text>
+<text x="100.0" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Infrastructure as</text>
+<text x="100.0" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">code]</text>
+<text x="100.0" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three migration patterns</text>
+<rect x="285.8" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="365.8" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Preventive policies</text>
+<text x="365.8" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: 21 inherited plus</text>
+<text x="365.8" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">3]</text>
+<text x="365.8" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Deny before deployment</text>
+<rect x="515.8" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="595.8" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Detective rules</text>
+<text x="595.8" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: CNAPP, 52 rules]</text>
+<text x="595.8" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">18 remediate automatically</text>
+<rect x="745.8" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="825.8" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Log archive account</text>
+<text x="825.8" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Immutable storage]</text>
+<text x="825.8" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Security operations only</text>
+<rect x="285.8" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="365.8" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Rehosted VM</text>
+<text x="365.8" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Behind the</text>
+<text x="365.8" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">application gateway]</text>
+<text x="365.8" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">No public IP</text>
+<rect x="515.8" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="595.8" y="201.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Replatformed web app</text>
+<text x="595.8" y="213.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Container</text>
+<text x="595.8" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">platform]</text>
+<text x="595.8" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Signed images, workload</text>
+<text x="595.8" y="247.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">identity</text>
+<rect x="745.8" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="825.8" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Managed database</text>
+<text x="825.8" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Private endpoints]</text>
+<text x="825.8" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Customer-managed keys for</text>
+<text x="825.8" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">personal data</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="100.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Network hub</text>
+<text x="100.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Only path for management</text>
+<text x="100.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">access</text>
+<rect x="202.6" y="129.9" width="42.7" height="20.0" fill="#FFFFFF"/>
+<text x="223.9" y="138.9" font-size="8.0" text-anchor="middle" fill="#444444">Deploys</text>
+<text x="223.9" y="147.3" font-size="6.4" text-anchor="middle" fill="#444444">[Templates]</text>
+<rect x="189.9" y="84.2" width="42.7" height="20.0" fill="#FFFFFF"/>
+<text x="211.2" y="93.2" font-size="8.0" text-anchor="middle" fill="#444444">Deploys</text>
+<text x="211.2" y="101.6" font-size="6.4" text-anchor="middle" fill="#444444">[Templates]</text>
+<rect x="469.0" y="2.0" width="42.7" height="20.0" fill="#FFFFFF"/>
+<text x="490.3" y="11.0" font-size="8.0" text-anchor="middle" fill="#444444">Deploys</text>
+<text x="490.3" y="19.4" font-size="6.4" text-anchor="middle" fill="#444444">[Templates]</text>
+<circle cx="365.8" cy="136.0" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="365.8" y="139.0" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">1</text>
+<circle cx="697.0" cy="136.0" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="697.0" y="139.0" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">2</text>
+<rect x="192.0" y="205.0" width="63.8" height="30.0" fill="#FFFFFF"/>
+<text x="223.9" y="214.0" font-size="8.0" text-anchor="middle" fill="#444444">Management</text>
+<text x="223.9" y="224.0" font-size="8.0" text-anchor="middle" fill="#444444">only</text>
+<text x="223.9" y="232.4" font-size="6.4" text-anchor="middle" fill="#444444">[Private network]</text>
+<circle cx="825.8" cy="136.0" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="825.8" y="139.0" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">3</text>
+<circle cx="724.6" cy="136.0" r="8.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<text x="724.6" y="139.0" font-size="7.0" font-weight="bold" text-anchor="middle" fill="#222222">4</text>
+<rect x="271.8" y="271.8" width="147.6" height="23.2" fill="#FFFFFF"/>
+<text x="273.8" y="284.0" font-size="9.0" text-anchor="start" fill="#444444">Migration organizational unit</text>
+<text x="273.8" y="294.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-key">
+<text x="20.0" y="316.0" font-size="8.0" text-anchor="start" fill="#444444">1  Constrains [Organization policy]</text>
+<text x="20.0" y="326.0" font-size="8.0" text-anchor="start" fill="#444444">2  Watches [Posture rules]</text>
+<text x="20.0" y="336.0" font-size="8.0" text-anchor="start" fill="#444444">3  Logs [Control plane and flow logs]</text>
+<text x="20.0" y="346.0" font-size="8.0" text-anchor="start" fill="#444444">4  Logs [Control plane and flow logs]</text>
+</g>
+<g class="diagram-legend">
+<rect x="20.0" y="359.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="369.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="359.0" width="26.0" height="14.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="137.6" y="369.0" font-size="8.0" text-anchor="start" fill="#444444">Software System</text>
+<rect x="219.6" y="360.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="250.6" y="369.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="301.8" y1="366.0" x2="327.8" y2="366.0" stroke="#707070" stroke-width="1"/>
+<polygon points="327.8,366.0 319.8,370.0 319.8,362.0" fill="#707070"/>
+<text x="332.8" y="369.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

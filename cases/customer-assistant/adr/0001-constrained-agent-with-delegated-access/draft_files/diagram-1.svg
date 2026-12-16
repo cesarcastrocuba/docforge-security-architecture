@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 947.6 342.0" width="947.6pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>The customer talks to the assistant orchestrator, which makes every model call through the model gateway; the gateway applies input and output guardrails, rate limits and a daily budget before reaching the model provider. The orchestrator retrieves from the customer policy index and calls four tools with a token exchanged from the customer's session. The tools call the Orders API, which returns only that customer's orders, and the voucher tool asks the policy engine before issuing. Order notes and case emails from the Orders API pass through a summarizer without tools, which calls the model through the gateway and gives the orchestrator validated structured output only.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="265.2" y="2.0" width="426.0" height="298.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="180.0" y1="84.0" x2="283.2" y2="84.0" stroke="#707070" stroke-width="1"/>
+<polygon points="283.2,84.0 275.2,88.0 275.2,80.0" fill="#707070"/>
+<line x1="443.2" y1="70.0" x2="513.2" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="513.2,70.0 505.2,74.0 505.2,66.0" fill="#707070"/>
+<line x1="673.2" y1="70.0" x2="767.6" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="767.6,70.0 759.6,74.0 759.6,66.0" fill="#707070"/>
+<line x1="283.2" y1="115.6" x2="180.0" y2="174.4" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,174.4 185.0,167.0 188.9,173.9" fill="#707070"/>
+<line x1="593.2" y1="170.0" x2="593.2" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="593.2,120.0 597.2,128.0 589.2,128.0" fill="#707070"/>
+<line x1="516.5" y1="170.0" x2="439.9" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="439.9,120.0 448.8,121.0 444.4,127.7" fill="#707070"/>
+<line x1="363.2" y1="120.0" x2="363.2" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="363.2,170.0 359.2,162.0 367.2,162.0" fill="#707070"/>
+<polyline points="443.2,235.9 497.2,235.9 497.2,278.0 725.4,278.0 725.4,235.9 767.6,235.9" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="767.6,235.9 759.6,239.9 759.6,231.9" fill="#707070"/>
+<line x1="767.6" y1="220.0" x2="673.2" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="673.2,220.0 681.2,216.0 681.2,224.0" fill="#707070"/>
+<rect x="20.0" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="71.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Signed-in customer</text>
+<text x="100.0" y="83.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="100.0" y="94.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Website or app; confirms</text>
+<text x="100.0" y="105.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">actions</text>
+<rect x="283.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="363.2" y="51.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Assistant orchestrator</text>
+<text x="363.2" y="63.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Conversation and</text>
+<text x="363.2" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">tools]</text>
+<text x="363.2" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Proposes answers and tool</text>
+<text x="363.2" y="97.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">calls</text>
+<rect x="513.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="593.2" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model gateway</text>
+<text x="593.2" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Guardrails,</text>
+<text x="593.2" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">limits, budget]</text>
+<text x="593.2" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Every model call</text>
+<rect x="767.6" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="847.6" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model provider</text>
+<text x="847.6" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="847.6" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Provider-hosted model</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Customer policy index</text>
+<text x="100.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Retrieval]</text>
+<text x="100.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Customer-facing documents</text>
+<rect x="283.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="363.2" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Four tools</text>
+<text x="363.2" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Delegated token]</text>
+<text x="363.2" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Orders, status, return,</text>
+<text x="363.2" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">voucher</text>
+<rect x="513.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="593.2" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Summarizer</text>
+<text x="593.2" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: No tools]</text>
+<text x="593.2" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Order notes and case emails</text>
+<rect x="767.6" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="847.6" y="200.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Orders API and policy</text>
+<text x="847.6" y="214.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">engine</text>
+<text x="847.6" y="225.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="847.6" y="237.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Own orders only; voucher</text>
+<text x="847.6" y="248.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">limits</text>
+<circle cx="100.0" cy="34.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<rect x="192.0" y="69.0" width="61.2" height="30.0" fill="#FFFFFF"/>
+<text x="222.6" y="78.0" font-size="8.0" text-anchor="middle" fill="#444444">Messages,</text>
+<text x="222.6" y="88.0" font-size="8.0" text-anchor="middle" fill="#444444">confirmations</text>
+<text x="222.6" y="96.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="452.0" y="60.0" width="52.4" height="20.0" fill="#FFFFFF"/>
+<text x="478.2" y="69.0" font-size="8.0" text-anchor="middle" fill="#444444">Model calls</text>
+<text x="478.2" y="77.4" font-size="6.4" text-anchor="middle" fill="#444444">[Gateway API]</text>
+<rect x="709.8" y="55.0" width="39.2" height="30.0" fill="#FFFFFF"/>
+<text x="729.4" y="64.0" font-size="8.0" text-anchor="middle" fill="#444444">Screened</text>
+<text x="729.4" y="74.0" font-size="8.0" text-anchor="middle" fill="#444444">prompts</text>
+<text x="729.4" y="82.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="200.8" y="140.1" width="43.6" height="20.0" fill="#FFFFFF"/>
+<text x="222.6" y="149.1" font-size="8.0" text-anchor="middle" fill="#444444">Retrieves</text>
+<text x="222.6" y="157.5" font-size="6.4" text-anchor="middle" fill="#444444">[Search]</text>
+<rect x="567.0" y="135.0" width="52.4" height="20.0" fill="#FFFFFF"/>
+<text x="593.2" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Model calls</text>
+<text x="593.2" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Gateway API]</text>
+<rect x="456.4" y="130.0" width="43.6" height="30.0" fill="#FFFFFF"/>
+<text x="478.2" y="139.0" font-size="8.0" text-anchor="middle" fill="#444444">Validated</text>
+<text x="478.2" y="149.0" font-size="8.0" text-anchor="middle" fill="#444444">summary</text>
+<text x="478.2" y="157.4" font-size="6.4" text-anchor="middle" fill="#444444">[JSON]</text>
+<rect x="329.5" y="135.0" width="67.4" height="20.0" fill="#FFFFFF"/>
+<text x="363.2" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Tool calls</text>
+<text x="363.2" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Function calling]</text>
+<rect x="695.2" y="241.9" width="60.3" height="30.0" fill="#FFFFFF"/>
+<text x="725.4" y="250.9" font-size="8.0" text-anchor="middle" fill="#444444">Customer's</text>
+<text x="725.4" y="260.9" font-size="8.0" text-anchor="middle" fill="#444444">token</text>
+<text x="725.4" y="269.3" font-size="6.4" text-anchor="middle" fill="#444444">[Token exchange]</text>
+<rect x="703.2" y="210.0" width="52.4" height="20.0" fill="#FFFFFF"/>
+<text x="729.4" y="219.0" font-size="8.0" text-anchor="middle" fill="#444444">Order notes</text>
+<text x="729.4" y="227.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="269.2" y="271.8" width="187.2" height="23.2" fill="#FFFFFF"/>
+<text x="271.2" y="284.0" font-size="9.0" text-anchor="start" fill="#444444">Customer assistant on the AI platform</text>
+<text x="271.2" y="294.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="314.0" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="33.0" cy="310.5" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="124.4" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="180.0" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="211.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="332.6" y="309.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="363.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="414.8" y1="315.0" x2="440.8" y2="315.0" stroke="#707070" stroke-width="1"/>
+<polygon points="440.8,315.0 432.8,319.0 432.8,311.0" fill="#707070"/>
+<text x="445.8" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>
