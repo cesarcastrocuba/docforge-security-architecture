@@ -1,9 +1,9 @@
 {
   "name": "docforge-security-architecture-examples",
   "title": "DocForge security architecture examples",
-  "family": "architecture",
+  "family": "security",
   "summary": "Worked security architecture cases from the Security Architecture Handbook, with the documents a security team writes for each, built with DocForge.",
   "licence": "CC-BY-SA-4.0",
-  "docforge": "0.8.0",
+  "docforge": "0.9.0",
   "cases": []
 }
