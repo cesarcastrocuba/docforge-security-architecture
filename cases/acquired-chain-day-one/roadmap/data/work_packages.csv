@@ -1,9 +1,9 @@
 id,name,plateau,start,end,depends_on,owner
-SW-01,Federated practice; awareness; joint incident response; supplier clauses,T1 Stable Day 1,2024-Q4,2025-Q4,,Chief security architect
+SW-01,Federated practice; awareness; joint incident response plan; supplier clauses,T2 Shared Commerce,2024-Q4,2025-Q4,,Chief security architect
 SW-02,Day-1 baseline and connection zone,T1 Stable Day 1,2024-Q4,2025-Q1,,Integration security lead
-SW-03,One workforce identity provider; acquired directory switched off,T2 Shared Commerce,2025-Q1,2026-Q2,SW-02,Identity team
+SW-03,One workforce identity provider; acquired directory switched off,T3 Consolidated Operations,2025-Q1,2026-Q2,SW-02,Identity team
 SW-04,Customer account merge with proof of control,T2 Shared Commerce,2025-Q1,2025-Q4,SW-02,Customer identity team
-SW-05,Removal of standing privilege in the acquired estate,T2 Shared Commerce,2025-Q2,2025-Q4,SW-02,Identity team
+SW-05,Standing privilege and supplier access in the acquired estate,T2 Shared Commerce,2025-Q2,2025-Q4,SW-02,Identity team
 SW-06,Site template and P2PE terminals in 40 stores,T2 Shared Commerce,2025-Q1,2025-Q3,SW-02,Network team
 SW-07,Continuity and restore tests of acquired applications,T2 Shared Commerce,2025-Q2,2025-Q4,SW-02,Business continuity
-SW-08,Webshop retirement and connection zone closed,T3 Consolidated Operations,2025-Q4,2026-Q4,SW-04;SW-06,Integration security lead
+SW-08,Webshop retired; connection zone closed,T3 Consolidated Operations,2025-Q4,2026-Q4,SW-04;SW-06,Integration security lead

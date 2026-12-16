@@ -35,13 +35,13 @@ Quillmere closed the acquisition of Vantmoor Stores on 1 November 2024: 40 store
 
 The 18 standards, the debt items and their dates are held in the security debt register; the names and dates below are illustrative [@day1-assumptions].
 
+<!-- standards -->
+
 ## How the assessment was run {#sec-assessment}
 
 Before closing, the acquirer could see only the data room, interviews and an external assessment [@day1-handbook-19-6]. The 30-day assessment was the first look from inside. It used what Day 1 had put in place rather than a questionnaire: endpoint detection gave the device and software inventory, the log collector showed what the estate logs, a directory export gave accounts and privileges, and five store visits covered the networks, terminals and back offices. The acquired security team took part in every interview; one of them is now the domain security architect for stores [@day1-handbook-2-6].
 
-Each standard received one of three results: **met**, **bridged** (not met, but a Day-1 control holds the risk until the elimination it stands in for) or **gap** (not met, with a debt item, an owner and a date in a tranche).
-
-<!-- standards -->
+Each standard received one of two results: **met**, or **gap** (not met, with a debt item, an owner and a date in a tranche). A gap is **bridged** when a control put in place on Day 1 holds its risk until the work package closes it.
 
 # Baseline Architecture {#sec-baseline}
 
@@ -51,32 +51,32 @@ The baseline is the acquired estate 30 days after closing, after the Day-1 basel
 
 The target is the acquirer's own security architecture at the end of the third tranche: one workforce identity provider, one customer identity platform, the standard site template with point-to-point encryption terminals in every store, just-in-time privilege and monitoring of every device by one security operations centre [@day1-handbook-6-6] [@day1-handbook-8-6] [@day1-handbook-11-6].
 
-## The 18 critical standards {#sec-standards-result}
+# Result Against the 18 Critical Standards {#sec-standards-result}
 
 | Standard | Result | Building blocks |
 | :--- | :--- | :--- |
-| S-01 Endpoint detection on every device | Bridged | T-04 |
-| S-02 Security logs collected centrally | Bridged | T-05 |
-| S-03 Trust zones joined only through filtered, owned flows | Bridged | T-06 |
-| S-04 One workforce identity per person, driven by human resources | Gap | A-01, A-02 |
-| S-05 Multi-factor authentication for remote access, email and administration | Met (Day 1) | — |
-| S-06 No standing privilege on servers and PCs | Gap | A-03 |
+| S-01 Endpoint detection on every endpoint and server | Met (Day 1, 99% in three weeks) | T-04 |
+| S-02 Security logs collected centrally | Met (Day 1) | T-05 |
+| S-03 Estates joined only through filtered, owned flows | Met (connection zone) | — |
+| S-04 One workforce identity per person, driven by human resources | Gap, bridged | A-01, A-02 |
+| S-05 Multi-factor authentication for remote access and email | Met (Day 1) | — |
+| S-06 No standing privilege on servers and PCs | Gap, bridged | A-03 |
 | S-07 Supplier access only through named accounts | Gap | A-04 |
 | S-08 Customer credentials stored with a memory-hard hash | Gap | D-01 |
 | S-09 Customer email verified before an account change | Gap | D-01 |
-| S-10 Store networks on the standard site template | Gap | T-01 |
+| S-10 Store networks on the standard site template | Gap, bridged | T-01 |
 | S-11 Card data encrypted from the terminal to the provider | Gap | D-03, T-03 |
 | S-12 Only supported software on internet-facing systems | Gap | A-05 |
 | S-13 No administrative service exposed to the internet | Met (before closing) | — |
-| S-14 Incident response plan covering the whole organization | Gap | B-03 |
+| S-14 Incident response plan for the whole organization, exercised | Gap | B-03 |
 | S-15 Security roles with an architect for each domain | Gap | B-02 |
 | S-16 Backups of business applications isolated from the directory | Met | — |
-| S-17 Vulnerabilities fixed within the standard's deadlines | Met | — |
-| S-18 Asset inventory of devices and applications | Met (Day 1) | — |
+| S-17 Internet-facing systems scanned, findings fixed within deadlines | Met (external scan) | — |
+| S-18 Inventory of endpoints and servers with an owner | Met (from endpoint detection) | — |
 
 : Result of the 30-day assessment against the 18 critical standards {#tbl-standards}
 
-Five standards were met, three bridged and ten not met. The ten unmet standards break down into the 11 gaps of the building blocks below, because S-04 and S-11 each need two blocks while S-08 and S-09 share one [@day1-handbook-2-6]. Two of the met standards were met only because of work done for closing: the exposed services the target closed as a deal condition (S-13) and the multi-factor authentication enforced on Day 1 (S-05) [@day1-handbook-19-6].
+Eight standards were met and ten were not. The ten unmet standards break down into the 11 gaps of the building blocks below: S-04 and S-11 each need two blocks, while S-08 and S-09 share one [@day1-handbook-2-6]. Three gaps were bridged on Day 1 [@day1-handbook-2-6]: the separate directory (A-01) by a trust limited to three acquirer applications and the directory's logs in the acquirer's security operations centre, standing privilege (A-03) by the Day-1 reset of privileged credentials and alerts on privileged sign-ins, and the flat store networks (T-01) by endpoint detection and the connection zone, which keeps the stores out of the acquirer's networks. Four of the met standards were met only because of work done for closing: the exposed services the target closed as a deal condition (S-13), and the detection, logging and multi-factor authentication of Day 1 (S-01, S-02, S-05) [@day1-handbook-19-6].
 
 # Gap Matrices {#sec-gap_matrix}
 
@@ -88,9 +88,9 @@ Five standards were met, three bridged and ten not met. The ten unmet standards 
 
 <!-- gap-consolidated -->
 
-Three gaps were bridged on Day 1 rather than closed: endpoint detection (T-04), central log collection (T-05) and the connection zone (T-06). They are bridging controls: they protect the acquirer while the eliminations they stand in for (the flat networks, the separate directory) wait for their tranche [@day1-handbook-2-6].
+The Day-1 controls (T-04, T-05) appear as blocks present in both the baseline and the target; the connection zone is not a block, because it exists only between the estates and closes in the third tranche.
 
-A bridging control is not free. The connection zone slows integrations that need a new flow, and endpoint detection on a flat network sees an attack but does not stop it spreading between store devices. Each bridge therefore has an end: the connection zone closes in the third tranche, the store networks are rebuilt in the second, and the directory's own logging is replaced when the directory is switched off.
+A bridge is not free. The connection zone slows integrations that need a new flow; endpoint detection on a flat network sees an attack but does not stop it spreading between store devices; a trust from the acquirer to the acquired directory lets anyone who controls that directory reach three acquirer applications. Each bridge therefore has an end: the store networks are rebuilt in the second tranche, standing privilege is removed in the second, and the trust ends when the directory is switched off in the third.
 
 # Stakeholder Concerns and Impact {#sec-impact}
 
@@ -100,4 +100,4 @@ The integration programme director asked that security not delay the tranches. T
 
 # Transition and Next Steps {#sec-next_steps}
 
-Identity comes first: the removal of standing privilege depends on one workforce identity provider, and the customer account merge depends on the proof-of-control rule that the identity team designs with it. The flat networks are rebuilt before the next PCI DSS assessment. The security roadmap places the work packages in the three integration tranches; the control matrix tracks the Annex A controls of the acquired estate on the way.
+Two orders matter. Standing privilege is removed in the acquired directory in the second tranche although the directory is switched off later: about 19 months is too long to leave the paths to administrator rights open [@day1-handbook-6-6] [@day1-handbook-7-6]. The customer account merge must finish before the acquired platform's contract ends, 14 months after closing [@day1-handbook-8-6]. The flat networks are rebuilt before the next PCI DSS assessment. The security roadmap places the work packages in the three integration tranches; the control matrix tracks the Annex A controls of the acquired estate on the way.

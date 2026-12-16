@@ -67,7 +67,7 @@ relations:
   - {from: zone, to: apps, label: "Allowed flows", technology: "HTTPS, SMTP"}
 ```
 
-The connection zone is the bridging control between the estates: nothing crosses except the nine flows, and every flow has an owner and a check it passed. Two other bridges stand in for eliminations still to come: endpoint detection, for the flat networks and unmanaged devices, and central log collection, for the acquired directory's own logging [@day1-handbook-2-6].
+The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the Day-1 reset and alerts on privileged sign-ins) [@day1-handbook-2-6].
 
 # Target Architecture {#sec-target_architecture}
 
@@ -81,31 +81,31 @@ At the end of the third tranche the acquired stores, staff and customers use the
 
 # Gap Analysis {#sec-gap_analysis}
 
-The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by building block, and the control matrix shows the Annex A controls behind them. Each gap belongs to exactly one work package below; the four webshop information-handling controls that have no package yet are proposed for SW-04.
+The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by building block, and the control matrix shows the Annex A controls behind them. Each of the 11 gaps belongs to exactly one work package below. Four Annex A controls outside the 18 standards have no package yet: masked test data is proposed for SW-04 and classification for SW-03.
 
 # Transition Plateaus {#sec-transition_plateaus}
 
 ## T1 Stable Day 1 {#sec-plateau-t1}
 
-Months 0 to 6. The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6]. The federated practice takes in the acquired security team, and the joint incident response plan replaces the retainer-only arrangement. **Gate:** no open critical detection on the acquired estate, every flow in the zone owned and reviewed, service accounts of the acquired directory inventoried.
+Months 0 to 6, November 2024 to April 2025. Packages are placed in the plateau whose gate they must pass; several start earlier. The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6]. The federated practice takes in the acquired security team, and the joint incident response plan replaces the retainer-only arrangement. **Gate:** no open critical detection on the acquired estate, every flow in the zone owned and reviewed, service accounts of the acquired directory inventoried.
 
 ## T2 Shared Commerce {#sec-plateau-t2}
 
-Months 6 to 15. Identity, privilege, customers and stores move onto the acquirer's architecture. The connection zone widens as each package passes its checks: acquired users reach more acquirer applications as their identities move to the one provider, and stores join the acquirer's store services as each is rebuilt on the site template. **Gate:** acquired stores on the template, customer accounts merged before the contract ends, standing privilege removed, restore tests passed for the applications that remain.
+Months 6 to 15, May 2025 to January 2026. Identity, privilege, customers and stores move onto the acquirer's architecture. The connection zone widens as each package passes its checks: acquired users reach more acquirer applications as their identities move to the one provider, and stores join the acquirer's store services as each is rebuilt on the site template. **Gate:** acquired stores on the template, customer accounts merged before the contract ends, standing privilege removed, restore tests passed for the applications that remain.
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-Months 15 to 24. The webshop is retired, the acquired directory is switched off and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
+Months 15 to 24, February to October 2026. The webshop is retired once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6], the acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
 <!-- roadmap-plan -->
 
-The packages follow one ordering rule: identity comes before what depends on who people are. Standing privilege cannot be removed from accounts that are about to disappear, and the connection zone cannot close while acquired users still sign in to the acquired directory. SW-08 therefore finishes after SW-03, although it may start once customers and stores have moved.
+Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 19, because 19 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; the plan records only start dependencies, so the T3 gate checks it. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
 
 | Package | Effort and cost | Basis |
 | :--- | :--- | :--- |
-| SW-02 Day-1 baseline | About 1.3 million euros over six months, with a temporary team of eight | [@day1-handbook-19-6] |
+| SW-01 and SW-02, Day-1 programme | About 1.3 million euros over the first six months, including licences, the retainer and a temporary team of eight | [@day1-handbook-19-6] |
 | SW-03 One workforce identity | Part of a 20-month consolidation of about 9,000 days across both organizations | [@day1-handbook-6-6] |
 | SW-04 Customer account merge | About 11 months and 1,400 days | [@day1-handbook-8-6] |
 | SW-05 Standing privilege | Part of an eight-month programme of about 1,600 days | [@day1-handbook-7-6] |
@@ -117,14 +117,15 @@ SW-03 and SW-05 are estate-wide programmes of which the acquired estate is one p
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
-| Risk | Likelihood | Mitigation |
-| :--- | :--- | :--- |
-| A credential reset breaks an unrecorded dependency | Happened on Day 3 | Discover service accounts from sign-in logs and scheduled tasks before any reset; staged resets with named application owners [@day1-handbook-19-6] |
-| A widened flow lets a compromise cross the estates | Low | Widen the connection zone only when the tranche's checks pass; detection on both sides of every flow |
-| Account linking creates a takeover path | Medium | Proof of control of the email at the time of linking; linking events in takeover detection [@day1-handbook-8-6] |
-| Store network work closes a store | Low | Overnight changes, store by store [@day1-handbook-11-6] |
-| Temporary trusts outlive their tranche | Medium | Every trust and flow has an end date at a tranche gate; two-way trusts removed by month 9 [@day1-handbook-6-6] |
-| A remote access tool left by a supplier is used | Found in week one | Remove on detection; suppliers only on named accounts [@day1-handbook-19-6] |
+| Risk | Likelihood | Impact | Mitigation |
+| :--- | :--- | :--- | :--- |
+| A credential reset breaks an unrecorded dependency | High: happened on Day 3 | High | Discover service accounts from sign-in logs and scheduled tasks before any reset; staged resets with named application owners [@day1-handbook-19-6] |
+| A widened flow lets a compromise cross the estates | Low | High | Widen the connection zone only when the tranche's checks pass; detection on both sides of every flow |
+| Account linking creates a takeover path | Medium | High | Proof of control of the email at the time of linking; linking events in takeover detection [@day1-handbook-8-6] |
+| Store network work closes a store | Low | Medium | Overnight changes, store by store [@day1-handbook-11-6] |
+| Anyone who controls the acquired directory uses the trust | Medium | High | Trust limited to three applications with selective authentication and SID filtering; sign-ins through it monitored; standing privilege removed in T2 |
+| Temporary trusts outlive their tranche | Medium | High | In T1 the identity programme asked for two two-way forest trusts to ease the first application moves [@day1-handbook-6-6]; approved as a widening with an end date and removed by month 9 |
+| A remote access tool left by a supplier is used | Medium: one found in week one | High | Remove on detection; suppliers only on named accounts [@day1-handbook-19-6] |
 
 : Dependencies and risks {#tbl-risks}
 
@@ -153,7 +154,7 @@ events:
   - {id: runbook, time: "Review", label: Price flow on the runbook's critical path, kind: action, phase: recover}
 ```
 
-The times between the reset and opening, and when the failure was traced, are not in the handbook; they are the case's reading [@day1-assumptions]. The lesson for the roadmap is that every later package that removes or replaces credentials (SW-03, SW-05, SW-08) starts with the same discovery step, and its gate checks it.
+The times between the reset and opening, and when the failure was traced, are not in the handbook; they are the case's reading [@day1-assumptions]. The review fixed the reset but not the detection: the failure was noticed when stores opened, not when the nightly job failed. The case adds an alert on failed price and promotion jobs to the runbook [@day1-assumptions]. The lesson for the roadmap is that every later package that removes or replaces credentials (SW-03, SW-05, SW-08) starts with the same discovery step, and its gate checks it.
 
 # Governance {#sec-governance}
 

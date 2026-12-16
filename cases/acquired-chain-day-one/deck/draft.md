@@ -45,7 +45,7 @@ Kicker: What due diligence found
 Source: [@day1-handbook, Section 19.6]
 
 Note:
-This is from the data room, interviews and the external assessment; we will know more only after closing. The stores also run flat networks where terminals share the network with tills, PCs and cameras.
+This is from the data room, interviews and the external assessment; we will know more only after closing, including how the store networks are built.
 
 ---
 
@@ -75,18 +75,19 @@ Detection first, connection later
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: How a compromise could cross on Day 1
-# Every way in is closed before the first flow opens
+# Every way in has an answer before the first flow opens
 
 ```diagram
 type: attack-tree
 id: fig-deck-cross
 title: "A compromise crosses into the acquirer on Day 1"
-alt: "Attack tree. A compromise could cross into the acquirer through an exposed remote desktop service, closed before closing as a deal condition; through leaked credentials, reset on Day 1 with multi-factor authentication; from an unmonitored device, answered by endpoint detection everywhere on Day 1; or by abusing the link between the estates, answered by a one-way trust and nine filtered flows."
+alt: "Attack tree. A compromise could cross into the acquirer through an exposed remote desktop service, closed before closing as a deal condition; through leaked credentials, reset on Day 1 with multi-factor authentication; from an unmonitored device, answered by endpoint detection everywhere on Day 1; by using access an attacker planted before closing, answered by detection before any connection; or by abusing the link between the estates, answered by a trust limited to three applications and nine filtered flows."
 nodes:
   - {id: goal, label: A compromise crosses into the acquirer}
   - {id: rdp, label: Use an exposed remote desktop, parent: goal, feasibility: high, mitigations: [Closed before closing]}
   - {id: creds, label: Sign in with leaked credentials, parent: goal, feasibility: high, mitigations: [Reset and MFA on Day 1]}
-  - {id: device, label: Act from an unmonitored device, parent: goal, feasibility: medium, mitigations: [Detection on every device]}
+  - {id: device, label: Act from an unmonitored device, parent: goal, feasibility: medium, mitigations: [Detection from Day 1]}
+  - {id: planted, label: Use access already planted, parent: goal, feasibility: medium, mitigations: [Detection before connection]}
   - {id: link, label: Abuse the link between estates, parent: goal, feasibility: medium, mitigations: [One-way trust; nine flows]}
 ```
 
@@ -139,7 +140,7 @@ Kicker: What could go wrong
 Source: [@day1-handbook, Section 19.6]
 
 Note:
-Stores tolerate two hours offline at most, so every store change runs overnight. The chief information security officer approves each widening of the connection zone.
+Stores tolerate two hours offline at most (handbook Section 6.6), so every store change runs overnight. The chief information security officer approves each widening of the connection zone.
 
 ---
 
