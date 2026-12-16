@@ -1,0 +1,4 @@
+- {id: SO-1, objective: Restore the central systems of the minimum viable company after a destructive attack within the board's objective, measure: Hours to restore in a full exercise using only vault assets, target: "24 hours or less", by: 2026-12-31}
+- {id: SO-2, objective: Keep copies of the minimum viable company's data out of reach of production administrators, measure: Share of in-scope data copied daily into the vault, target: "100%", by: 2026-07-31}
+- {id: SO-3, objective: Hold every key needed to decrypt the copies in the vault, measure: Keys used by copied data that are escrowed in the vault, target: "100%", by: 2026-07-31}
+- {id: SO-4, objective: Prove recovery regularly, measure: Full recovery exercises a year, target: "2", by: 2026-12-31}

@@ -1,0 +1,13 @@
+service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
+Workforce identity,1,24h,6h,24h,backup-restore,,2026-11-07,pass
+PKI and secrets,1,24h,9h,24h,backup-restore,Workforce identity,2026-11-07,pass
+Platforms and data,1,24h,16h,24h,backup-restore,PKI and secrets,2026-11-07,pass
+Payment integration,1,24h,20h,24h,backup-restore,Platforms and data,2026-11-07,pass
+Online ordering (core range),1,24h,20h,24h,backup-restore,Platforms and data;Payment integration,2026-11-07,pass
+Customer refunds in stores,1,24h,20h,24h,backup-restore,Payment integration,2026-11-07,pass
+Store replenishment (two largest DCs),1,24h,22h,24h,backup-restore,Platforms and data,2026-11-07,pass
+Price file distribution,1,24h,22h,24h,backup-restore,Platforms and data,2026-11-07,pass
+Label printing,1,24h,22h,24h,backup-restore,Price file distribution,2026-11-07,pass
+Bank connectivity gateway,1,24h,22h,24h,backup-restore,PKI and secrets;Platforms and data,2026-11-07,pass
+Supplier and staff payment,1,24h,22h,24h,backup-restore,Platforms and data;Bank connectivity gateway,2026-11-07,pass
+Store trading with cards and cash,1,2h,0m,0m,multi-site,,2026-11-07,pass

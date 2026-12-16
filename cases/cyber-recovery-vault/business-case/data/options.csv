@@ -1,0 +1,6 @@
+id,name,kind,description,meets,shortlisted,reason,optimism_bias
+O-1,Business as usual,bau,Cloud backups with 35-day compliance-mode retention; replication to the second region; keys in the production key service,,yes,,0
+O-2,Strengthen existing backups,do-minimum,Compliance-mode retention everywhere and stricter cloud organization policies on backup administration,CSF-3;CSF-4,yes,,10
+O-3,Recovery-as-a-service provider,more-ambitious,A specialist provider holds the copies and provides recovery environments on demand,CSF-1;CSF-3,no,Fails control: crown-jewel data and keys in provider custody and recovery depends on the provider's capacity in a sector-wide event; its fees also fail value for money and affordability,25
+O-4,Own cyber recovery vault and clean room,preferred,Separate cloud organization and identity; pulled immutable copies; escrowed keys; templated clean room; automated recovery sequence,CSF-1;CSF-2;CSF-3;CSF-4;CSF-5,yes,,20
+O-5,Second copy of the whole estate in another provider,other,Replicate every workload to a second cloud provider kept warm,CSF-1;CSF-5,no,Fails value for money and affordability: duplicates the whole estate to protect the minimum viable company,40

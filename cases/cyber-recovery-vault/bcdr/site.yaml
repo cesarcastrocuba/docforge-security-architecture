@@ -1,0 +1,6 @@
+summary: "The cyber recovery plan for the central systems of the minimum viable company, after the second full exercise."
+section: "21.6, 21.2, 21.4"
+shows:
+  - "A business impact analysis whose recovery objectives follow the recovery sequence, generated from a CSV file"
+  - "An attack tree of how an attacker makes central systems unrecoverable, and the vault control against each path"
+  - "The vault as a C4 container diagram"
