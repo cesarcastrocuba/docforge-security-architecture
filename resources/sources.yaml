@@ -123,3 +123,58 @@ sources:
     title: "Day-1 case: illustrative assumptions (cases/acquired-chain-day-one/assumptions.yaml)"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
+  - id: cloud-handbook
+    title: "Security Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.0.0"
+  - id: cloud-handbook-9-6
+    title: "Security Architecture Handbook, Section 9.6: Secretless access from the order service"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch09-workload-and-machine-identity.qmd"
+  - id: cloud-handbook-12-2
+    title: "Security Architecture Handbook, Section 12.2: Secure landing zones and organization policies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd"
+  - id: cloud-handbook-12-3
+    title: "Security Architecture Handbook, Section 12.3: Cloud entitlements"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd"
+  - id: cloud-handbook-12-4
+    title: "Security Architecture Handbook, Section 12.4: Posture management and cloud-native protection"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd"
+  - id: cloud-handbook-12-5
+    title: "Security Architecture Handbook, Section 12.5: Multi-cloud and sovereignty controls"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd"
+  - id: cloud-handbook-12-6
+    title: "Security Architecture Handbook, Section 12.6: Security guardrails for the first migration wave"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd"
+  - id: cloud-handbook-13-1
+    title: "Security Architecture Handbook, Section 13.1: Hardening and immutable infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch13-platform-and-workload-security.qmd"
+  - id: cloud-handbook-13-6
+    title: "Security Architecture Handbook, Section 13.6: A hardened runtime for the checkout platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch13-platform-and-workload-security.qmd"
+  - id: cloud-handbook-15-6
+    title: "Security Architecture Handbook, Section 15.6: A post-quantum migration plan"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch15-cryptography-and-key-management.qmd"
+  - id: cloud-assumptions
+    title: "Cloud wave case: illustrative assumptions (cases/cloud-wave-guardrails/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cloud-wave-guardrails/assumptions.yaml"

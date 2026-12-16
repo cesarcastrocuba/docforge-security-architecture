@@ -8,5 +8,5 @@
 # entry leaves this list when a case here uses it.
 pending:
   document_types: [detection-spec, ir-playbook, exercise-plan, incident-report, disclosure-policy]
-  diagram_types: [coverage-matrix, units]
+  diagram_types: [units]
   styles: [outline]

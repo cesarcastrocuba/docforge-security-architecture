@@ -1,0 +1,6 @@
+summary: "Why the first migration wave is secured by guardrails and patterns, with full reviews only for exceptions and crown jewels."
+section: "12.6"
+shows:
+  - "A MADR 4.0.0 record with the handbook's three options and the chosen one"
+  - "An attack tree of how a migrated workload ends up exposed, with the guardrail that answers each path"
+  - "The migration unit as a C4 container diagram"

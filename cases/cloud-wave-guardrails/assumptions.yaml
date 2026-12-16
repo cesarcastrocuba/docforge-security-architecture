@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: cloud-wave-guardrails
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, the retailer of the enterprise architecture cases; wave 1 of its data centre exit from April to October 2025, as in the enterprise architecture data centre exit case, whose seven important-service applications are among the 31"
+    used_in: [case, adr, principles, readiness, deck]
+    why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the company unnamed and gives no calendar."
+    status: proposed
+  - id: prior-lessons
+    value: "the checkout runtime hardening and its peak-day failure, the order service's secretless design and its renewal failure, and the post-quantum plan's approval all happened before February 2025"
+    used_in: [case, adr, principles, readiness]
+    why: "The handbook gives these worked examples without dates; the case places them before the wave so that the principles can draw on them."
+    status: proposed
+  - id: principles
+    value: "names, statements, rationales and implications of CSP-01 to CSP-08, their versions 1.0.0 to 1.2.0 and the counts of questions each principle decided in wave 1"
+    used_in: [principles, deck]
+    why: "The handbook gives the guardrails, patterns and the notification-mode rule, not a principle set."
+    status: proposed
+  - id: exceptions
+    value: "the four exceptions: the pricing engine's solver cluster, the refunds service's vaulted payment provider API key, a reporting component with a file share and a supplier transfer service with inbound connections from fixed partner addresses"
+    used_in: [principles, deck, control-matrix, readiness]
+    why: "The handbook gives four exceptions with owners and expiries, not which applications they are."
+    status: proposed
+  - id: control-statuses
+    value: "Annex A scope, applicability, implementation status, owners, evidence and CSF subcategories of the migration unit; the coverage matrix of misconfiguration classes; the gaps and treatments"
+    used_in: [control-matrix]
+    why: "The handbook gives the policies, rules and patterns, not a control matrix."
+    status: proposed
+  - id: readiness-items
+    value: "the readiness checklist, its statuses and evidence, the two rehearsal applications, the launch steps and the June cut-over of the personal-data applications"
+    used_in: [readiness]
+    why: "The handbook gives the go-live check, not a readiness review."
+    status: proposed
+  - id: legacy-baseline
+    value: "about 14 critical findings per account in the accounts that predate the landing zone, as measured in February 2025 and again after the wave"
+    used_in: [case, adr]
+    why: "The handbook gives the 14 as the comparison after the wave, not when it was first measured."
+    status: proposed
+  - id: outage-times
+    value: "the clock times of the product-image outage between the remediation and the images' return"
+    used_in: [deck]
+    why: "The handbook gives the outage and its 25 minutes, not the sequence."
+    status: proposed
+  - id: document-dates
+    value: "ADR 2025-02-07, principles 1.0.0 2025-02-21, 1.1.0 2025-04-25 and 1.2.0 2025-11-14, control matrix 2025-03-21, readiness review 2025-03-28 with first cut-over 2025-04-07, deck 2025-11-21"
+    used_in: [adr, principles, control-matrix, readiness, deck]
+    why: "The handbook gives the eight weeks of design and the second-week outage, not dates."
+    status: proposed

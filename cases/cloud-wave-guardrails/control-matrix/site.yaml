@@ -1,0 +1,6 @@
+summary: "Which ISO/IEC 27001:2022 Annex A controls the migration unit provides at the first cut-over, and which each workload still owns."
+section: "12.6, 12.2, 12.5"
+shows:
+  - "A 41-control Statement of Applicability scoped to one organizational unit, generated from a CSV file"
+  - "A coverage matrix of misconfiguration classes against preventive and detective guardrails"
+  - "The split between what the platform provides and what each application owner keeps"

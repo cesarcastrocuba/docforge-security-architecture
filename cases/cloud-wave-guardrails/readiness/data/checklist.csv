@@ -1,0 +1,23 @@
+id,pillar,question,status,risk,evidence,owner,due
+OE-01,operational-excellence,Is the go-live check defined and run by the platform team for every cut-over?,met,high,Go-live check in the migration runbook; run on both rehearsal applications,Head of cloud platform,
+OE-02,operational-excellence,Is there an exception path with an owner an expiry and a compensating control?,met,high,Exception register live; first exception requests received from application owners,Chief security architect,
+OE-03,operational-excellence,Do detective findings go to the owning team's backlog rather than a central queue?,met,medium,Routing rules per account; tested with the rehearsal findings,Head of cloud platform,
+OE-04,operational-excellence,Can an emergency fix pass the pipeline without lifting a policy?,met,medium,Fast path documented and rehearsed on 2025-03-19,Head of cloud platform,
+OE-05,operational-excellence,Are the migration teams trained on the patterns and the exception path?,partial,low,Five of seven migration teams trained; two sessions booked,Migration programme,2025-04-11
+SE-01,security,Do the three new preventive policies deny what they should in the unit?,met,high,Policy tests: public IP refused; ports 22 and 3389 from outside the hub refused; personal-data storage without customer-managed key refused,Head of cloud platform,
+SE-02,security,Are the 52 detective rules running against the unit with owners?,met,high,CNAPP rule set assigned to the unit; owner per rule,Chief security architect,
+SE-03,security,Do the 18 remediating rules alert the owning team and the platform on-call when they act?,met,high,Alert routing tested for each remediating rule,Head of cloud platform,
+SE-04,security,Have the remediating rules been run against migrated designs and not only against test resources?,partial,medium,Run against the two rehearsal applications; the wave's own applications differ,Chief security architect,2025-04-18
+SE-05,security,Do the pattern templates pass every policy with no exceptions of their own?,met,high,Template pipeline runs green on all three patterns,Head of cloud platform,
+SE-06,security,Do the patterns use workload identity with no static secrets?,met,high,Templates use federation and dynamic database credentials; secret scanning clean,Head of cloud platform,
+SE-07,security,Are renewal failures of workload certificates alerted at the first missed renewal?,met,high,Renewal alert inherited from the paved road; test on 2025-03-12,Security operations,
+SE-08,security,Is the pricing engine threat-modelled before its cut-over?,met,high,Threat model approved on 2025-03-14,Chief security architect,
+SE-09,security,Are the two personal-data applications threat-modelled and their impact assessments current?,partial,high,Threat models in progress with the data protection officer; impact assessment update for one application; both move in June,Chief security architect,2025-05-30
+SE-10,security,Can security operations respond to an incident in a migrated account?,partial,medium,Runbooks for public exposure and key misuse; workload identity runbook in draft,Security operations,2025-05-30
+SE-11,security,Do the patterns take TLS settings from the platform profile?,met,medium,Profile reference in each template,Chief security architect,
+RE-01,reliability,Do the patterns deploy across two availability zones?,met,medium,Templates; zone failover test on the rehearsal web application,Head of cloud platform,
+RE-02,reliability,Is there a rollback to the data centre for each application until its decommissioning?,met,high,Rollback step in each cut-over plan,Migration programme,
+RE-03,reliability,Are backups encrypted under the separate backup key hierarchy?,met,medium,Backup policy of the unit,Head of cloud platform,
+PE-01,performance-efficiency,Does the hub carry management and inter-account traffic of the wave without saturation?,met,low,Load test at twice the projected wave 1 traffic,Head of cloud platform,
+CO-01,cost-optimization,Are the unit's security tooling costs allocated to the migrating applications?,partial,low,Tags in place; allocation report in build,Cloud cost lead,2025-05-02
+SU-01,sustainability,Are rehearsal and non-production resources shut down outside working hours?,met,low,Schedule policy in non-production,Head of cloud platform,
