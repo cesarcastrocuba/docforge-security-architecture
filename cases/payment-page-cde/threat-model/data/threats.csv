@@ -1,0 +1,11 @@
+id,element,stride,title,likelihood,impact,mitigation,status,residual
+T-01,page,T,A script added through the tag manager or a compromised library reads what the customer types,high,high,No tag manager on the payment page; nine approved scripts; nonce-based CSP; script inventory with owner and approval,mitigated,low
+T-02,fields,S,A script draws a fake card form over the provider's hosted fields,medium,high,CSP frame-src limited to the provider and 3-D Secure sources; synthetic browser compares the page with the baseline every 15 minutes,mitigated,low
+T-03,thirdparty,T,A third-party supplier changes its script at its own origin,medium,high,Versions pinned where the supplier allows it; hash comparison by the synthetic browser; documented decision for each unpinned script,accepted,medium
+T-04,page,I,Card or personal data is sent to an attacker's domain from the page,medium,high,CSP connect-src allowlist; violation reports to security operations,mitigated,low
+T-05,bff,T,The checkout bundle or the page's security headers are changed in a release or on the server,low,high,Subresource Integrity on first-party bundles; header baseline checked by the synthetic browser; releases through the pipeline only,mitigated,low
+T-06,acs,D,The CSP blocks an issuer's 3-D Secure challenge frame and payments fail,medium,medium,Frame sources from the provider's documented 3-D Secure configuration; synthetic challenge tests with several issuers; report-only period for any new or tightened directive,mitigated,low
+T-07,inventory,R,Nobody can say who approved a script on the page,medium,medium,Inventory entries created only through a design authority change with owner purpose and approval,mitigated,low
+T-08,reports,D,A flood of CSP reports hides a real violation,medium,medium,Reports grouped by directive and source before alerting; alert on any new script source,mitigated,low
+T-09,monitor,S,The synthetic browser is served a clean page while customers get a changed one,low,high,Monitor runs from several networks and browser profiles; CSP reports from real customers cover the gap,accepted,medium
+T-10,page,E,A message from another frame is trusted by the payment page script,low,high,postMessage handlers check origin and message syntax; tested in the checkout bundle,mitigated,low

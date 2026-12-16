@@ -1,0 +1,5 @@
+summary: "What the payment page must do, traced to ASVS 5.0.0 level 2, with the evidence that answers PCI DSS 6.4.3 and 11.6.1."
+section: "17.6, 5.6"
+shows:
+  - "Requirements, a summary by ASVS chapter and the gaps generated from a CSV file"
+  - "Level 3 requirements kept where a payment obligation needs them"

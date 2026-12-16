@@ -1,0 +1,5 @@
+summary: "The review of the card data environment before the PCI DSS assessment, and the two findings it missed because it compared designs, not scope."
+section: "11.6, 5.6"
+shows:
+  - "A lightweight review with findings and a severity summary generated from a CSV file"
+  - "A second version that records what the review missed and changes its method"

@@ -1,0 +1,6 @@
+summary: "What can go wrong on the page where customers enter their card: skimming scripts, fake card forms, changed suppliers and a CSP that blocks 3-D Secure."
+section: "17.6"
+shows:
+  - "A STRIDE threat table and risk matrix generated from a CSV file"
+  - "A data-flow diagram with the third-party scripts and the controls that watch the page"
+  - "A threat added after the CSP enforcement failure"

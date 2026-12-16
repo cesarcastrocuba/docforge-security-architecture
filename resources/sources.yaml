@@ -50,3 +50,32 @@ sources:
     title: "Store zero trust case: illustrative assumptions (cases/store-zero-trust/assumptions.yaml)"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
+  - id: pay-handbook
+    title: "Security Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.0.0"
+  - id: pay-handbook-a1
+    title: "Security Architecture Handbook, Appendix A.1: The reference organization"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-security-cases.qmd"
+  - id: pay-handbook-5-6
+    title: "Security Architecture Handbook, Section 5.6: A common control set for PCI DSS, NIS2 and ISO 27001"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch05-security-requirements-and-control-design.qmd"
+  - id: pay-handbook-11-6
+    title: "Security Architecture Handbook, Section 11.6: Segmenting the cardholder data environment"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch11-network-security-architecture.qmd"
+  - id: pay-handbook-17-6
+    title: "Security Architecture Handbook, Section 17.6: Controlling payment-page scripts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch17-application-and-api-security.qmd"
+  - id: pay-assumptions
+    title: "Payment page case: illustrative assumptions (cases/payment-page-cde/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-16"
