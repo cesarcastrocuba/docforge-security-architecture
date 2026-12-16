@@ -3,7 +3,7 @@
 case: store-zero-trust
 assumptions:
   - id: client-profile
-    value: "Quillmere Retail Group, the retailer of the architecture cases (docforge-enterprise-architecture); the Security Architecture Handbook leaves it unnamed"
+    value: "Quillmere Retail Group and the acquired Vantmoor Stores, the companies of the architecture cases (docforge-enterprise-architecture), with the acquisition about a year before this work; the Security Architecture Handbook leaves both unnamed and undated"
     used_in: [case]
     why: "The security cases reuse the architecture trilogy's enterprise so that books and cases can link to each other."
     status: proposed
@@ -46,4 +46,24 @@ assumptions:
     value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning)"
     used_in: [migration-plan]
     why: "The handbook says by mid-morning and within 40 minutes, without clock times."
+    status: proposed
+  - id: cache-rules
+    value: "cache read only when the decision point is unreachable; entries per person, device and resource class; hourly re-evaluation of active sessions while online; idle lock after 5 minutes and sign-out at docking"
+    used_in: [reference-arch, adr, migration-plan]
+    why: "The handbook gives a 4-hour cache of decisions and posture and a decision per new session; the refresh, expiry behaviour and shared-device handover are this design's refinements."
+    status: proposed
+  - id: targets
+    value: "programme targets set in February 2025: broad rules ten or fewer, posture in 95% or more of decisions, revocation targets per resource class, decision point availability 99.95% a month in two regions, trust algorithm per resource class"
+    used_in: [case, reference-arch, adr, migration-plan]
+    why: "The handbook reports outcomes (9 rules, 97%) and gives revocation guidance (5 and 60 minutes); the targets set before the outcomes are illustrative."
+    status: proposed
+  - id: plan-rate
+    value: "cutover rate of up to 8 stores a week, crews, central team sizes, wave 3 cut to 40 stores and the western region after the peak freeze, regions and store counts per wave"
+    used_in: [migration-plan]
+    why: "The handbook does not give the rollout plan."
+    status: proposed
+  - id: gateway-protection
+    value: "gateway administered only through the privileged access path, signed policy bundles, gateway administration events forwarded"
+    used_in: [reference-arch, adr, migration-plan]
+    why: "The handbook names the gateway, not how it is protected."
     status: proposed

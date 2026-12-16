@@ -41,9 +41,9 @@ document_control:
 
 # Context and Scope {#sec-context_and_scope}
 
-Quillmere's store and warehouse staff reach the store system, the stock application and the order back office from devices that trust the store network [@zt-handbook-10-6]. ADR 0001 decided that each site gets an enclave gateway pair that enforces central decisions and caches them for 4 hours; the reference architecture lists what each site must run. This plan takes the 180 stores and four distribution centres there, in waves, without stopping trading.
+Quillmere's store and warehouse staff reach the store system, the stock application and the order back office from devices that trust the store network [@zt-handbook-10-6]. ADR 0001 decided that each site gets an enclave gateway pair that enforces central decisions and caches them for 4 hours; the reference architecture lists what each site must run. This plan takes the 180 own stores and four distribution centres there, in waves, without stopping trading. The 40 stores acquired with Vantmoor receive the same gateways through the standard site template, rebuilt by the cardholder data environment programme, and are not part of these waves [@zt-handbook-11-6].
 
-In scope: the handheld fleet and back-office PCs, shift sign-in, the gateways in every site, the cache services in the distribution centres, supplier support access and the retirement of the broad store-network rules. Out of scope: payment terminals, already segmented, and the removal of standing privilege, which runs as its own programme on the same calendar [@zt-handbook-7-6].
+In scope: the handheld fleet and back-office PCs, shift sign-in, the gateways in every site, the cache services in the distribution centres, supplier support access and the retirement of the broad store-network rules. Out of scope: payment terminals, already segmented, and the removal of standing privilege, which runs as its own programme on the same calendar [@zt-handbook-7-6]. That programme is a dependency, not a deliverable: a store's wave does not close while its managers are still local administrators.
 
 The waves, regions and dates are illustrative; the handbook gives the design, the pilot and the outcome, not the calendar [@zt-assumptions].
 
@@ -81,7 +81,7 @@ relations:
 | Area | Baseline | Constraint |
 | :--- | :--- | :--- |
 | Store network | 46 broad rules; any device on it reaches every store application | Payment terminals already segmented [@zt-handbook-10-6] |
-| Devices | About 1,900 shared handhelds and 900 back-office PCs [@zt-handbook-a-devices] | Handhelds shared across shifts; no personal corporate devices |
+| Devices | About 1,900 shared handhelds and 900 back-office PCs [@zt-handbook-a6] | Handhelds shared across shifts; no personal corporate devices |
 | Identities | Three workforce directories being consolidated into one cloud provider [@zt-handbook-6-6] | Store wave needs one identity per person for its staff |
 | Privilege | Store managers are local administrators; store support holds standing rights [@zt-handbook-7-6] | Removed by the privileged access programme |
 | Posture | Not used in access decisions; the device-management service updates handheld posture once a day | A rule cannot require a fresher signal than its source |
@@ -90,7 +90,7 @@ relations:
 
 # Target {#sec-target}
 
-Every staff session in a store or distribution centre passes through the site's gateway pair and is tied to a named person and a known device. Sales and stock continue from cached decisions through a 4-hour outage; refunds and price changes fail closed. Every decision reaches security operations. The broad store-network rules fall from 46 to 9 [@zt-handbook-10-6].
+Every staff session in a store or distribution centre passes through the site's gateway pair and is tied to a named person and a known device. Sales and stock continue from cached decisions through a 4-hour outage; refunds and price changes fail closed. Every decision reaches security operations. The broad store-network rules fall from 46 to ten or fewer; those that remain serve terminals and building systems, not staff [@zt-handbook-10-6].
 
 @fig-target shows the same store after its wave. No device reaches a store application except through the gateway pair, and the gateway admits a session only with a decision, live or cached.
 
@@ -98,7 +98,7 @@ Every staff session in a store or distribution centre passes through the site's 
 type: c4-container
 id: fig-target
 title: "The same store after its wave: a decision for every session"
-alt: "After the wave, handhelds and back-office PCs open sessions at the site gateway pair with device certificates. The gateway asks the central policy decision service, caches decisions for 4 hours and admits sessions to the store applications. Any other device reaches nothing. Payment terminals stay on their own segment."
+alt: "After the wave, handhelds and back-office PCs open sessions at the site gateway pair with device certificates. The gateway asks the central policy decision point for each new session, keeps a bounded cache for use when the decision point cannot be reached, and admits sessions to the store applications. Any other device reaches nothing."
 legend: auto
 orientation: landscape
 contrast: aa
@@ -108,9 +108,9 @@ elements:
   - {id: handheld, kind: container, label: "Shared handhelds", technology: "Device certificate", description: "Badge and PIN per shift", at: [0, 0]}
   - {id: pc, kind: container, label: "Back-office PCs", technology: "Device certificate", description: "No local admin rights", at: [1, 0]}
   - {id: other, kind: container, label: "Any other device", technology: "No certificate", description: "Reaches nothing", at: [2, 0]}
-  - {id: gateway, kind: container, label: "Site gateway pair", technology: "Enforcement gateway", description: "Cache 4 hours", at: [1, 1]}
+  - {id: gateway, kind: container, label: "Site gateway pair", technology: "Enforcement gateway", description: "Bounded cache", at: [1, 1]}
   - {id: resources, kind: container, label: "Store applications", technology: "Store system, stock, order back office", description: "Only through the gateway", at: [1, 2]}
-  - {id: pdp, kind: container, label: "Policy decision service", technology: "Central", description: "Decides each new session", at: [0, 3]}
+  - {id: pdp, kind: container, label: "Policy decision point", technology: "Central", description: "Decides each new session", at: [3, 1]}
 relations:
   - {from: handheld, to: gateway, label: "Session", technology: "mTLS"}
   - {from: pc, to: gateway, label: "Session", technology: "mTLS"}
@@ -123,7 +123,7 @@ Acceptance for a wave means: every site of the wave passes the outage test, its 
 
 # Strategy by Workload {#sec-strategy_by_workload}
 
-Sites are moved, not rebuilt: their applications stay where they are and the gateway is placed in front of them, which the inventory counts as a replatform. The decision service is retained from the office design. Shift sign-in is new and counts as a refactor of how staff authenticate.
+The inventory uses the migration strategies DocForge knows, which were made for applications; for an access programme they read as follows. A site is **replatformed**: its applications stay where they are and its access moves from the network to the gateway. The decision point is **retained** from the office design and given store rules. Shift sign-in is **refactored**: the way staff authenticate changes. Supplier shared accounts and the broad store-network rules are **retired**. Back-office PCs move with their store, not as a fleet, because a PC cannot be cut over before its store's gateway exists.
 
 <!-- migration-inventory -->
 
@@ -139,15 +139,29 @@ Dates are the plan; criteria decide. A wave that misses its exit criteria stays 
 
 | Wave | Entry criteria | Exit criteria (acceptance) | Decision date |
 | :--- | :--- | :--- | :--- |
-| 1 Foundations and pilot region | Decision service carries store rules; 140 scenarios pass | 30 stores on gateways; outage test passed in each; sign-in under 10 seconds | 2025-06-27 |
-| 2 Northern and central regions | Wave 1 accepted; signal-freshness test in the release pipeline; posture hourly | 75 stores and their back-office PCs on gateways; no store manager is a local administrator | 2025-09-26 |
-| 3 Southern and western regions | Wave 2 accepted | All 180 stores on gateways | 2025-11-07 |
-| 4 Distribution centres and suppliers | Peak freeze over; night picking rehearsal passed | Four distribution centres with cache services; supplier shared accounts removed | 2026-04-24 |
-| 5 Store network rules | All sites accepted | Broad rules from 46 to 9; decisions with posture at 97% | 2026-06-26 |
+| 1 Foundations and pilot region | Decision point carries store rules; 140 scenarios pass; revocation test passes | 30 stores and their PCs on gateways; outage test passed in each; sign-in under 10 seconds | 2025-06-27 |
+| 2 Northern and central regions | Wave 1 accepted; signal-freshness test in the release pipeline; posture hourly; local administrator rights removed in the region by the privileged access programme | 75 stores and their PCs on gateways; 4-hour outage test passed in one store of each region | 2025-09-26 |
+| 3 Southern region | Wave 2 accepted | 40 stores on gateways and their old rules removed before the peak freeze | 2025-11-07 |
+| 4 Western region, distribution centres and suppliers | Peak freeze over; night picking rehearsal passed | 35 stores and four distribution centres on gateways; supplier shared accounts removed | 2026-04-24 |
+| 5 Store network rules | All sites accepted | Broad rules down from 46 to ten or fewer; posture in 95% or more of decisions | 2026-06-26 |
 
 : Entry and exit criteria per wave {#tbl-wave-criteria}
 
-The criteria of wave 2 were added after the pilot region's failure: they are the review's three actions [@zt-handbook-10-6].
+The signal-freshness and posture criteria of wave 2 were added after the pilot region's failure [@zt-handbook-10-6]. Wave 3 was cut to 40 stores when the plan was re-baselined in September: at the cutover rate below, 75 stores in six weeks would have put the last day-14 rule removals inside the peak freeze [@zt-assumptions].
+
+## Rate and effort {#sec-rate-effort}
+
+| Item | Plan | Basis |
+| :--- | :--- | :--- |
+| Cutover rate | Up to 8 stores a week: two crews, two nights a week, two stores a night | Overnight work only; no store closes |
+| Device enrolment | 2 weeks ahead of each store; about 11 handhelds and 5 PCs a store | About 1,900 handhelds and 900 PCs over 180 stores [@zt-handbook-a6] |
+| Staff enrolment | One shift briefing per store | Badge and PIN for every rostered person |
+| Central team | Security architecture 2, network 4, end-user computing 2, store support rota | For the programme's duration |
+| Hardware | 184 gateway pairs and four cache services | One pair per site [@zt-handbook-10-6] |
+
+: Cutover rate and effort {#tbl-rate-effort}
+
+The rate, crews and team sizes are planning figures, not handbook facts [@zt-assumptions].
 
 # Dependencies {#sec-dependencies}
 
@@ -168,21 +182,23 @@ id: fig-pilot-timeline
 title: "The pilot-region Saturday, from release to the review's actions"
 alt: "Timeline of the pilot failure. Before trading, a rule requiring fresh posture for stock functions is released. Posture was updated only once a day, so handhelds are refused stock access as stores open; by mid-morning every handheld in 30 stores is refused and an incident is declared. The rule is reverted from the policy repository and stock access returns within 40 minutes. The review then adds a signal-freshness test, moves posture to hourly and requires the store operations owner's approval for peak-day releases."
 phases:
+  - {id: change, label: Change}
   - {id: detect, label: Detect}
   - {id: respond, label: Respond}
   - {id: recover, label: Recover}
 events:
-  - {id: release, time: "T-0", label: Rule needing fresh posture released, phase: detect}
+  - {id: release, time: "Before opening", label: Rule needing fresh posture released, phase: change}
   - {id: refused, time: "Opening", label: Handhelds refused stock access, phase: detect}
-  - {id: thirty, time: "Mid-morning", label: All handhelds in 30 stores refused, phase: detect}
-  - {id: declared, time: "T+0", label: Incident declared, kind: milestone, phase: respond}
+  - {id: gap, time: "Morning", label: Refusals grow; no alert by resource class, phase: detect}
+  - {id: thirty, time: "Mid-morning", label: All handhelds in 30 stores refused, kind: milestone, phase: detect}
   - {id: revert, time: "Within 40 min", label: Rule reverted; stock access back, kind: action, phase: respond}
+  - {id: alert, time: "Review", label: Refusal alert by resource class, kind: action, phase: recover}
   - {id: test, time: "Review", label: Signal-freshness test added, kind: action, phase: recover}
   - {id: hourly, time: "Review", label: Posture updated hourly, kind: action, phase: recover}
   - {id: approval, time: "Review", label: Peak-day approval by store operations, kind: action, phase: recover}
 ```
 
-The handbook gives the morning and the 40 minutes; the exact times are not recorded, so the figure uses relative times [@zt-assumptions].
+The handbook gives the morning and the 40 minutes; the exact times are not recorded, so the figure uses relative times [@zt-assumptions]. The lesson the timeline makes visible is the detection gap: refusals grew from opening, but nothing distinguished a bad rule from staff mistakes until whole stores were refused. The refusal alert by resource class closes that gap.
 
 # Cutover {#sec-cutover}
 
@@ -190,7 +206,7 @@ The handbook gives the morning and the 40 minutes; the exact times are not recor
 | :--- | :--- | :--- | :--- |
 | Week −2 | Gateway pair installed in bypass; handhelds enrolled | Network team, end-user computing | Every device of the site has a certificate |
 | Week −1 | Staff badge and PIN enrolment in the shift briefing | Store manager | Every rostered person enrolled |
-| Day 0, after close | Gateway switched to enforce; outage test with the store link cut for 30 minutes | Network team | Sales and stock run; refunds and price changes refused |
+| Day 0, after close | Gateway switched to enforce; outage test with the store link cut for 30 minutes | Network team | Sales and stock run from the cache; refunds, price changes and administration refused; decisions forwarded when the link returns |
 | Day 1, opening | Store support on site for the first shift | Store support | Sign-in under 10 seconds |
 | Day 1 to 14 | Decision log reviewed daily for refusals of legitimate trading | Security architecture | No unexplained refusal |
 | Day 14 | Site's store-network rules for staff access removed | Network team | No traffic to store applications outside the gateway |
@@ -238,9 +254,9 @@ flows:
 
 | What | How | Effect |
 | :--- | :--- | :--- |
-| A policy rule | Revert the rule in the policy repository and release | Minutes; the pilot rollback took 40 [@zt-handbook-10-6] |
+| A policy rule | Revert the rule in the policy repository and release | Within 40 minutes in the pilot [@zt-handbook-10-6] |
 | A site, before day 14 | Gateway back to bypass; store-network rules still in place | Site back to network trust |
-| A site, after day 14 | Gateway in bypass with an emergency rule set restoring the removed rules | Needs the chief information security officer's approval |
+| A site, after day 14 | Gateway in bypass with an emergency rule set restoring the removed rules | Decided by the on-call network lead with the security duty officer; reported to the chief information security officer the next morning |
 
 : Rollback {#tbl-rollback}
 
@@ -248,7 +264,9 @@ flows:
 
 | Test | Wave | Pass condition |
 | :--- | :--- | :--- |
-| Outage test | Every site | Sales and stock continue; refunds and price changes refused; decisions forwarded when the link returns |
+| Outage test, 30 minutes | Every site | Sales and stock continue; refunds, price changes and administration refused; decisions forwarded when the link returns |
+| Outage test, 4 hours | One store per region, before the region's wave closes | Staff signed in before the cut keep sales and stock for at least 3 hours; at entry expiry stock is refused and sales move to offline tills; all decisions forwarded |
+| Cache expiry and revocation | Laboratory, every release | Entries expire at 4 hours; a revocation online ends sessions within its class target; a revocation during an outage is applied at reconnection |
 | Sign-in time | Every site | Under 10 seconds; about 6 seconds measured after rollout [@zt-handbook-10-6] |
 | Signal freshness | Every release from wave 2 | No rule requires a signal fresher than its source delivers |
 | Night picking rehearsal | 4 | A full picking wave starts sessions on every handheld without queueing |
@@ -262,13 +280,17 @@ A site's flat access counts as retired when its store-network rules for staff ac
 
 # Risks {#sec-risks}
 
-| Risk | Impact | Mitigation |
-| :--- | :--- | :--- |
-| A rule refuses legitimate trading | High | Signal-freshness test; staged release; peak-day approval; rollback in minutes |
-| A gateway fails in a store | High | Gateway pair in every site; failover in the outage test |
-| An outage outlasts the 4-hour cache | Medium | Sales continue on offline tills within the 2-hour tolerance, then the store follows its continuity plan |
-| Staff share badges to save time | Medium | Badge tied to the person; shift sessions logged per device |
-| Distribution centre sessions queue at the start of a picking wave | High | Cache service per site; night rehearsal before go-live |
+| Risk | Likelihood | Impact | Mitigation |
+| :--- | :--- | :--- | :--- |
+| A rule refuses legitimate trading | Medium | High | Signal-freshness test; staged release; refusal alert by resource class; peak-day approval; rollback within minutes |
+| A revoked person keeps access during an outage | Low | Medium | Hourly re-evaluation; money functions fail closed; entries expire at 4 hours |
+| The decision point is unreachable from many sites at once | Low | High | Two regions; gateways treat it as a link failure; region failover tested each quarter |
+| A gateway is compromised | Low | High | Administration only through the privileged access path; signed policy bundles; gateway logs forwarded |
+| A gateway fails in a store | Medium | Medium | Gateway pair in every site; failover in the outage test |
+| An outage outlasts the cache entries | Low | Medium | Sales continue on offline tills within the 2-hour tolerance, then the store follows its continuity plan |
+| Staff share badges to save time | Medium | Medium | Badge tied to the person; sessions logged per device; idle lock |
+| Distribution centre sessions queue at the start of a picking wave | Medium | High | Cache service per site; night rehearsal before go-live |
+| Wave 3 runs into the peak freeze | Medium | High | Wave 3 limited to 40 stores; western region after the freeze |
 
 : Migration risks {#tbl-migration-risks}
 
@@ -286,4 +308,4 @@ A site's flat access counts as retired when its store-network rules for staff ac
 
 # References {#sec-references}
 
-- *Security Architecture Handbook*, Sections 6.6 [@zt-handbook-6-6], 7.6 [@zt-handbook-7-6] and 10.6 [@zt-handbook-10-6], and Appendix A [@zt-handbook-a-devices].
+- *Security Architecture Handbook*, Sections 6.6 [@zt-handbook-6-6], 7.6 [@zt-handbook-7-6] and 10.6 [@zt-handbook-10-6], and Appendix A [@zt-handbook-a6].

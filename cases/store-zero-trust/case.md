@@ -16,9 +16,11 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group is the omnichannel retailer of the architecture trilogy's
-cases: about 180 stores, four distribution centres, a web shop, an app and a
-marketplace channel *(handbook 10.6, 18.1, 23.6)*. It acquired Vantmoor Stores, and with it
-a third workforce directory, about a year before this work starts *(handbook 6.6)*.
+cases: about 180 own stores, 40 more from the acquisition of a regional competitor,
+four distribution centres, a web shop, an app and a marketplace channel *(handbook
+Appendix A.1)*. The acquisition brought a third workforce directory *(handbook 6.6)*;
+the acquired chain is called Vantmoor Stores here, and the timing is illustrative
+*(assumed)*.
 
 Store and warehouse staff do not work like office staff. Most have no corporate
 mailbox and no personal corporate device. They share about 1,900 handheld scanners
@@ -60,11 +62,15 @@ store loses its connection?*
 
 | Objective | Measure | Target |
 | --- | --- | --- |
-| Named sessions | Store sessions tied to a named person and a known device | 100% *(handbook 10.6)* |
-| Smaller trust zones | Broad store-network rules | 46 to 9 *(handbook 10.6)* |
-| Decisions use posture | Store access decisions taken with device posture | 97% *(handbook 10.6)* |
+| Named sessions | Store sessions tied to a named person and a known device | 100% |
+| Smaller trust zones | Broad store-network rules | from 46 to ten or fewer |
+| Decisions use posture | Store access decisions taken with device posture | 95% or more |
+| Revocation | Revoked sessions end, online | 5 minutes for money and administration, 60 minutes for sales and stock *(handbook 10.4)* |
 | No slower shifts | Shift sign-in time | under 10 seconds, the store operations limit *(handbook 10.6)* |
-| Fewer attack paths | Identities with a path to domain administrator | below 50 *(handbook 7.6)* |
+| Fewer attack paths (dependency) | Identities with a path to domain administrator | below 50, delivered by the privileged access programme *(handbook 7.6)* |
+
+The baselines come from the handbook *(handbook 10.6)*; the targets are the
+programme's own *(assumed)*.
 
 ## 6. Scope
 
@@ -74,8 +80,9 @@ site enforcement gateways; the central policy decision service; the device and
 identity signals they use.
 
 Out of scope: payment terminals (already segmented), customer identity, office
-staff access through the identity-aware proxy that replaced the office VPN
-*(handbook Chapter 10)*.
+staff, who moved from the VPN to zero trust network access in year one *(handbook
+10.4)*, and the 40 acquired stores, which receive the same gateways when their flat
+networks are rebuilt on the standard site template *(handbook 11.6)*.
 
 ## 7. Stakeholders
 
@@ -136,16 +143,20 @@ lifetime grow for distribution centres, whose picking waves run through the nigh
 
 The design runs more components than a central proxy: a gateway pair in every site
 and a cache service in each distribution centre *(handbook 10.6)*. Cached decisions
-must expire safely, so the cache lasts 4 hours and refunds and price changes never
-use it.
+must expire safely: entries last 4 hours, are read only when the decision point
+cannot be reached, and are never used for refunds, price changes or administration.
+A person revoked during an outage can keep sales and stock access until their entry
+expires; the architects accept that rather than stop trading.
 
 ## What happened
 
 The rollout met its measures: every store session became named, broad rules fell
-from 46 to 9 and shift sign-in took about 6 seconds. In the first pilot region a
-Saturday policy release required a fresh posture signal that the device-management
-service updated only once a day; 30 stores lost stock access until the rule was
-rolled back 40 minutes later *(handbook 10.6)*.
+from 46 to 9, posture was used in 97% of decisions and shift sign-in took about 6
+seconds *(handbook 10.6)*. In the first pilot region a Saturday policy release required
+a fresh posture signal that the device-management service updated only once a day;
+handhelds were refused stock access from opening, every handheld in 30 stores by
+mid-morning, and the rule was rolled back within 40 minutes of the incident
+*(handbook 10.6)*.
 
 ## Principles the design is reviewed against
 
@@ -155,6 +166,8 @@ rolled back 40 minutes later *(handbook 10.6)*.
 
 ## Provenance
 
-The figures come from Sections 6.6, 7.6 and 10.6 of the *Security Architecture
-Handbook* v1.0.0. The architecture trilogy's enterprise is reused, not copied: see the
+The figures come from Sections 6.6, 7.6, 10.1, 10.4, 10.6 and 11.6 and Appendix A
+of the *Security Architecture Handbook* v1.0.0. The documents are dated in 2025, when
+the work happens in the story; the handbook they cite was published later, so its
+citations carry the release date. The architecture trilogy's enterprise is reused, not copied: see the
 [enterprise architecture cases](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/).
