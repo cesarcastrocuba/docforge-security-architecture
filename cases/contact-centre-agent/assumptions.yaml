@@ -1,0 +1,64 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: contact-centre-agent
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, the retailer of the enterprise architecture cases, with about 95,000 order contacts a month; about 420 contact-centre staff in two sites; the agent runs on the AI platform of the enterprise architecture generative AI case and is the retailer's first production agent; two earlier prototypes called the order service with its own service account and were among the five over-broad accounts the AI review found"
+    used_in: [case, adr, threat-model, reference-arch, control-matrix, deck]
+    why: "The security cases reuse the architecture trilogy's enterprise; the handbook gives the agent's design, not the contact centre's size or the prototypes."
+    status: proposed
+  - id: calendar
+    value: "AI system review April 2025; decision record 23 May 2025; threat model 1.0 on 6 June 2025, 1.1 on 29 August 2025 and 2.0 on 27 February 2026; pilot with 60 staff from 7 July 2025; all staff from 15 September 2025; reference architecture 1.0 on 24 October 2025 and 1.1 on 20 March 2026; split-refund finding on 19 January 2026; control matrix 17 April 2026; governance board deck 29 May 2026"
+    used_in: [adr, threat-model, reference-arch, control-matrix, deck]
+    why: "The handbook calls it the first production agent and gives no dates."
+    status: proposed
+  - id: tools
+    value: "six tools: read order, list a customer's orders, read case history, draft reply (staff send it), propose refund and issue refund up to 20 euros after the staff member confirms; no tool sends messages, changes addresses or edits payment details"
+    used_in: [case, adr, threat-model, reference-arch, deck]
+    why: "The handbook says the agent reads orders and proposes refunds, executing none above 20 euros; the other tools are the case's."
+    status: proposed
+  - id: token-details
+    value: "token exchange at the identity provider: subject the staff member's session token, actor the agent's workload identity; audience the tool gateway; one scope per tool; lifetime 5 minutes, as for payment tokens; the token is held by the orchestrator and never placed in the model's context; staff consent is the act of opening the agent on a case"
+    used_in: [adr, threat-model, reference-arch, control-matrix]
+    why: "The handbook names token exchange with the agent and staff member as actor and subject, and 5-minute payment tokens, not these details."
+    status: proposed
+  - id: usage
+    value: "about 58% of order contacts handled with the agent after six months; about 7,800 refunds a month executed by the agent at or below 20 euros, about 2,100 proposed above; median handling time down from about 7 minutes 40 to about 5 minutes 50; about 310,000 tool calls a month; launch targets were half of order contacts and a median under 6 minutes, with no money lost through the agent; about 7,500 executed refunds in January 2026"
+    used_in: [threat-model, deck]
+    why: "The handbook gives no volumes for the agent."
+    status: proposed
+  - id: red-team
+    value: "pre-launch red team in June 2025 with about 400 prompts and 60 planted emails and order notes; the planted large-refund email of the handbook was one of them; monthly runs since; the split-refund pattern was not in the June scenarios"
+    used_in: [threat-model, deck]
+    why: "The handbook describes one planted email blocked by the refund policy, not the size of the exercise."
+    status: proposed
+  - id: split-refund
+    value: "between 29 December 2025 and 16 January 2026 emails on 37 orders asked for a delayed-delivery refund 'in two parts because of a bank limit'; the agent proposed and staff confirmed mostly two refunds of about 15 euros, sometimes three, on the same order, about 1,150 euros in all, of which about 900 euros on the 29 orders later judged fraudulent; the per-call limit allowed each; the weekly review of agent actions found it on 19 January; from 23 January the rule applies to the order's total, cumulative across agent and staff refunds; 29 of the 37 orders were later judged fraudulent"
+    used_in: [case, threat-model, reference-arch, control-matrix, deck]
+    why: "The handbook describes no incident with this agent; the case adds one to show limits by aggregate, as the handbook's customer assistant does with one voucher per delayed order."
+    status: proposed
+  - id: threat-ratings
+    value: "threats T-01 to T-16 with their likelihood, impact, status and residual ratings; the mapping to the OWASP Top 10 for Agentic Applications 2026; attack-tree feasibility; the head of contact centre's acceptance of T-09 (staff confirm what the agent proposes without reading)"
+    used_in: [threat-model]
+    why: "The handbook lists agent risks and controls, not a rated threat list."
+    status: proposed
+  - id: registry
+    value: "the agent registry held four acting agents in March 2026: the contact-centre agent, the customer assistant, the analytics copilot and an IT service desk triage agent; registration takes about two days; model or prompt changes trigger a re-test of the agent's abuse scenarios"
+    used_in: [reference-arch, control-matrix, deck]
+    why: "The handbook describes the registry's content, not its entries."
+    status: proposed
+  - id: control-status
+    value: "implementation status of each Annex A control for agents on the AI platform in April 2026, the seven gaps and their dates: behaviour baselines (Q3 2026, subject to funding), agent incident runbook (June 2026), model and prompt changes in change records (July 2026), provider retention of tool-call context (contract renewal October 2026), ETSI EN 304 223 questionnaire (September 2026), customer assistant impact assessment (before its next write tool), highlighting proposals near a limit (May 2026); the governance board asked for the matrix before taking the reference architecture as the standard"
+    used_in: [control-matrix, deck]
+    why: "The handbook gives the controls, not their status."
+    status: proposed
+  - id: board-asks
+    value: "in May 2026 security architecture asked the AI governance board to keep the 20-euro limit, to require the reference architecture for every agent that writes, and to fund agent behaviour baselines in security operations from Q3; the contact centre had asked to raise the executed-refund limit to 50 euros and security architecture recommended keeping 20 until baselines exist"
+    used_in: [deck]
+    why: "The handbook does not describe the board's decisions on this agent."
+    status: proposed
+  - id: operating-details
+    value: "agent audit records kept 13 months for money actions; model provider terms exclude training on prompts and require EU processing, and card numbers are masked before prompts; team leads sample confirmed agent refunds; quarterly switch-off test; token exchange and policy check add well under a second to a tool call; the AI governance board sets agent tiers; case targets of an attributable, bounded agent and the reference architecture for all new acting agents from 2026; refund rules owned by the refund service team on the identity team's policy decision service; separation of reading from proposing refunds due with the agent release of June 2026"
+    used_in: [case, adr, threat-model, reference-arch, control-matrix]
+    why: "The handbook describes these controls in general; the retailer's settings, dates and owners for this agent are the case's own."
+    status: proposed

@@ -1,0 +1,18 @@
+id,name,kind,domain,realises,description,standard,lifecycle,owner
+ABB-01,Agent workload identity,abb,technology,,An identity issued by the platform to each registered agent; it can do nothing on its own except request delegated tokens,SPIFFE,current,Identity team
+ABB-02,Delegation service,abb,application,,Exchanges the principal's token for one naming the principal as subject and the agent as actor; limited to the tool gateway as audience; minutes of lifetime; scopes from the registry,RFC 8693,current,Identity team
+ABB-03,Agent registry,abb,data,,Records each agent with owner; purpose; risk tier; data classes; tools and scopes; limits; model and prompt versions; whether it runs code or calls other agents; status,,current,AI platform team
+ABB-04,Tool gateway,abb,application,,The only route from an agent to a tool; checks the token against the registry entry and asks the policy decision point before every call that writes; exchanges the delegated token for one per API with the same subject and actor,,current,AI platform team
+ABB-05,Policy decision point,abb,application,,Decides each write from the business object's own data; limits by value per call and in aggregate per object and per period,,current,Identity team
+ABB-06,Model gateway,abb,technology,,The only route to a model; screens inputs and outputs; pins model versions; applies token budgets per principal and in total,,current,AI platform team
+ABB-07,Confirmation from parameters,abb,application,,Shows the principal what a write will do using the tool call's parameters; never the model's description of it,,current,Owning product team
+ABB-08,Agent audit log,abb,data,,An append-only record of each tool call with agent; principal; parameters; policy decision and result; outside the agent's reach,,current,Security operations
+ABB-09,Agent switch-off,abb,application,,Disables an agent or one of its tools at the registry and the tool gateway without a release,,current,AI platform team
+SBB-01,Platform workload identity with mutual TLS,sbb,technology,ABB-01,The platform's existing workload identity service issues the agent's identity; the tool gateway accepts only connections from registered agent identities,SPIFFE,current,Identity team
+SBB-02,Token exchange at the workforce and customer identity providers,sbb,application,ABB-02,The existing identity providers' token exchange with a policy per registered agent; actor claim set to the agent's identity,RFC 8693,current,Identity team
+SBB-03,Registry in the AI platform catalogue,sbb,data,ABB-03,An entry per agent in the AI platform's catalogue; the tool gateway and the delegation policy read their configuration from it,,current,AI platform team
+SBB-04,Internal tool gateway,sbb,application,"ABB-04,ABB-09",The AI platform's tool gateway in front of internal tool servers registered with owners and pinned versions; no public tool servers,,current,AI platform team
+SBB-05,Policy decision service with sidecars,sbb,application,ABB-05,The retailer's policy decision service already used for orders; refunds and pricing; agent policies add the actor to the subject,,current,Identity team
+SBB-06,AI platform model gateway,sbb,technology,ABB-06,The AI platform's gateway with three approved models and guardrails,,current,AI platform team
+SBB-07,Shared confirmation component,sbb,application,ABB-07,A user-interface component for staff screens and the customer website that renders a write from its parameters,,current,AI platform team
+SBB-08,Security log store with an append-only bucket,sbb,data,ABB-08,Tool gateway records written to the security log store; retention 13 months for money actions,,current,Security operations
