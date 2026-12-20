@@ -1,0 +1,6 @@
+summary: "How every AI agent that acts gets its identity, its delegation, its tools and its limits, generalized from the contact-centre agent."
+section: "9.5"
+shows:
+  - "Architecture and solution building blocks generated from a CSV file, with ABB coverage"
+  - "A container diagram of an acting agent with every limit outside the model"
+  - "An attack tree of the routes to an action no one authorized"

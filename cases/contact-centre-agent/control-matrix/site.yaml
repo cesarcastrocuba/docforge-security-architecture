@@ -1,0 +1,6 @@
+summary: "Which ISO/IEC 27001:2022 Annex A controls the AI platform gives every acting agent, and which each agent's owner keeps, a month after the split-refund finding."
+section: "20.4, 9.5, 20.3"
+shows:
+  - "AI agent controls in the same Statement of Applicability as their information security counterparts, generated from a CSV file"
+  - "A coverage matrix of the OWASP Top 10 for Agentic Applications against the shared blocks"
+  - "Gaps with owners and dates: behaviour baselines, model and prompt changes, provider retention"

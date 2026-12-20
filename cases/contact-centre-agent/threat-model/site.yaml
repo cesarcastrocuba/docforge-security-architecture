@@ -1,0 +1,6 @@
+summary: "STRIDE threat model of the contact-centre agent, mapped to the OWASP Top 10 for Agentic Applications after the split-refund finding."
+section: "9.5"
+shows:
+  - "A data-flow diagram with the trust boundary around the agent and its tools"
+  - "Threats generated from a CSV file, mapped to the OWASP agentic risks"
+  - "An attack tree of the routes to money through the agent"

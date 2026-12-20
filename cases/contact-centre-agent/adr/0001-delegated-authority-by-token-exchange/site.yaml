@@ -1,0 +1,5 @@
+summary: "Why the contact-centre agent acts with a token exchanged from each staff member's session, with its own identity as actor, instead of a service account or the staff member's session."
+section: "9.5"
+shows:
+  - "A MADR 4.0.0 record with the handbook's three options for an agent's authority"
+  - "The delegation path as a sequence diagram, from the staff member's session to the refund decision"

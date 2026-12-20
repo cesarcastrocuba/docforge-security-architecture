@@ -258,3 +258,73 @@ sources:
     publisher: "The MITRE Corporation"
     date: "2026-12-16"
     url: "https://atlas.mitre.org/"
+  - id: cca-handbook
+    title: "Security Architecture Handbook, release v1.1.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.1.0"
+  - id: cca-handbook-6-3
+    title: "Security Architecture Handbook, Section 6.3: Federation architecture"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch06-identity-architecture.qmd"
+  - id: cca-handbook-6-4
+    title: "Security Architecture Handbook, Section 6.4: Session and token architecture"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch06-identity-architecture.qmd"
+  - id: cca-handbook-7-2
+    title: "Security Architecture Handbook, Section 7.2: Externalized authorization and policy engines"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch07-authorization-and-access-governance.qmd"
+  - id: cca-handbook-9-1
+    title: "Security Architecture Handbook, Section 9.1: Non-human identity inventory"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch09-workload-and-machine-identity.qmd"
+  - id: cca-handbook-9-5
+    title: "Security Architecture Handbook, Section 9.5: Identity for AI agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch09-workload-and-machine-identity.qmd"
+  - id: cca-handbook-14-6
+    title: "Security Architecture Handbook, Section 14.6: Protecting the customer data product"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch14-data-security-architecture.qmd"
+  - id: cca-handbook-20-1
+    title: "Security Architecture Handbook, Section 20.1: The AI threat landscape"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: cca-handbook-20-2
+    title: "Security Architecture Handbook, Section 20.2: Securing models, data and retrieval"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: cca-handbook-20-3
+    title: "Security Architecture Handbook, Section 20.3: Guardrails, isolation and tool use for agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: cca-handbook-20-4
+    title: "Security Architecture Handbook, Section 20.4: AI security frameworks and regulation"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: cca-assumptions
+    title: "Contact-centre agent case: illustrative assumptions (cases/contact-centre-agent/assumptions.yaml)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-20"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/contact-centre-agent/assumptions.yaml"
+  - id: cca-owasp-agentic
+    title: "OWASP Top 10 for Agentic Applications 2026"
+    publisher: "OWASP GenAI Security Project"
+    date: "2025-12-09"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - id: cca-rfc8693
+    title: "RFC 8693: OAuth 2.0 Token Exchange"
+    publisher: "IETF"
+    date: "2020-01-01"
+    url: "https://www.rfc-editor.org/rfc/rfc8693"
