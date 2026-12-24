@@ -64,7 +64,7 @@ store loses its connection?*
 
 | Objective | Measure | Target |
 | --- | --- | --- |
-| Named sessions | Store sessions tied to a named person and a known device | 100% |
+| Named sessions | Staff sessions in stores tied to a named person and a known device; self-checkout sessions, tied to a device only, are counted apart | 100% |
 | Smaller trust zones | Broad store-network rules | from 46 to ten or fewer |
 | Decisions use posture | Store access decisions taken with device posture | 95% or more |
 | Revocation | Revoked sessions end, online | 5 minutes for money and administration, 60 minutes for sales and stock *(handbook 10.4)* |

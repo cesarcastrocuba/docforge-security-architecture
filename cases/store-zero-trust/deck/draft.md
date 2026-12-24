@@ -195,7 +195,7 @@ The availability target and gateway protections are this case's assumptions. A r
 Kicker: Targets we will report against
 # Five targets decide whether the rollout worked
 
-- Sessions tied to a named person and known device: 100%
+- Staff sessions tied to a named person and known device: 100%
 - Broad store-network rules: from 46 to ten or fewer
 - Access decisions taken with device posture: from none to 95% or more
 - Revoked sessions end: 5 minutes for money, 60 for sales

@@ -27,7 +27,7 @@ language: "en"
 
 Store and warehouse staff use shared handhelds, tills and back-office PCs that trust the store network: any device on it reaches the store system, the stock application and the order back office [@zt-handbook-10-6]. Most of the 2,140 identities with a path to domain administrator rights run through store systems [@zt-handbook-7-6]. Payment terminals are already segmented; staff access in the 180 own stores and four distribution centres is next. The 40 acquired stores are being rebuilt on the standard site template since January, and that template already contains a gateway pair that filters traffic between store segments [@zt-handbook-11-6] [@zt-assumptions]. This decision settles whether the same pair, in every site, also decides staff sessions.
 
-Where should access decisions be taken and enforced so that every session is tied to a named person on a known device, without slowing a till queue or a picking wave when a store loses its connection for hours?
+Where should access decisions be taken and enforced so that every staff session is tied to a named person on a known device, without slowing a till queue or a picking wave when a store loses its connection for hours?
 
 The forces:
 
@@ -92,7 +92,7 @@ The targets below were set when the decision was taken; the pilot and the rollou
 
 | Evidence | When | Target |
 | :--- | :--- | :--- |
-| Store sessions tied to a named person and a known device | Monthly | 100% |
+| Staff sessions in stores tied to a named person and a known device; self-checkouts counted apart | Monthly | 100% |
 | Broad store-network rules | At each wave's close | Ten or fewer at the end of rollout, from 46 |
 | Decisions taken with device posture | Monthly | 95% or more |
 | Shift sign-in time | Per pilot store, then monthly | Under 10 seconds |

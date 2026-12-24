@@ -241,7 +241,7 @@ The handbook leaves products open, and so does this document: each solution buil
 | Decision point availability | 99.95% a month; a region failure invisible to stores | Two cloud regions; gateways treat an unreachable decision point as a link failure | Monthly availability report; region failover test each quarter [@zt-assumptions] |
 | Revocation | 5 minutes for money and administration, 60 minutes for sales and stock, online | The decision point pushes a session end to the gateways when the identity provider reports a revocation; hourly re-evaluation as the backstop | Revocation test per release: how long a revoked session survives [@zt-handbook-10-4] |
 | Containment | A compromised device reaches only the store system's sign-in page | No network trust; gateway in front of every store application | Purple-team exercise [@zt-handbook-10-6] |
-| Accountability | Every session tied to a named person and a known device | Certificates; one identity per person | 100% of store sessions after the rollout [@zt-handbook-10-6] |
+| Accountability | Every staff session tied to a named person and a known device | Certificates; one identity per person | 100% of staff sessions in stores after the rollout [@zt-handbook-10-6]. Self-checkout sales sessions have no staff member and are counted apart: each is tied to an enrolled device, and each attendant override to a person |
 | Decisions with posture | 95% or more | Hourly posture from device management | 97% after the rollout, from none [@zt-handbook-10-6] |
 | Detection | Every decision reaches security operations | Site log store and forwarder | Alert when a site's forwarding is silent for an hour while its link is up |
 
