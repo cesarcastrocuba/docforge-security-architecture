@@ -8,7 +8,7 @@ status: Approved
 owner: "Head of infrastructure"
 review_date: "2027-04-16"
 language: en
-date: "2026-11-27"
+date: "2026-12-04"
 data:
   services: "data/services.csv"
 document_control:
@@ -27,9 +27,9 @@ document_control:
       author: "Head of infrastructure"
       changes: "Plan for the vault's first full exercise: scope, sequence, roles"
     - version: "1.1.0"
-      date: "2026-11-27"
+      date: "2026-12-04"
       author: "Head of infrastructure"
-      changes: "Automatic key escrow after the first exercise; measured times and results per objective of the second; recovery objectives kept from version 1.0 and shown beside the measured times; store trading recorded as covered for three to four hours only, with actions; services tested against a simulated counterpart, with old data or with unchanged credentials marked partial; replacement of credentials, secrets and issuing authorities added to the sequence with its estimated time; recovery point reached and data loss accepted per data set"
+      changes: "Automatic key escrow after the first exercise; measured times and results per objective of the second; recovery objectives kept from version 1.0 and shown beside the measured times; store trading recorded as covered for three to four hours only, with actions; services tested against a simulated counterpart, with old data or with unchanged credentials marked partial; replacement of credentials, secrets and issuing authorities added to the sequence with its estimated time; interim store risk accepted until the May 2027 exercise; recovery point reached and data loss accepted per data set"
 ---
 
 # Scope and Context {#sec-scope_and_context}
@@ -81,14 +81,17 @@ The payment provider's records alone cannot rebuild an order, because they hold 
 
 In the first hours stores need no central system: terminals authorize with the payment provider directly, tills use the last price file, and staff who are signed in keep their session decisions in the site gateway's cache. Those decisions expire four hours after they were made and are renewed every hour while the decision point answers, so an entry can already be an hour old when the attack comes: staff have three to four hours. Nobody else can sign in to the store applications, because every new sign-in needs the central policy decision point, and in this scenario it is gone. When the shift changes, or if the attack comes before opening, there is no cached decision to use at all. What then remains is the tills' own offline mode, in which any rostered cashier can sell from the last price file for up to two hours.
 
-The decision point became a dependency of store trading during the store zero trust rollout, which ended in June 2026. The vault's scope was set before that and was not reviewed for it. The second exercise found the gap through a simple question from store managers, whether they could sell tomorrow as well as today, which nobody could answer with yes. Until the actions below are done, the plan covers store trading for three to four hours plus two on offline tills, so five to six at best and two at worst, and the central systems need 22, or about 25 with the credentials replaced [@vault-assumptions].
+The decision point became a dependency of store trading during the store zero trust rollout, which ended in June 2026. The vault's scope was set before that and was not reviewed for it. A warning existed. The store reference architecture of 31 July 2026 says that this plan must know about the dependency, but the document went to the store programme and nobody sent it to the owner of this plan, whose version 1.0 was a week old. The second exercise found the gap again, through a simple question from store managers, whether they could sell tomorrow as well as today, which nobody could answer with yes. Until the actions below are done, the plan covers store trading for three to four hours plus two on offline tills, so five to six at best and two at worst, and the central systems need 22, or at least 25 with the credentials replaced [@vault-assumptions].
+
+Two things cover the months until then. As a stopgap, every store receives by 11 December 2026 a printed price list of its 300 best-selling articles, receipt pads and a one-page instruction. When the tills stop, staff type the amount into the payment terminal, which reaches the payment provider without central systems, or take cash. This keeps a reduced range on sale and has not been tested in an exercise. The risk that remains, stores that sell little or nothing for most of a day during the December peak or later, was proposed by the head of store operations and accepted by the risk committee on 4 December 2026, until the May 2027 exercise. If an action below misses its date, the acceptance returns to the committee [@vault-assumptions].
 
 | Action | Owner | Due |
 | :--- | :--- | :--- |
 | Add the decision point and the policy repository to the vault's scope, and to step 1 of the sequence, directly after the identity provider | Head of infrastructure | 2027-02-26 |
 | Prepare an emergency store policy: signed in advance, held at every gateway, released by two custodians, valid for 24 hours and renewable once by the same approval. It allows sales on enrolled devices to staff on the store's roster and refuses refunds, price changes and administration | Security architecture | 2027-03-26 |
 | Test both in one store of each region, with the decision point unreachable for eight hours | Store operations | Before the May 2027 exercise |
-| Add "new dependency of a minimum viable company service" as a question in every design authority review | Chief security architect | 2026-12-18 |
+| Add "new dependency of a minimum viable company service" as a question in every design authority review, with the answer sent to the owner of this plan | Chief security architect | 2026-12-18 |
+| Give every store the printed price list, receipt pads and instruction | Head of store operations | 2026-12-11 |
 
 : Actions for store trading {#tbl-store-actions}
 
@@ -119,7 +122,7 @@ Feasibility is rated against the central estate before the vault. The containmen
 | :--- | :--- | :--- |
 | The vault's scope falls behind the estate | A step blocks on missing data or keys, as in the first exercise | Scope reviewed whenever an important service gains a dependency; daily key check [@vault-handbook-21-6] |
 | Copies hold the attacker's tooling | The clean room restores the compromise | Malware scans and volume comparison before a copy is marked clean [@vault-handbook-21-6] |
-| The attacker returns with credentials taken before the attack | The restored systems are compromised again within hours | Replacement of credentials and the gate in @sec-credential_reset; about three hours, not yet exercised |
+| The attacker returns with credentials taken before the attack | The restored systems are compromised again within hours | Replacement of credentials and the gate in @sec-credential_reset; at least three hours, not yet exercised |
 | A counterpart refuses the rebuilt environment | Payments, refunds or the bank run wait for new certificates and allow lists | Contacts and certificate procedure agreed with the payment provider and the bank; connection test with each in 2027 |
 | Custodians unavailable | No change or recovery approval | Four custodians, any two approve; out-of-band contact list |
 | Payroll exports late in the sequence | Staff paid late | Payment runs are in the last step and inside the 24 hours; manual payroll run from the last bank confirmation as fallback |
@@ -182,7 +185,7 @@ relations:
 
 : Recovery sequence, measured times, objectives and estimate, in hours since the declaration {#tbl-sequence}
 
-The step times are the second exercise's [@vault-handbook-21-6]. Every step finished inside its objective, the last one with an hour to spare. The last column adds two hours to step 1 and one to step 2 for the replacement of credentials described below, which no exercise has run. On that estimate a real recovery ends at about hour 25, one hour after the board's objective [@vault-assumptions]. The estimate does not include filling the data gap, which goes on beside trading for days, or the store decision point that @tbl-store-actions adds to step 1.
+The step times are the second exercise's [@vault-handbook-21-6]. Every step finished inside its objective, the last one with an hour to spare. The last column adds two hours to step 1 and one to step 2 for the replacement of credentials described below, which no exercise has run. On that estimate a real recovery ends at hour 25 at the earliest, at least one hour after the board's objective [@vault-assumptions]. The estimate leaves out four things: the gate before any connection, with the scan of the restored systems and its two signatures; the opening of the routes one at a time, with the payment provider and the bank accepting new certificates; the store decision point that @tbl-store-actions adds to step 1; and the data gap, whose filling goes on beside trading for days. Nobody has timed the first three.
 
 ## Replacing credentials before anything is trusted {#sec-credential_reset}
 
@@ -213,8 +216,8 @@ Two custodians then open the routes one at a time.
 
 | Action | Owner | Due |
 | :--- | :--- | :--- |
-| Script the replacement of credentials, secrets and issuing authorities, and time it in the clean room | Head of infrastructure | 2027-03-26 |
-| Bring the whole sequence back under 24 hours: replace the secrets that steps 3 and 4 do not wait for while the data restores, and automate the directory restore | Head of infrastructure | Before the May 2027 exercise |
+| Script the replacement of credentials, secrets and issuing authorities, and time it in the clean room together with the gate | Head of infrastructure | 2027-03-26 |
+| Bring the whole sequence, gate included, back under 24 hours: replace the secrets that steps 3 and 4 do not wait for while the data restores, and automate the directory restore | Head of infrastructure | Before the May 2027 exercise |
 | Write accepted orders to the append-only journal and let the vault's collector pull it | Business owner of online ordering | 2027-04-09 |
 
 : Actions for the recovery sequence {#tbl-sequence-actions}
@@ -267,4 +270,4 @@ Identity took six of the 22 hours, and it comes first, so every later step waits
 
 # Maintenance and Review {#sec-maintenance_and_review}
 
-The plan is reviewed after every full exercise and whenever an important service gains a dependency. The next review is on 16 April 2027, when the actions of this version are due and before the May exercise tests them. A change of the minimum viable company's definition by the board forces a review of the vault's scope first.
+The plan is reviewed after every full exercise and whenever an important service gains a dependency. The next review is on 16 April 2027, when the actions of this version are due and before the May exercise tests them. The risk committee approved this version and its actions on 4 December 2026, in the session that saw the results of the second exercise. A change of the minimum viable company's definition by the board forces a review of the vault's scope first.

@@ -144,8 +144,9 @@ connections are not proven yet *(assumed)*.
 
 Two more things separate the 22 hours from a recovery the retailer could trust. The
 accounts, secrets and certificates came back with their old values, which the attacker may
-hold; replacing them adds about three hours, so the estimate is 25 hours and the board's
-objective is still open. And the last clean copy was ten days old: orders since then have
+hold; replacing them adds about three hours, so the estimate is at least 25 hours, before the
+checks that open the clean room to stores and counterparts, and the board's objective is
+still open. And the last clean copy was ten days old: orders since then have
 to be rebuilt from confirmation messages, carriers' manifests and payment records
 *(assumed)*. The recovery plan now has a step for the first, an accepted loss for the
 second, and May 2027 as the date to prove both.
@@ -154,7 +155,10 @@ The same exercise found that stores could not trade through all of those hours. 
 store zero trust rollout ended in June 2026, staff sign-ins
 depend on a central decision point that the vault did not hold. Staff already signed in
 keep their access for three to four hours, the next shift cannot sign in, and offline
-tills add two hours of sales *(handbook 10.6; the finding is assumed)*. It is the first exercise's lesson a
+tills add two hours of sales *(handbook 10.6; the finding is assumed)*. The store reference architecture had
+warned of this dependency in July, and the warning never reached the owner of the recovery
+plan. Until May 2027 stores fall back on printed price lists for their best sellers, and the
+risk committee has accepted what remains *(assumed)*. It is the first exercise's lesson a
 second time: the vault's scope has to follow every new dependency.
 
 ## Provenance

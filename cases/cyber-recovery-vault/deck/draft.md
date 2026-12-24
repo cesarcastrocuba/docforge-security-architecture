@@ -1,5 +1,5 @@
 ---
-title: "Central systems restored in 22 hours; a trusted recovery needs three more"
+title: "Central systems restored in 22 hours; a trusted recovery needs at least three more"
 subtitle: "Results of the second full recovery exercise"
 author: "Security architecture"
 doc_type: "presentation"
@@ -12,11 +12,11 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Risk committee
-# Central systems restored in 22 hours; a trusted recovery needs three more
+# Central systems restored in 22 hours; a trusted recovery needs at least three more
 Results of the second full recovery exercise
 
 Note:
-You asked last year how our central systems would recover from a destructive attack. This is the answer for the central systems, measured rather than estimated. It also has gaps we found in the same exercise. The restored accounts and secrets kept their old values, and replacing them would take the recovery to about 25 hours. And stores cannot trade through the whole recovery yet. We ask you to approve closing both.
+You asked last year how our central systems would recover from a destructive attack. This is the answer for the central systems, measured rather than estimated. It also has gaps we found in the same exercise. The restored accounts and secrets kept their old values, and replacing them would take the recovery to at least 25 hours. And stores cannot trade through the whole recovery yet. We ask you to approve version 1.1 of the recovery plan, which closes both, and to accept the store risk until May.
 
 ---
 
@@ -133,7 +133,7 @@ Kicker: What remains open
 - Central recovery takes 22
 
 ## Credentials and data
-- Old credentials restored: 3 more hours
+- Old credentials: at least 3 more hours
 - Orders ten days old, to be rebuilt
 
 ## Live connections
@@ -143,9 +143,9 @@ Kicker: What remains open
 Source: [@vault-assumptions]
 
 Note:
-Accounts, secrets and certificates came back as they were in the copies. An attacker may hold them, so a real recovery replaces them first. We estimate three hours, which makes 25 and misses your objective by one until we shorten the sequence. The last clean copy was ten days old. Orders since then are rebuilt from confirmation messages, carriers' manifests and payment records, and the owner of each data set has accepted what stays lost.
+Accounts, secrets and certificates came back as they were in the copies. An attacker may hold them, so a real recovery replaces them first. We estimate three hours, which makes at least 25 and misses your objective by one hour or more until we shorten the sequence. The checks before we reconnect stores, the payment provider and the bank come on top, and nobody has timed them. The last clean copy was ten days old. Orders since then are rebuilt from confirmation messages, carriers' manifests and payment records, and the owner of each data set has accepted what stays lost.
 
-Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. Staff already signed in keep working for three to four hours on cached decisions, the next shift cannot sign in, and offline tills carry sales for about two hours more. An attack before opening would leave only those two hours. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
+Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. Staff already signed in keep working for three to four hours on cached decisions, the next shift cannot sign in, and offline tills carry sales for about two hours more. An attack before opening would leave only those two hours. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The store architecture had named the dependency in July, and nobody sent that document to the owner of the recovery plan. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
 
 ---
 
@@ -156,6 +156,7 @@ Kicker: What we ask you to approve
 ## Store trading
 - Decision point in the vault by February
 - Emergency sales policy by March
+- Risk accepted until May; paper fallback now
 
 ## Trusted recovery
 - Credential replacement scripted by March
@@ -166,6 +167,9 @@ Kicker: What we ask you to approve
 - May: stores trade throughout
 
 Source: [@vault-assumptions]
+
+Note:
+These are the actions of version 1.1 of the recovery plan, which is before you with this deck. The store risk needs your explicit acceptance: until May, an attack could leave stores with little or nothing to sell for most of a day, also in this month's peak. The stopgap, in every store by 11 December, is a printed price list of its 300 best-selling articles, with amounts typed into the payment terminals. If an action misses its date, we come back to you.
 
 ---
 

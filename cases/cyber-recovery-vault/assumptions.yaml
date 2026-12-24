@@ -10,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the company unnamed and gives no dates."
     status: proposed
   - id: calendar
-    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027"
+    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027; recovery plan 1.1 approved by the risk committee on 4 December 2026, the date of the deck"
     used_in: [business-case, bcdr, exercise-plan, deck]
     why: "The handbook gives about ten months of build and two exercises, not dates."
     status: proposed
@@ -30,7 +30,7 @@ assumptions:
     why: "The handbook gives the 24-hour objective and the measured step times, not per-service objectives."
     status: proposed
   - id: credential-reset
-    value: "two hours to replace directory and identity provider credentials and one hour to replace secrets and issuing authorities, estimated by the incident response retainer from the second exercise, which gives about 25 hours in all; the decision for each certificate authority; the gate before any connection; the actions, owners and dates; the added objectives of May 2027"
+    value: "two hours to replace directory and identity provider credentials and one hour to replace secrets and issuing authorities, estimated by the incident response retainer from the second exercise, which gives at least 25 hours in all, without the gate, the opening of the routes and the counterparts' certificates, which nobody has timed; the decision for each certificate authority; the gate before any connection; the actions, owners and dates; the added objectives of May 2027"
     used_in: [bcdr, exercise-plan, case, deck]
     why: "The handbook asks for credentials to be rebuilt before applications and gives 22 hours for the exercise; it does not say whether the hours include replacing them. The case assumes that they do not."
     status: proposed
@@ -50,7 +50,7 @@ assumptions:
     why: "The handbook says keys are escrowed when created. A key generated inside a cloud key service normally cannot be exported, so the case states how escrow is possible."
     status: proposed
   - id: store-trading-gap
-    value: "the second exercise's finding that store trading is covered for three to four hours for staff already signed in, plus two with offline tills, because the policy decision point was not in the vault; its actions, owners and dates; the emergency store policy; the four-hour outage tests of the store rollout, last accepted on 2026-04-24"
+    value: "the second exercise's finding that store trading is covered for three to four hours for staff already signed in, plus two with offline tills, because the policy decision point was not in the vault; its actions, owners and dates; the emergency store policy; the printed price list of 300 articles in every store by 2026-12-11 and the risk committee's acceptance of the remaining store risk until the May 2027 exercise; the July warning that did not reach the plan's owner; the four-hour outage tests of the store rollout, last accepted on 2026-04-24"
     used_in: [bcdr, deck, case]
     why: "The handbook gives four hours of offline store trading and a 22-hour recovery in different chapters and does not say what stores do in between."
     status: proposed

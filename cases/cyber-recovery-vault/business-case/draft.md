@@ -71,7 +71,7 @@ Benefits are the reduction in expected annual loss from a destructive attack on 
 
 <!-- economic-appraisal -->
 
-The appraisal covers six years from the decision, discounted at 3.5%, with optimism bias of 10% for strengthening backups and 20% for the vault, which has never been built here. The recovery-as-a-service option was rejected mainly on control, although its provider fees also put it below the vault on value and beyond the envelope: the copies of the order database, customer data and payroll exports would sit in the provider's custody, and recovery would depend on the provider's capacity at the moment a sector-wide attack hits many of its customers [@vault-handbook-21-6].
+The appraisal covers six years from the decision, discounted at 3.5%, with optimism bias of 10% for strengthening backups and 20% for the vault, which has never been built here. The recovery-as-a-service option was rejected on control, before any quotation was asked for, so its value and affordability are not assessed: the copies of the order database, customer data and payroll exports would sit in the provider's custody, and recovery would depend on the provider's capacity at the moment a sector-wide attack hits many of its customers [@vault-handbook-21-6].
 
 ## What would change the answer {#sec-sensitivity}
 
