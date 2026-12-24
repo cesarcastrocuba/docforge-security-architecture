@@ -51,7 +51,7 @@ new application holding personal data must join *(handbook 16.6)*.
 | Erasure | Median completion 6 days; 97% without manual tasks *(handbook 16.6)* |
 | AI platform | Model gateway, retrieval and evaluation shared with the contact centre's assistant *(handbook 20.6)* |
 | Back-office API | The contact centre's order API, used with service accounts *(handbook 20.6)* |
-| Acting agents | One in production, the [contact-centre agent](../contact-centre-agent/case.md); its pattern is the reference architecture for every agent that acts *(assumed)* |
+| Acting agents | One in production, the contact-centre agent; its pattern is the reference architecture for every agent that acts *(assumed)* |
 
 ## 4. The problem
 
