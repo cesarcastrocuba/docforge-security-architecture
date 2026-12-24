@@ -68,7 +68,7 @@ Security is ready for workloads that fit a pattern: the denials, the rules, the 
 
 <!-- readiness-open-items -->
 
-SE-04 is the item the panel discussed longest. The remediating rules have been run only against the two rehearsal applications, and the wave's real applications carry legacy designs the rehearsals do not. Until each remediating rule has seen the wave's own resources, the platform on-call watches its alerts during cut-over weeks and can restore access in code within the hour; the platform team reruns the rules against each application in its non-production account before cut-over.
+SE-04 is the item the panel discussed longest. The remediating rules have been run only against the two rehearsal applications, and the wave's real applications carry legacy designs the rehearsals do not. Until each remediating rule has seen the wave's own resources, the platform on-call watches its alerts during cut-over weeks and can restore access in code within the hour; the platform team reruns the rules against each application in its non-production account before cut-over. The rerun has a limit the panel accepted: it finds only what the non-production copy shares with production.
 
 # Rollback and Launch Plan {#sec-rollback}
 
