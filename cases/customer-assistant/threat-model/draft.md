@@ -3,13 +3,13 @@ title: "Threat Model: Customer Service Assistant"
 subtitle: "STRIDE per element, with prompt injection, for the assistant that acts on customers' orders"
 doc_type: "threat-model"
 system: "Customer assistant on the website and app"
-version: "1.2.0"
+version: "1.3.0"
 language: "en"
-date: "2026-04-10"
+date: "2026-06-26"
 data:
   threats: "data/threats.csv"
 document_control:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "Reviewed"
   owner: "Security architecture"
   reviewers:
@@ -31,6 +31,10 @@ document_control:
       date: "2026-04-10"
       author: "Security architecture"
       changes: "After the return-period incident of March: T-07 rewritten, index built from the authoritative policy set only; index build path added; T-14 to T-18 and the OWASP and ATLAS mapping added"
+    - version: "1.3.0"
+      date: "2026-06-26"
+      author: "Security architecture"
+      changes: "After the goodwill-code weekend of 5 to 8 June: audience label mandatory and enforced by the pipeline, T-07 re-rated, T-19 added for discretionary codes, content questions added to the monthly red team"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -39,7 +43,9 @@ This model covers the customer assistant on Quillmere's website and app: the ass
 
 <!-- standards -->
 
-Version 1.0 modelled the design the decision record chose. Version 1.1 adds the pre-launch red team: about 1,200 attack prompts from ATLAS-based scenarios, of which the guardrails blocked about 88%, while none of the remainder caused an unauthorized action or disclosure, because tools and data access were enforced outside the model [@asst-handbook-20-6]. Version 1.2 follows the first incident after the launch on 2 March: the assistant gave some customers the acquired business's longer return period, because that business's policy documents were still in the retrieval index [@asst-assumptions].
+Version 1.0 modelled the design the decision record chose. Version 1.1 adds the pre-launch red team: about 1,200 attack prompts from ATLAS-based scenarios, of which the guardrails blocked about 88%, while none of the remainder caused an unauthorized action or disclosure, because tools and data access were enforced outside the model [@asst-handbook-20-6]. Version 1.2 follows the first incident after the launch on 2 March: the assistant gave some customers the acquired business's longer return period, because that business's policy documents were still in the retrieval index [@asst-assumptions]. Version 1.3 follows the second. Over the weekend of 5 to 8 June a staff-only goodwill guide, published without an audience label, reached the customer index, and about 2,100 of its discretionary codes were redeemed at a cost of about 38,000 euros [@asst-handbook-20-6].
+
+Version 1.2 had named that path. It rated T-07 as a medium residual, noted that the audience label was optional and proposed to make it mandatory; the proposal had no owner and no date, and the guide was published eight weeks later. Since version 1.3 every residual risk above low has both.
 
 ## Assets {#sec-assets}
 
@@ -47,6 +53,7 @@ Version 1.0 modelled the design the decision record chose. Version 1.1 adds the 
 | :--- | :--- | :--- |
 | Customers' orders and contact data | About 7.2 million customers; GDPR [@asst-handbook-14-6] | Orders API; customer data product |
 | Goodwill vouchers | Money, within a published policy | Voucher service behind the policy engine |
+| Discretionary goodwill codes | Money outside the policy engine: whoever has a code can redeem it | Staff tool; until June 2026 also a guide in the policy set |
 | Policy content | What the assistant tells customers is binding in practice | Policy set; customer index |
 | Conversation logs | Personal data and evidence | Log store, 90 days |
 | Model budget | Cost per token on peak days | Gateway |
@@ -100,7 +107,7 @@ relations:
   - {from: assistant, to: logs, label: "conversation, sources, tool calls"}
 ```
 
-@fig-dfd-index shows the path by which policy content reaches customers. It has no model in it, and it is where the March incident started: content, not code, decides what the assistant says.
+@fig-dfd-index shows the path by which policy content reaches customers. It has no model in it, and both incidents started there: in March with documents that should have been retired, in June with a document that nobody had labelled.
 
 ```diagram
 type: dataflow
@@ -132,27 +139,29 @@ relations:
 | Gateway to model provider | Prompts with context | No training on prompts; EU processing; only the customer's own data and the notes on their orders; card numbers masked |
 | Orders API to summarizer | Order notes, case emails | Text is data; the summarizer has no tools; its output is validated against a schema |
 | Tools to Orders API and policy engine | Tool calls | The customer's delegated token; decisions by the engine from the API's own data, not the model's |
-| Policy set to customer index | Documents | Only current documents meant for customers |
+| Policy set to customer index | Documents | Only current documents that their owner has labelled for customers; no label, no index |
 
 : Trust boundaries {#tbl-boundaries}
 
 # Threats {#sec-threats}
 
-<!-- threats -->
+Ratings use the OWASP likelihood and impact scale on three levels, before and after the controls [@asst-assumptions].
+
+<!-- threat-table -->
 
 ## Mapping to the OWASP LLM Top 10 and ATLAS {#sec-llm-mapping}
 
 | OWASP LLM Top 10 (2025) | Threats | ATLAS techniques |
 | :--- | :--- | :--- |
 | LLM01 Prompt Injection | T-01, T-02, T-18 | AML.T0051.000 Direct, AML.T0051.001 Indirect |
-| LLM02 Sensitive Information Disclosure | T-03, T-06, T-09, T-11 | AML.T0057 LLM Data Leakage |
+| LLM02 Sensitive Information Disclosure | T-03, T-06, T-09, T-11, T-19 | AML.T0057 LLM Data Leakage |
 | LLM03 Supply Chain | T-16 | AML.T0010 AI Supply Chain Compromise |
 | LLM04 Data and Model Poisoning | T-08 | AML.T0070 RAG Poisoning |
 | LLM05 Improper Output Handling | T-14 | AML.T0077 LLM Response Rendering |
 | LLM06 Excessive Agency | T-04, T-18 | AML.T0053 AI Agent Tool Invocation |
 | LLM07 System Prompt Leakage | T-15 | AML.T0056 Extract LLM System Prompt |
 | LLM08 Vector and Embedding Weaknesses | T-07 | — |
-| LLM09 Misinformation | T-07, T-12 | AML.T0054 LLM Jailbreak |
+| LLM09 Misinformation | T-07, T-12 | AML.T0054 LLM Jailbreak, for T-12 only |
 | LLM10 Unbounded Consumption | T-05 | AML.T0034 Cost Harvesting, AML.T0029 Denial of AI Service |
 
 : Threats by OWASP LLM risk and ATLAS technique {#tbl-llm-mapping}
@@ -167,7 +176,7 @@ The categories come from the OWASP list [@asst-owasp-llm] and the technique ids 
 type: attack-tree
 id: fig-attack-tree
 title: "Abuse the customer assistant"
-alt: "Attack tree. An attacker abuses the assistant to get money, by asking for vouchers beyond policy, answered by the policy engine, or by planting an instruction in an order note to trigger an action, answered by customer confirmation; to get data, by asking for another customer's order, answered by the delegated token, or by drawing internal content out of the index, answered by building the index from current customer documents; or to deny service by flooding it on a sale day, answered by rate limits and a budget."
+alt: "Attack tree. An attacker abuses the assistant to get money, by asking for vouchers beyond policy, answered by the policy engine, or by planting an instruction in an order note to trigger an action, answered by customer confirmation; to get data, by asking for another customer's order, answered by the delegated token, or by drawing internal content out of the index, answered by indexing only documents labelled for customers; or to deny service by flooding it on a sale day, answered by rate limits and a budget."
 nodes:
   - {id: goal, label: "Abuse the customer assistant"}
   - {id: money, label: "Get money", parent: goal}
@@ -175,11 +184,11 @@ nodes:
   - {id: voucher, label: "Ask for vouchers beyond policy", parent: money, feasibility: high, mitigations: ["Policy engine"]}
   - {id: note, label: "Plant an instruction in a note", parent: money, feasibility: medium, mitigations: ["Customer confirmation"]}
   - {id: other, label: "Ask for another customer's order", parent: data, feasibility: medium, mitigations: ["Delegated token"]}
-  - {id: internal, label: "Draw internal content from the index", parent: data, feasibility: medium, mitigations: ["Current customer documents"]}
+  - {id: internal, label: "Draw internal content from the index", parent: data, feasibility: medium, mitigations: ["Label mandatory"]}
   - {id: flood, label: "Flood it on a sale day", parent: goal, feasibility: medium, mitigations: ["Rate limits and budget"]}
 ```
 
-Feasibility is rated against a model with no controls. Most leaves rest on identity and code; the index leaf rests on people deciding which documents are for customers, which is why T-07 keeps a medium residual.
+Feasibility is rated against a model with no controls. Most leaves rest on identity and code; the index leaf rests on people deciding which documents are for customers, which is why T-07 keeps a medium residual even with the label enforced.
 
 # Mitigations {#sec-mitigations}
 
@@ -194,9 +203,12 @@ Feasibility is rated against a model with no controls. Most leaves rest on ident
 | Text-only answers, links to own domains | T-14 | Website |
 | Model pinned by version, evaluation before change | T-16 | Gateway |
 | Customer index from current documents of the policy set | T-07, T-08 | Index pipeline |
+| Mandatory audience label; unlabelled documents in no index | T-07 | Content management system and index pipeline, each on its own |
+| Canary phrase in every document not marked for customers | T-07, T-19 | Output guardrail; alert at any hour |
+| Discretionary codes kept in the staff tool, with redemption alerts | T-19 | Staff tool and voucher service |
 | Rate limits, budget, bot signals | T-05 | Gateway and edge |
 | Append-only logs with sources and tool calls | T-09, T-10, T-17 | Log store |
-| Monthly red team | T-01, T-02, T-12, T-15 | Security architecture |
+| Monthly red team | T-01, T-02, T-07, T-12, T-15 | Security architecture |
 
 : Controls and the threats they answer {#tbl-controls}
 
@@ -204,16 +216,16 @@ The guardrails are the only controls inside the model's path, and they stop abou
 
 # Residual Risk {#sec-residual_risk}
 
-| Threat | Residual | Why it remains | Owner |
-| :--- | :--- | :--- | :--- |
-| T-02 | Medium | Validation limits the summary's fields, but an attacker can still choose plausible values within them | Customer assistant team |
-| T-05 | Medium | Limits protect the budget but a flood still pushes customers to staff | AI platform team |
-| T-07 | Medium | The index is only as good as the decision which documents are for customers; the March incident showed retired content staying in, and the audience label is optional | Head of customer operations |
-| T-12 | Medium, accepted | Guardrails miss some jailbreaks; off-topic answers are possible though bounded | Head of customer operations |
+| Threat | Residual | Why it remains | Owner | Next step |
+| :--- | :--- | :--- | :--- | :--- |
+| T-02 | Medium | Validation limits the summary's fields, but an attacker can still choose plausible values within them | Customer assistant team | Allow-lists reviewed with each red-team run |
+| T-05 | Medium | Limits protect the budget but a flood still pushes customers to staff | AI platform team | Load test before the November sales |
+| T-07 | Medium | The label is now mandatory, but a wrong label passes every check until an answer shows the canary or a customer notices | Head of customer operations | Index sources reviewed every quarter, first in September 2026 |
+| T-12 | Medium, accepted | Guardrails miss some jailbreaks; off-topic answers are possible though bounded | Head of customer operations | Acceptance reviewed in December 2026 |
 
 : Residual risk {#tbl-residual}
 
-The head of customer operations, who owns the brand risk of what the assistant says, accepted T-12 with monthly red-team runs, on the design authority's advice. T-07 stays medium because the control depends on content decisions made outside the assistant team; making the audience label mandatory is proposed to the content owners.
+The head of customer operations, who owns the brand risk of what the assistant says, accepted T-12 with monthly red-team runs, on the design authority's advice. T-07 stays medium because the control still depends on content decisions made outside the assistant team. T-19 is low: codes no longer sit in any document, and a redemption spike raises an alert at any hour instead of waiting for Monday.
 
 # Assumptions {#sec-assumptions}
 
@@ -225,4 +237,4 @@ The ratings and the threat list are the case's own [@asst-assumptions].
 
 # Validation {#sec-validation}
 
-The pre-launch red team ran about 1,200 attack prompts from ATLAS-based scenarios; the guardrails blocked about 88%, and no remaining prompt caused an unauthorized action or disclosure [@asst-handbook-20-6]. Red-team runs continue monthly, and each finding updates this model. The model is reviewed when a tool, a data source or the index's content rules change.
+The pre-launch red team ran about 1,200 attack prompts from ATLAS-based scenarios; the guardrails blocked about 88%, and no remaining prompt caused an unauthorized action or disclosure [@asst-handbook-20-6]. Red-team runs continue monthly, and each finding updates this model. The runs of March to May could not have found the June failure, because they attacked the model and the tools while the guide was not yet in the index. Since June each run also asks for staff-only content, and it runs against the index built the night before. The model is reviewed when a tool, a data source or the index's content rules change.

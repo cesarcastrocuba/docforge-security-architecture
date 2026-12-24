@@ -131,7 +131,8 @@ of the remainder caused an unauthorized action or disclosure, because tools and 
 access were enforced outside the model. Three months after launch, a staff-only
 goodwill guide with discretionary codes reached the customer index because its audience
 label was missing; about 2,100 codes were redeemed over a weekend, costing about 38,000
-euros. After six months the assistant resolved about 34% of order contacts without
+euros. The threat model had named the missing label in April and proposed to make it
+mandatory, without an owner or a date *(assumed)*. After six months the assistant resolved about 34% of order contacts without
 staff *(handbook 20.6)*.
 
 ## Provenance

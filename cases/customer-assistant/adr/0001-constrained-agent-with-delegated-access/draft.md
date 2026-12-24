@@ -145,4 +145,4 @@ The decision is confirmed if the pre-launch red team, about 1,200 attack prompts
 
 # More Information {#sec-more_information}
 
-The threat model of the assistant lists the threats and the control that answers each; the data architecture describes the data the assistant reads and keeps. The assistant is not high-risk under the AI Act; the transparency duty applies and the DPIA covers the conversation logs [@asst-handbook-20-6].
+The threat model of the assistant lists the threats and the control that answers each; the data architecture describes the data the assistant reads and keeps. The assistant is not high-risk under the AI Act; the transparency duty applies, and a DPIA that covers the conversation logs has to be signed before launch [@asst-handbook-20-6].
