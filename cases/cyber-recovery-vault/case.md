@@ -129,7 +129,8 @@ and objectives, and the recovery plan's per-service objectives are illustrative;
 
 The vault costs about 1.9 million euros to build and about 420,000 euros a year to run,
 and its scope must be kept current whenever an important service gains a dependency
-*(handbook 21.6)*.
+*(handbook 21.6)*. Keys for the data in scope can no longer be generated in the cloud
+provider's key service, because such keys cannot be exported to escrow *(assumed)*.
 
 ## What happened
 
@@ -137,7 +138,15 @@ The first full exercise stopped for about nine hours at the data step: the order
 database copies were encrypted under a key that had been created after the vault's scope
 was set and was never escrowed. In the second full exercise the team restored the
 minimum viable company's central systems in about 22 hours using only vault assets,
-with online ordering taking its first orders at hour 20 *(handbook 21.6)*.
+with online ordering taking its first orders at hour 20 *(handbook 21.6)*. The bank was
+played by a controller and card payments used the provider's test environment, so those
+connections are not proven yet *(assumed)*.
+
+The same exercise found that stores could not trade through all of those hours. Since the
+[store zero trust rollout](../store-zero-trust/case.md) ended in June 2026, staff sign-ins
+depend on a central decision point that the vault did not hold, and cached decisions last
+four hours *(handbook 10.6; the finding is assumed)*. It is the first exercise's lesson a
+second time: the vault's scope has to follow every new dependency.
 
 ## Provenance
 

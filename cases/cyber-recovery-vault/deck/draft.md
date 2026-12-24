@@ -16,7 +16,7 @@ Kicker: Risk committee
 Results of the second full recovery exercise
 
 Note:
-You asked last year how our central systems would recover from a destructive attack. This is the answer, measured rather than estimated, and what we ask to keep it true.
+You asked last year how our central systems would recover from a destructive attack. This is the answer for the central systems, measured rather than estimated. It also has a gap we found in the same exercise: stores cannot trade through the whole recovery yet. We ask you to approve closing it.
 
 ---
 
@@ -32,7 +32,7 @@ Kicker: Recovery of central systems after a full compromise
 
 | | Before the vault | Exercise 2 |
 | :--- | :--- | :--- |
-| Recovery of the minimum viable company | About 5 days, estimated | About 22 hours, measured |
+| Recovery of the central systems | About 5 days, estimated | About 22 hours, measured |
 | Copies out of production's reach | No | Yes, pulled daily |
 | Keys available without production | No | Escrowed in the vault {.highlight} |
 
@@ -97,7 +97,7 @@ events:
 Source: [@vault-handbook, Section 21.6]
 
 Note:
-Identity took longest, as it always does: six of the 22 hours. That is where the next reductions should come from.
+Data took seven hours and identity six; identity comes first, so everything waits for it. The orders were test orders, card payments ran in the provider's test environment, and a controller played the bank. The restore is proven; the live connections to the provider and the bank are not.
 
 ---
 
@@ -126,38 +126,42 @@ The vault's scope drifts as the estate changes. The fix makes escrow automatic, 
 
 <!-- layout: cards -->
 Kicker: What remains open
-# Identity is the step to shorten; scope is the thing to watch
+# Stores can trade for hours, not yet for the whole recovery
+
+## Store trading
+- Staff sign-ins stop after about 4 hours
+- Central recovery takes 22
+
+## Live connections
+- Payment provider and bank simulated
+- Test with each in 2027
 
 ## Identity
 - Six of the 22 hours
 - Every service waits for it
 
-## Scope drift
-- New dependencies of services
-- Reviewed when a service changes
-
 Source: [@vault-assumptions]
 
 Note:
-The next exercise in May aims to shorten the identity step; the scope review is what stops the first exercise's failure from coming back.
+Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. When cached decisions expire, offline tills carry sales for about two hours more. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
 
 ---
 
 <!-- layout: cards -->
 Kicker: What we ask you to approve
-# Keep the vault current and keep testing it
+# Close the store gap before May, and keep testing
+
+## Store trading
+- Decision point in the vault by February
+- Emergency sales policy by March
 
 ## Exercises
 - Two full exercises a year
-- Next one in May
+- May: stores trade for all 24 hours
 
 ## Scope
-- Review at every new dependency
-- Board told of any gap
-
-## Reporting
-- Recovery time after each exercise
-- Reported to the board
+- Asked at every design review
+- Gaps reported to this committee
 
 Source: [@vault-assumptions]
 
@@ -165,4 +169,4 @@ Source: [@vault-assumptions]
 
 <!-- layout: closing -->
 # A destructive attack no longer means days without central systems
-Next: the May exercise and a shorter identity step
+Next: stores that trade through the whole recovery, proven in May

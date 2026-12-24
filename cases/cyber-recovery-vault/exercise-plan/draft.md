@@ -70,7 +70,7 @@ The incident response retainer joins as a player for forensics, as its contract 
 
 <!-- objective-coverage -->
 
-Times are offsets from 06:00. Injects I-08, I-09, I-12, I-14 and I-15 are triggered by progress, not by the clock: they are delivered when the step before them finishes, and the time shown is the estimate from the first exercise's runbooks, so the list stays in order. Injects I-07, I-10, I-11 and I-13 test what a dependency map can miss: a service account nobody listed, a key created the day before, a corrupted copy and a certificate the bank must recognise. Players run the recovery steps themselves, and evaluators time each one against the sequence identity, PKI and secrets, platforms and data, then applications [@vault-handbook-21-2].
+Times are offsets from 06:00. Injects I-08, I-09, I-12, I-14 and I-15 are triggered by progress, not by the clock: they are delivered when the step before them finishes, and the time shown is the estimate from the first exercise's runbooks, so the list stays in order. Injects I-07, I-10, I-11 and I-13 test what a dependency map can miss: a service account nobody listed, a key created the day before, a corrupted copy and a certificate the bank must recognise. I-06 looks like the easiest inject and asks about tomorrow on purpose: the plan states that stores sell offline for the first four hours, and the recovery is expected to take longer than that. Players run the recovery steps themselves, and evaluators time each one against the sequence identity, PKI and secrets, platforms and data, then applications [@vault-handbook-21-2].
 
 # Evaluation {#sec-evaluation}
 
@@ -85,7 +85,7 @@ Players work from the recovery room at head office and remotely through the out-
 - Nothing in production is changed, read or used. The clean room has no network route to production; a request for production access is answered "not available".
 - The stop word is **"real world"**. Any player or controller may use it; the exercise director pauses the exercise.
 - A real incident takes precedence: security operations keeps a separate on-call team that does not play.
-- Restored systems are not connected to the bank, suppliers or customers. The bank's response in I-13 is played by a controller.
+- Restored systems are not connected to the bank, suppliers or customers. Card payments use the payment provider's test environment, so the exercise cannot prove the live connections; the evaluators mark those services as partial. The bank's response in I-13 is played by a controller.
 - Customer and payroll data in the copies stay inside the vault; evaluators record counts, not records.
 
 # After-Action Review {#sec-after_action_review}

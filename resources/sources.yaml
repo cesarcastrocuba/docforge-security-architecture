@@ -47,7 +47,7 @@ sources:
     date: "2020-08-11"
     url: "https://doi.org/10.6028/NIST.SP.800-207"
   - id: zt-assumptions
-    title: "Store zero trust case: illustrative assumptions (cases/store-zero-trust/assumptions.yaml)"
+    title: "Store zero trust case: illustrative assumptions"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/store-zero-trust/assumptions.yaml"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
@@ -82,7 +82,7 @@ sources:
     date: "2025-03-10"
     url: "https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming"
   - id: pay-assumptions
-    title: "Payment page case: illustrative assumptions (cases/payment-page-cde/assumptions.yaml)"
+    title: "Payment page case: illustrative assumptions"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/payment-page-cde/assumptions.yaml"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
@@ -127,7 +127,7 @@ sources:
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd"
   - id: day1-assumptions
-    title: "Day-1 case: illustrative assumptions (cases/acquired-chain-day-one/assumptions.yaml)"
+    title: "Day-1 case: illustrative assumptions"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/acquired-chain-day-one/assumptions.yaml"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
@@ -182,7 +182,7 @@ sources:
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch15-cryptography-and-key-management.qmd"
   - id: cloud-assumptions
-    title: "Cloud wave case: illustrative assumptions (cases/cloud-wave-guardrails/assumptions.yaml)"
+    title: "Cloud wave case: illustrative assumptions"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cloud-wave-guardrails/assumptions.yaml"
@@ -227,7 +227,7 @@ sources:
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
   - id: vault-assumptions
-    title: "Cyber recovery vault case: illustrative assumptions (cases/cyber-recovery-vault/assumptions.yaml)"
+    title: "Cyber recovery vault case: illustrative assumptions"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/cyber-recovery-vault/assumptions.yaml"
@@ -252,7 +252,7 @@ sources:
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
   - id: asst-assumptions
-    title: "Customer assistant case: illustrative assumptions (cases/customer-assistant/assumptions.yaml)"
+    title: "Customer assistant case: illustrative assumptions"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/customer-assistant/assumptions.yaml"
@@ -322,7 +322,7 @@ sources:
     date: "2026-12-17"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
   - id: cca-assumptions
-    title: "Contact-centre agent case: illustrative assumptions (cases/contact-centre-agent/assumptions.yaml)"
+    title: "Contact-centre agent case: illustrative assumptions"
     publisher: "DocForge security architecture examples"
     date: "2026-12-20"
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/contact-centre-agent/assumptions.yaml"

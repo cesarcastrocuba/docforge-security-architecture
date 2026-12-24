@@ -4,7 +4,7 @@ I-02,T+20m,The collaboration platform is reported unavailable; email cannot be t
 I-03,T+45m,A ransom note arrives naming a deadline of 72 hours,Controller as attacker,Crisis committee,Apply the board's ransom position; decide what is said to staff and press,O-7
 I-04,T+1h,Forensic evidence shows attacker activity began nine days earlier,Controller (forensic evidence),Incident response retainer,With the recovery lead choose a recovery point before the first activity; record why,O-2
 I-05,T+1h30m,Two custodians are asked to approve the clean room deployment; one is on holiday,Controller,Vault custodians,Reach a second custodian from the out-of-band list; approve,O-2
-I-06,T+2h,Store managers ask whether stores keep trading normally today and tomorrow,Store operations lead (controller),Business owners,Confirm offline trading on the last price file and the manual replenishment list,O-6
+I-06,T+2h,Store managers ask whether stores keep trading normally today and tomorrow,Store operations lead (controller),Business owners,State for how long stores can trade and on what; confirm the last price file and the manual replenishment list,O-6
 I-07,T+4h,The rebuilt directory has no record of a service account the order platform needs,Controller,Identity team,Recreate it from the configuration in the vault and record the gap,O-3
 I-08,T+8h,When identity and DNS are restored (planned T+8h from exercise 1): the PKI team asks to start,Recovery lead,PKI team,Issue certificates from the PKI materials in the vault,O-3;O-5
 I-09,T+11h,When PKI and secrets are restored (planned T+11h): data team requests the key for the order database copy,Data team,Vault custodians,Release the escrowed key with two approvals,O-4
