@@ -39,7 +39,7 @@ These requirements apply to the payment page of Quillmere's online checkout: the
 
 <!-- standards -->
 
-The requirement texts are the team's own words; the ASVS column gives the requirement they trace to. The set is chosen from the threat model: it covers the browser-side threats to the page, which is where the card-skimming script of the trigger year ran [@pay-handbook-a1]. ASVS is the right standard here because it states what a web application must do in terms a test can check, and it names the browser controls (CSP, Subresource Integrity, frame protection) that PCI DSS requirement 6.4.3 leaves to the implementer [@pay-handbook-17-6].
+The requirement texts are the team's own words; the ASVS column gives the requirement they trace to. The set is chosen from the threat model: it covers the browser-side threats to the page, which is where the card-skimming script of the trigger year ran [@pay-handbook-a1]. ASVS is the right standard here because it states what a web application must do in terms a test can check, and it names the browser controls (CSP, Subresource Integrity, frame protection) that PCI DSS requirement 6.4.3 leaves to the implementer [@pay-handbook-17-6]. The PCI Security Standards Council published guidance on 6.4.3 and 11.6.1 in March 2025; it explains the two requirements and adds none [@pay-pci-eskimming], so version 1.1 changes evidence, not the set.
 
 ## What the provider covers {#sec-inherited}
 
@@ -75,9 +75,9 @@ The page handles payments and personal data, so it targets ASVS level 2. Two lev
 
 <!-- requirements-gaps -->
 
-One requirement is partial, and it concerns supplier scripts rather than Quillmere's own code.
+One requirement is partial, PP-16, and it concerns supplier scripts, not Quillmere's own code.
 
-PP-04 is met although two scripts cannot be pinned: the payment provider's 3-D Secure scripts and the fraud fingerprinting script are served by their suppliers without fixed versions. ASVS accepts a documented decision for such scripts; the decision for each is recorded in the script inventory, and the synthetic browser compares their hashes with the baseline every 15 minutes [@pay-handbook-17-6]. The threat model carries the remaining risk as T-03. PP-16 closes when the two overdue supplier versions are reviewed; the owner reports at the next design authority [@pay-assumptions]. The review of a new supplier version is not a formality: the reviewer reads the change log, loads the version in the synthetic browser against the full CSP, runs the 3-D Secure challenge tests and only then updates the pinned version and its hash in the inventory. An overdue review is therefore a security debt with an owner and a date, not a reason to unpin.
+PP-04 is met although two suppliers' scripts cannot be pinned. The provider's hosted-fields script and the consent manager are served at versioned addresses and carry an SRI hash; the provider's 3-D Secure scripts and fraud fingerprinting are served without fixed versions, so a hash in the page would break the payment at the supplier's next change. ASVS accepts a documented decision for such scripts; the decision for each is recorded in the script inventory, and the synthetic browser compares their hashes with the baseline every 15 minutes [@pay-handbook-17-6]. The threat model carries the remaining risk as T-03. PP-16 closes when the two overdue versions, hosted fields and consent manager, are reviewed; security architecture reports at the design authority of May 2025 [@pay-assumptions]. The review of a new supplier version is not a formality: the reviewer reads the change log, loads the version in the synthetic browser against the full CSP, runs the 3-D Secure challenge tests and only then updates the pinned version and its hash in the inventory. An overdue review is therefore a security debt with an owner and a date, not a reason to unpin.
 
 No requirement is not-met. The version 1.0 set had three: the CSP reporting endpoint (PP-02), frame-ancestors (PP-03) and the browser-storage check (PP-12). All three were closed during the four weeks of report-only mode, before enforcement.
 

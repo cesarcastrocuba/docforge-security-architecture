@@ -22,7 +22,7 @@ The assessment is eight months away [@pay-handbook, Section 11.6]. Two changes d
 
 <!-- layout: section -->
 # The acquired stores
-Thousands of devices in scope that need not be
+Tills, cameras and PCs in scope that need not be
 
 ---
 
@@ -148,7 +148,7 @@ Kicker: What could go wrong in the change itself
 - Policy rolled back in one release
 
 ## Supplier scripts we cannot pin
-- A recorded decision per script
+- A recorded decision for each one
 - Hash compared every 15 minutes
 
 ## Evidence the assessor rejects

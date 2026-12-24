@@ -1,5 +1,7 @@
-# Figures the handbook does not give. Each one is illustrative and needs the
-# author's approval before a document uses it (status: proposed -> approved).
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
 case: cyber-recovery-vault
 assumptions:
   - id: client-profile

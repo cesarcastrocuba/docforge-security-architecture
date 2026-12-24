@@ -50,7 +50,7 @@ The trigger was a card-skimming script found on a marketing page in the year the
 ## Attackers we design against {#sec-attackers}
 
 - **Skimming groups** who inject a script that copies what customers type and sends it to a collection domain. They reach a page through a third-party script, a compromised library or a tag manager account, not through the retailer's servers.
-- **A compromised supplier.** A supplier whose script the page loads changes it at its own origin, deliberately or because the supplier itself was breached. The page cannot tell the new script from the old one unless the version is pinned or its hash is compared.
+- **A compromised supplier.** A supplier whose script the page loads changes it at its own origin, deliberately or because the supplier itself was breached. The browser refuses the new script only if the page carries the hash of the reviewed version; otherwise somebody has to compare hashes after the fact.
 - **A well-meaning insider.** A marketing user adds a tag to a checkout page to measure a campaign. Until the other checkout pages adopt the same pattern, the tag manager can still reach the pages before the payment step.
 
 The model does not cover attacks on the provider's environment, which the provider evidences, nor attacks on customers' devices, which no page control can stop.
@@ -125,12 +125,12 @@ Each threat is rated with the OWASP Risk Rating Methodology on three levels; the
 type: attack-tree
 id: fig-attack-tree
 title: "Capture card details on the payment page"
-alt: "Attack tree. To capture card details the attacker needs all three: a script running on the payment page, a way to capture what the customer types, and a way to get the data out. A script can run through the tag manager, which the payment page no longer loads, or through a changed supplier script, answered by hash comparison every 15 minutes. The hosted fields cannot be read across origins, so capture needs a fake card form drawn over them or a redirect to a fake payment page, both caught by comparing the page with its baseline. Data can leave through a connection to the attacker's domain, blocked by the connect-src allowlist, or through a form submitted elsewhere, blocked by form-action."
+alt: "Attack tree. To capture card details the attacker needs all three: a script running on the payment page, a way to capture what the customer types, and a way to get the data out. A script can run through the tag manager, which the payment page no longer loads, or through a changed supplier script that has no fixed version, answered by hash comparison every 15 minutes. The hosted fields cannot be read across origins, so capture needs a fake card form drawn over them or a redirect to a fake payment page, both caught by comparing the page with its baseline. Data can leave through a connection to the attacker's domain, blocked by the connect-src allowlist, or through a form submitted elsewhere, blocked by form-action."
 nodes:
   - {id: goal, label: Capture card details on the payment page, gate: and}
   - {id: run, label: Run a script on the page, parent: goal}
   - {id: tag, label: Add a tag through the tag manager, parent: run, feasibility: low, mitigations: [No tag manager on the payment page]}
-  - {id: supplier, label: Change a supplier script at its origin, parent: run, feasibility: medium, mitigations: [Hash compared every 15 minutes]}
+  - {id: supplier, label: Change an unpinned supplier script, parent: run, feasibility: medium, mitigations: [Hash compared every 15 minutes]}
   - {id: capture, label: Capture what the customer types, parent: goal}
   - {id: overlay, label: Draw a fake card form over the fields, parent: capture, feasibility: medium, mitigations: [Baseline comparison of the page]}
   - {id: redirect, label: Send customers to a fake payment page, parent: capture, feasibility: low, mitigations: [Navigation targets in the baseline]}
@@ -139,24 +139,26 @@ nodes:
   - {id: submit, label: Submit a form to another site, parent: exfil, feasibility: low, mitigations: [form-action allowlist]}
 ```
 
-A changed first-party bundle (T-05) and a cached page that reuses one nonce (T-11) are left out of the tree because Subresource Integrity and the no-store rule close them. The tree has two consequences for the design. First, a single control is not enough: CSP limits where data can go, but an overlay drawn inside the page's own origin is invisible to CSP and needs the baseline comparison to be noticed. Second, the cheapest branch left to an attacker is a supplier script that cannot be pinned, which is why it is the main residual risk below.
+A changed first-party bundle (T-05), a changed file of a pinned supplier and a cached page that reuses one nonce (T-11) are left out of the tree because Subresource Integrity (SRI) and the no-store rule close them. The tree has two consequences for the design. First, a single control is not enough: CSP limits where data can go, but an overlay drawn inside the page's own origin is invisible to CSP and needs the baseline comparison to be noticed. Second, the cheapest branch left to an attacker is a supplier script that cannot be pinned, which is why it is the main residual risk below.
 
 # Mitigations {#sec-mitigations}
 
 - **Fewer scripts (T-01, T-04, T-13).** The payment step became its own page type, with no tag manager and only the scripts payment needs, nine in total, down from 47 [@pay-handbook-17-6]. Every script that is not on the page is one less supplier whose compromise reaches card entry.
 - **Content Security Policy (T-01, T-02, T-04, T-11, T-12).** A nonce-based CSP restricts scripts, frames, connections and form targets. It ran in report-only mode for four weeks before enforcement [@pay-handbook-17-6]. @tbl-csp lists the directives and the threats each one answers.
-- **Integrity (T-03, T-05).** First-party bundles use Subresource Integrity; third-party scripts are pinned to reviewed versions where the provider allows it [@pay-handbook-17-6].
+- **Integrity (T-03, T-05).** First-party bundles use SRI; third-party scripts are pinned to reviewed versions where the provider allows it [@pay-handbook-17-6]. Pinned means two things together: the supplier serves the file at a versioned address, and the page carries its hash in the `integrity` attribute. The provider's hosted-fields script and the consent manager are pinned. The 3-D Secure scripts and fraud fingerprinting are not, because their suppliers change the file behind a fixed address [@pay-assumptions].
 - **Inventory and approval (T-07).** Each script has an owner, a purpose and an approval; adding one is a change through the design authority [@pay-handbook-17-6].
 - **Change detection (T-02, T-05, T-08, T-09).** CSP violation reports and a synthetic browser that loads the page every 15 minutes, compares scripts and headers with the approved baseline and alerts security operations [@pay-handbook-17-6].
 - **3-D Secure (T-06).** Frame sources follow the provider's documented 3-D Secure configuration, synthetic tests run challenge flows with test cards from several issuers, and any new or tightened directive starts in report-only mode [@pay-handbook-17-6].
 
 | Directive | Value | Answers |
 | :--- | :--- | :--- |
-| `script-src` | A fresh nonce per response and the origins of the approved scripts | T-01, T-11 |
+| `default-src` | `'none'`, so that anything not named below is refused | T-01, T-04 |
+| `script-src` | A fresh nonce per response, with `'strict-dynamic'`: a script tag without the nonce does not run, and an approved script may load its own further files | T-01, T-11 |
+| `style-src`, `img-src`, `font-src` | The checkout platform only; an open `img-src` would let a script send data out in an image address | T-04 |
 | `frame-src` | The provider's hosted-fields origin and the 3-D Secure sources from the provider's documented configuration | T-02, T-06 |
 | `connect-src` | The checkout platform, the provider's API and the fraud supplier's collector | T-04 |
 | `form-action` | `'self'` and the 3-D Secure sources from the provider's documented configuration; added in report-only mode first | T-12, T-06 |
-| `object-src`, `base-uri` | `'none'` | T-01 |
+| `object-src`, `base-uri` | `'none'`; `base-uri` does not fall back to `default-src` | T-01 |
 | `frame-ancestors` | `'none'` | Framing of the page by another site |
 | `report-to` | The CSP report collector | T-08, change detection |
 
@@ -166,7 +168,7 @@ The directive values are the case's design, built from the controls the handbook
 
 ## Exposure window {#sec-exposure}
 
-Detection is not prevention, so the model states how long a missed threat could run. A changed first-party bundle fails its Subresource Integrity check in the browser and never runs. Pinning a supplier script to a reviewed version URL is not an integrity check: if the supplier changes the file behind that URL, it runs. A changed supplier script, pinned or not, runs until the synthetic browser's next load notices the new hash, at most 15 minutes, plus the time security operations takes to triage and the supplier or the checkout team takes to remove it [@pay-handbook-17-6]. CSP reports from real customers usually arrive sooner, but only when the changed script tries something the policy forbids. A script that stays within the policy and only reads the page is visible only to the baseline comparison.
+Detection is not prevention, so the model states how long a missed threat could run. A changed first-party bundle or pinned supplier file fails its SRI check in the browser and never runs; the page then has to work without it, which the tests with blocked scripts cover. A changed file from one of the two unpinned suppliers does run. It runs until the synthetic browser's next load notices the new hash, at most 15 minutes, plus the time security operations takes to triage and the checkout team takes to remove the script [@pay-handbook-17-6]. With triage in hours, the honest estimate is hours, not 15 minutes. CSP reports from real customers usually arrive sooner, but only when the changed script tries something the policy forbids. A script that stays within the policy and only reads the page is visible only to the baseline comparison.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -174,14 +176,13 @@ Detection is not prevention, so the model states how long a missed threat could 
 
 Three residual risks remain medium and are accepted by the design authority, and one stays open.
 
-- **An overlay drawn in the page (T-02).** CSP cannot see a fake form drawn inside the page's own origin; only the baseline comparison does, every 15 minutes. The design accepts that window because an overlay first needs a script on the page, which the inventory, the absent tag manager and the supplier hash checks make hard to get.
+- **An overlay drawn in the page (T-02).** CSP cannot see a fake form drawn inside the page's own origin; only the baseline comparison does, every 15 minutes. The design accepts that window because an overlay first needs a script on the page, which the inventory, the absent tag manager and SRI make hard to get.
 
 - **Unpinned supplier scripts (T-03).** Some suppliers do not allow their script to be pinned. Each such script has a recorded decision in the inventory, and the synthetic browser compares its hash every 15 minutes, but a change still reaches customers before it is noticed. The acceptance is reviewed when a supplier changes its delivery model, and pinning is a selection criterion for any new supplier.
 - **A page changed only for customers (T-09).** A server-side change that serves customers a different page carries a valid nonce and its own integrity attributes, so neither CSP reports nor Subresource Integrity see it, and the synthetic browser sees it only if it is served the same page. What holds this risk is that the change is hard to make: the page is built only by the backend for frontend and released only through the pipeline, and the monitor runs from several networks and browser profiles so that it cannot easily be singled out. The residual risk stays medium.
-
 - **A fake payment page reached from an earlier checkout page (T-13).** Open until the other checkout pages adopt the same inventory and change detection; until then, tag manager changes on checkout pages need the design authority's approval.
 
-Accepted risks are re-rated when a threat-intelligence report names a technique against one of the nine scripts, and at every version of this model.
+Accepted risks are re-rated when a threat-intelligence report names a technique against one of the nine scripts, and at every version of this model. If a real change to an unpinned script ever takes longer than four hours to remove, the acceptance of T-03 lapses and the script leaves the page until its supplier offers a fixed version [@pay-assumptions].
 
 # Assumptions {#sec-assumptions}
 

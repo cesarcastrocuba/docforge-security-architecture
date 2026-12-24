@@ -36,17 +36,17 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-Quillmere's cardholder data environment is small by design: card data is tokenized at the payment provider, terminals in the original stores sit on their own segment behind the enclave gateway, and the payment page is being isolated with nine approved scripts [@pay-handbook-11-6] [@pay-handbook-17-6]. The review checked the two changes that bring the next PCI DSS assessment, eight months after the programme started, within reach: the standard site template with validated point-to-point encryption (P2PE) terminals in the 40 acquired stores, and the payment page.
+Quillmere's cardholder data environment is small by design: card data is tokenized at the payment provider, terminals in the original stores sit on their own segment, and the payment page is being isolated with nine approved scripts [@pay-handbook-11-6] [@pay-handbook-17-6]. The review checked the two changes that the PCI DSS assessment at the end of July 2025 depends on: the standard site template with validated point-to-point encryption (P2PE) terminals in the 40 acquired stores, and the payment page.
 
-**Verdict at version 1.0: ready for the assessment once AR-01 to AR-04 close.** All five findings of version 1.0 closed before the assessment. Version 1.1 records two high findings the review did not find: the assessor rejected the log review evidence because collection excluded the terminal management segment (AR-06) [@pay-handbook-5-6], and the next segmentation test found an unmanaged device on a terminal port (AR-07) [@pay-handbook-11-6]. Both had the same cause: the review compared designs, not the scope that controls and evidence actually covered. Version 1.1 changes the method so that the next review would have found both.
+**Verdict at version 1.0 (31 January 2025): ready for the assessment once AR-01 to AR-04 close.** All five findings of version 1.0 closed before the assessment, the last on 4 July 2025. Version 1.1 records two high findings the review did not find: at the end of July the assessor rejected the log review evidence because collection excluded the terminal management segment (AR-06) [@pay-handbook-5-6], and at the end of August the segmentation test found an unmanaged device on a terminal port (AR-07) [@pay-handbook-11-6]. Both are closed. Both had the same cause: the review compared designs, not the scope that controls and evidence actually covered. Version 1.1 changes the method so that the next review would have found both.
 
-| Question | Answer at version 1.1 |
+| Question | Answer at version 1.1 (7 November 2025) |
 | :--- | :--- |
 | Can a device on another segment reach a terminal? | No path in the segmentation tests of 40 acquired and 20 sampled original stores [@pay-handbook-11-6] |
 | Can anything on the store network read card data? | No: P2PE encrypts card data from the terminal to the provider [@pay-handbook-11-6] |
 | Can the payment page run a script nobody approved? | Not without failing the CSP or differing from the baseline the synthetic browser checks every 15 minutes [@pay-handbook-17-6] |
-| Does the evidence cover the whole environment? | Not at version 1.0: AR-06 |
-| Is every device on a terminal segment a managed terminal? | Not at version 1.0: AR-07 |
+| Does the evidence cover the whole environment? | Yes since 15 August 2025; not when the assessor looked (AR-06) |
+| Is every device on a terminal segment a managed terminal? | Yes since 26 September 2025, checked weekly; not when the test ran (AR-07) |
 
 <!-- standards -->
 
@@ -80,7 +80,7 @@ Not reviewed: the provider's environment and the validation of its P2PE solution
 # Architectural Approaches {#sec-architectural_approaches}
 
 - **Keep card data out of reach.** Tokenization at the provider and P2PE at the terminal, so that the network and the order services never see card data.
-- **One site template.** Seven segments and an enclave gateway in every store, with network access control by device certificate; terminal management moves to a central segment [@pay-handbook-11-6].
+- **One site template.** Seven segments and an enclave gateway pair in every acquired store, with network access control by device certificate; terminal management moves to a central segment [@pay-handbook-11-6]. In the original stores a store firewall holds the same terminal rules until the store zero trust programme brings the gateway pair there [@pay-assumptions].
 - **Minimal payment page.** No tag manager, nine scripts, nonce-based CSP, an inventory and change detection [@pay-handbook-17-6].
 - **Common controls.** PCI DSS mapped to existing controls, with evidence generated per obligation and filtered by scope [@pay-handbook-5-6].
 
@@ -130,8 +130,8 @@ relations:
 - **AR-03 (medium).** The test plan covered only the acquired stores. An assessor samples the whole environment, so the panel added 20 original stores.
 - **AR-04 (medium).** Terminals in acquired stores were still managed from the store, which would have kept the store's back-office segment in scope. Closed by moving management to the central segment [@pay-handbook-11-6].
 - **AR-05 (low).** CSP reports reached security operations one by one; a noisy page would have buried a real violation.
-- **AR-06 (high, version 1.1).** Found by the assessor, not the review. The security monitoring control was mapped as fully meeting the log review requirement, but the store collection rules excluded the terminal management segment, added after the original mapping [@pay-handbook-5-6].
-- **AR-07 (high, version 1.1).** Found by the semi-annual segmentation test two months after the last store migrated: a digital signage player on a terminal port that had been configured statically during migration and excluded from network access control [@pay-handbook-11-6].
+- **AR-06 (high, version 1.1).** Found by the assessor at the end of July 2025, not by the review. The security monitoring control was mapped as fully meeting the log review requirement, but the store collection rules excluded the terminal management segment, added after the original mapping [@pay-handbook-5-6].
+- **AR-07 (high, version 1.1).** Found by the semi-annual segmentation test at the end of August 2025, two months after the last store migrated: a digital signage player on a terminal port that had been configured statically during migration and excluded from network access control [@pay-handbook-11-6].
 
 # Risks and Non-Risks {#sec-risks_and_non_risks}
 
@@ -145,24 +145,25 @@ The panel read designs and mappings and asked whether they met the requirements.
 
 # Recommendations {#sec-recommendations}
 
-1. Close AR-01 to AR-04 before the assessment; each is a precondition the assessor will test.
-2. For every control mapped to a PCI DSS requirement, compare the control's evidence scope with the cardholder data environment inventory, not only its design (from AR-06) [@pay-handbook-5-6].
-3. Treat any port exception made during a migration as a change with an end date (from AR-07).
-4. Change the review method: each future review of the environment samples evidence and compares populations, devices and segments with the inventory.
-5. Keep the segmentation test semi-annual and add a weekly automated comparison of devices seen on terminal segments with the terminal inventory [@pay-handbook-11-6].
+Version 1.0 made one recommendation, to close AR-01 to AR-04 before the assessment, because the assessor tests each of them. Version 1.1 adds four:
+
+1. For every control mapped to a PCI DSS requirement, compare the control's evidence scope with the cardholder data environment inventory, not only its design (from AR-06) [@pay-handbook-5-6].
+2. Treat any port exception made during a migration as a change with an end date (from AR-07).
+3. Change the review method: each future review of the environment samples evidence and compares populations, devices and segments with the inventory.
+4. Keep the segmentation test semi-annual and add a weekly automated comparison of devices seen on terminal segments with the terminal inventory [@pay-handbook-11-6].
 
 # Action Plan {#sec-action_plan}
 
 | Action | Owner | Due | Status |
 | :--- | :--- | :--- | :--- |
-| Fix store log collection rules for the terminal management segment | Security operations | Two weeks after the assessment | Done [@pay-handbook-5-6] |
-| Scope check in the security monitoring control test | Security architecture | Next control test cycle | Done |
-| Audit static port exceptions in every store; 14 more removed | Network team | One month after the test | Done [@pay-handbook-11-6] |
-| Network access control on all ports, with quarantine for unknown devices | Network team | One month after the test | Done [@pay-handbook-11-6] |
-| Weekly comparison of devices on terminal segments with the terminal inventory | Network team | One month after the test | Done |
+| Fix store log collection rules for the terminal management segment | Security operations | 15 August 2025, two weeks after the assessment | Done [@pay-handbook-5-6] |
+| Scope check in the security monitoring control test | Security architecture | 15 August 2025, with the new rules | Done |
+| Audit static port exceptions in every store; 14 more removed | Network team | 26 September 2025, one month after the test | Done [@pay-handbook-11-6] |
+| Network access control on all ports, with quarantine for unknown devices | Network team | 26 September 2025 | Done [@pay-handbook-11-6] |
+| Weekly comparison of devices on terminal segments with the terminal inventory | Network team | 26 September 2025 | Done |
 
 : Actions from version 1.1 {#tbl-actions}
 
 # Follow-up {#sec-follow_up}
 
-The assessment found requirements 6.4.3 and 11.6.1 in place with automated evidence, and assessment effort fell by about a third compared with the previous year [@pay-handbook-17-6] [@pay-handbook-11-6]. The next review of the environment runs before the following assessment, with the population comparisons of recommendation 4 as its first step.
+The assessment found requirements 6.4.3 and 11.6.1 in place with automated evidence, and assessment effort fell by about a third compared with the previous year [@pay-handbook-17-6] [@pay-handbook-11-6]. The next review of the environment runs before the following assessment, in the first quarter of 2026, with the population comparisons of recommendation 3 as its first step.
