@@ -13,7 +13,7 @@ examples, so the documents of one case are the context of the next.
 
 ## Cases
 
-The cases are being written; this table lists each one as it is merged.
+Seven cases follow the same retailer from July 2024 to December 2026, and a decision in one can become a problem in another: the store gateways of the first case, for example, leave a gap in the recovery plan of the fifth.
 
 | Case | The question | Documents |
 | --- | --- | --- |

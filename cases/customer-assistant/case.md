@@ -24,10 +24,10 @@ the consolidated customer policy set, and tools that read the signed-in customer
 orders *(handbook 20.6)*. The contact centre's internal order assistant already runs
 on the same platform *(handbook 20.6)*.
 
-The customer data the assistant reads comes from the customer data product, about 7.2
-million customers, already protected with keyed pseudonyms, masked contact fields,
-purpose-based access and a consent-filtered re-identification interface *(handbook
-14.6)*. Erasure requests run through the central privacy request service, which every
+The assistant reads the signed-in customer's own orders. The profiles of all about 7.2
+million customers stay in the customer data product, already protected with keyed
+pseudonyms, masked contact fields, purpose-based access and a consent-filtered
+re-identification interface *(handbook 14.6)*. Erasure requests run through the central privacy request service, which every
 new application holding personal data must join *(handbook 16.6)*.
 
 ## 2. Business context and drivers
@@ -36,7 +36,9 @@ new application holding personal data must join *(handbook 16.6)*.
   questions; the business case rests on resolving contacts without staff
   *(handbook 20.6)*.
 - **Regulation.** The assistant is not high-risk under the AI Act, but the
-  transparency duty applies, and personal data requires a DPIA *(handbook 20.6)*.
+  transparency duty covers it, and personal data requires a DPIA *(handbook 20.6)*.
+  The duty (Article 50) applies from 2 August 2026, five months after the launch; the
+  retailer tells customers from the first day that they are talking to an AI *(assumed)*.
 - **Brand and money.** Harmful content under the retailer's brand, voucher fraud and
   floods of expensive requests on sale days are business risks, not only security ones
   *(handbook 20.6)*.
@@ -49,6 +51,7 @@ new application holding personal data must join *(handbook 16.6)*.
 | Erasure | Median completion 6 days; 97% without manual tasks *(handbook 16.6)* |
 | AI platform | Model gateway, retrieval and evaluation shared with the contact centre's assistant *(handbook 20.6)* |
 | Back-office API | The contact centre's order API, used with service accounts *(handbook 20.6)* |
+| Acting agents | One in production, the contact-centre agent; its pattern is the reference architecture for every agent that acts *(assumed)* |
 
 ## 4. The problem
 
@@ -92,8 +95,8 @@ enterprise architecture cases cover.
 
 ## 9. Constraints
 
-- The assistant uses the Orders API and the customer data product; it does not get its
-  own copy *(handbook 14.6)*.
+- The assistant reads customer data only through the Orders API. It gets no copy of its own
+  *(handbook 14.6)* and no access to the customer data product *(assumed)*.
 - Refunds are not approved by the assistant *(assumed, as in the enterprise
   architecture cases)*.
 
@@ -131,7 +134,10 @@ of the remainder caused an unauthorized action or disclosure, because tools and 
 access were enforced outside the model. Three months after launch, a staff-only
 goodwill guide with discretionary codes reached the customer index because its audience
 label was missing; about 2,100 codes were redeemed over a weekend, costing about 38,000
-euros. After six months the assistant resolved about 34% of order contacts without
+euros. The threat model had named the missing label in April and proposed to make it
+mandatory, without an owner or a date *(assumed)*. A label is now mandatory, and a
+document is opened to customers only when a second person has approved it *(assumed)*.
+After six months the assistant resolved about 34% of order contacts without
 staff *(handbook 20.6)*.
 
 ## Provenance

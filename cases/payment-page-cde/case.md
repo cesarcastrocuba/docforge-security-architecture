@@ -41,7 +41,7 @@ order services out of most of the PCI DSS scope *(handbook 11.6)*.
 | Payment page | 47 scripts on the checkout and payment pages: analytics, A/B testing, chat, consent, the tag manager, fraud fingerprinting and the provider's scripts *(handbook 17.6)* |
 | Script changes | Marketing adds scripts through the tag manager without a release *(handbook 17.6)* |
 | Card entry | Provider hosted fields in iframes; scripts on the page can still overlay or replace them *(handbook 17.6)* |
-| Original stores | Terminals on a dedicated segment behind the enclave gateway *(handbook 11.6)* |
+| Original stores | Terminals on a dedicated segment *(handbook 11.6)*, held by the store firewall until the store zero trust programme installs the gateway pair *(assumed)* |
 | Acquired stores | Flat network; terminals managed locally *(handbook 11.6)* |
 | Controls | 171 common controls, 68% with automated evidence *(handbook 5.6)* |
 
@@ -71,7 +71,9 @@ segment and the terminal management segment in all stores, and the controls and
 evidence for PCI DSS requirements 6.4.3, 11.6.1 and 10.4.
 
 Out of scope: the provider's own environment, customer sign-in, and the other
-checkout pages, which receive the same pattern afterwards.
+checkout pages, which receive the same pattern afterwards. The acquired Vantmoor webshop is
+also out of scope: it sends customers to its own provider's page and Vantmoor attests for it
+separately, as the merchant, until it is switched off in January 2026 *(assumed)*.
 
 ## 7. Stakeholders
 
@@ -104,8 +106,8 @@ checkout pages, which receive the same pattern afterwards.
 ## 10. Assumptions and open questions
 
 Dates, review participants and the requirement statuses at the time of the review
-are illustrative; `assumptions.yaml` lists them. Open question: which providers allow
-their scripts to be pinned to a reviewed version?
+are illustrative; `assumptions.yaml` lists them. Open question: which suppliers serve
+their script at a fixed version, so that the browser can check its hash?
 
 ## 11. What is asked of the architects
 
@@ -136,11 +138,12 @@ Scripts fell from 47 to 9 and conversion did not change; the assessment found 6.
 and 11.6.1 in place with automated evidence *(handbook 17.6)*. Two weeks after the
 CSP was enforced, customers of one card issuer could not complete 3-D Secure
 challenges because the CSP did not allow the issuer's frame; about 1.5% of card
-payments failed for two hours *(handbook 17.6)*. In the stores, a semi-annual
-segmentation test found a digital signage player on a terminal port excluded from
-network access control *(handbook 11.6)*, and the assessor rejected the log review
-evidence because collection excluded the terminal management segment
-*(handbook 5.6)*.
+payments failed for two hours *(handbook 17.6)*. At the end of July 2025 the assessor
+rejected the log review evidence, because collection excluded the terminal management
+segment *(handbook 5.6)*; the rules were corrected within two weeks. A month later, two
+months after the last store migrated, the semi-annual segmentation test found a digital
+signage player on a terminal port excluded from network access control *(handbook 11.6)*.
+The network team removed 14 more static exceptions by 26 September *(date assumed)*.
 
 ## Principles the design is reviewed against
 

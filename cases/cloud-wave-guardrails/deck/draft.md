@@ -34,7 +34,7 @@ Kicker: Three ways to secure the wave
 | :--- | :--- | :--- |
 | Review per application | No: the practice is the bottleneck | Yes, unevenly |
 | Migrate first, harden later | Yes | No: exposed from the first day |
-| Guardrails as a migration product {.highlight} | Yes | Yes, from the first cut-over |
+| Guardrails as a migration product {.highlight} | Yes | Yes: denied, or corrected within minutes |
 
 Source: [@cloud-handbook, Section 12.6]
 
@@ -81,8 +81,8 @@ Kicker: Results
 - 27 fitted a pattern
 
 ## Exposure
-- No public storage
-- No exposed management ports
+- No public storage at the end of the wave
+- No exposed management port at any time
 
 ## Keys and posture
 - Customer-managed keys on all personal data
@@ -121,7 +121,7 @@ events:
 Source: [@cloud-handbook, Section 12.6]
 
 Note:
-The times are illustrative. Since then no bucket needs public access, a designated-public tag needs approval, and every new remediating rule runs two weeks in notification mode first: principle CSP-08.
+The times are illustrative. The bucket was public on purpose, but nobody had tagged it so. Our readiness review had flagged the gap in March: the remediating rules had been run on two rehearsal applications, not on the wave's own designs. The rerun in non-production missed the bucket, because that copy of the website read its images from another store. Since then no bucket needs public access, a designated-public tag needs approval, and every new remediating rule runs two weeks in notification mode first: principle CSP-08. The 18 rules we already had went through the same two weeks against production, and two of them had to be changed.
 
 ---
 
@@ -167,7 +167,7 @@ Kicker: What remains open
 Source: [@cloud-assumptions]
 
 Note:
-Rehosted virtual machines are where the unit is weakest: malware protection and software installation are enforced on the container platform, not on machines with local administrators.
+Rehosted virtual machines are where the unit is weakest: the malware agent comes with the template, but local administrators can still stop it or install software. Admission control prevents both on the container platform.
 
 ---
 

@@ -50,7 +50,7 @@ Under whose authority should the agent act, so that an injected instruction can 
 
 # Decision Outcome {#sec-decision_outcome}
 
-Chosen option: **2, narrow delegation through token exchange**, because it is the only option in which the agent can never exceed the staff member and every request carries both identities. The handbook's own guidance is to use the staff member's full session never for production agents, and the agent's fixed identity only for system tasks without a user [@cca-handbook-9-5].
+Chosen option: **2, narrow delegation through token exchange**, because it is the only option in which the agent can never exceed the staff member and every request carries both identities. The handbook advises against using the staff member's full session for any production agent, and keeps the agent's fixed identity for system tasks without a user [@cca-handbook-9-5].
 
 1. **The agent's own identity.** The agent runs under its own workload identity issued by the platform, registered in the agent registry with its owner, the head of contact centre, its model version, its tools and its limits [@cca-handbook-9-5]. That identity alone can call nothing but the identity provider's token endpoint.
 2. **Delegation per contact.** When a staff member opens the agent on a case, the orchestrator exchanges at the identity provider (RFC 8693) the staff member's session token, presented as the subject token, and the agent's workload credential, presented as the actor token, for a token whose subject is the staff member and whose actor claim names the agent [@cca-rfc8693] [@cca-handbook-6-3]. The token's audience is the tool gateway; it carries only the scopes of the six tools; it lives 5 minutes, as payment tokens do, and is exchanged again as needed [@cca-assumptions]. The tool gateway exchanges it once more for each call, for a token whose audience is the one API it calls, with the same subject and the agent still in the actor claim, so that each API accepts only tokens meant for it [@cca-handbook-6-3].
@@ -128,3 +128,10 @@ The decision is confirmed if the pre-launch red team, including emails and order
 # More Information {#sec-more_information}
 
 The threat model of the agent lists the threats and the control that answers each. The AI governance board was consulted on the agent's tier: a staff-facing agent with one executed money action, bounded by policy and confirmed by staff. Any new tool that writes comes back to the board.
+
+## Amendment of 27 February 2026 {#sec-amendment}
+
+The decision stands; the rules behind item 5 changed after the split-refund finding of January. The policy checked each call against 20 euros and took the reason for the refund as given. Both were too weak for a caller that repeats a call as often as an email asks it to [@cca-assumptions].
+
+- **Total.** Since 23 January the 20 euros apply to all refunds on the order, the agent's and the staff member's together.
+- **Entitlement.** Since 20 February a refund for a delayed delivery is refused unless the order's planned and actual delivery dates show a delay. The policy decision point reads them from the order service, never from the tool call. Reasons that no system can verify, such as a damaged item, still rest on the staff member's confirmation.

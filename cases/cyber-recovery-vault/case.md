@@ -1,6 +1,6 @@
 ---
 title: Cyber recovery vault for important business services
-summary: The retailer builds a vault and clean room that can restore its minimum viable company within 24 hours after a destructive attack on central systems, using the risk quantification that already decided its store ransomware investment.
+summary: The retailer builds a vault and clean room to restore its minimum viable company within 24 hours after a destructive attack on central systems, using the risk quantification that already decided its store ransomware investment.
 source:
   title: Security Architecture Handbook (release v1.0.0)
   url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
@@ -129,7 +129,8 @@ and objectives, and the recovery plan's per-service objectives are illustrative;
 
 The vault costs about 1.9 million euros to build and about 420,000 euros a year to run,
 and its scope must be kept current whenever an important service gains a dependency
-*(handbook 21.6)*.
+*(handbook 21.6)*. Keys for the data in scope can no longer be generated in the cloud
+provider's key service, because such keys cannot be exported to escrow *(assumed)*.
 
 ## What happened
 
@@ -137,11 +138,32 @@ The first full exercise stopped for about nine hours at the data step: the order
 database copies were encrypted under a key that had been created after the vault's scope
 was set and was never escrowed. In the second full exercise the team restored the
 minimum viable company's central systems in about 22 hours using only vault assets,
-with online ordering taking its first orders at hour 20 *(handbook 21.6)*.
+with online ordering taking its first orders at hour 20 *(handbook 21.6)*. The bank was
+played by a controller and card payments used the provider's test environment, so those
+connections are not proven yet *(assumed)*.
+
+Two more things separate the 22 hours from a recovery the retailer could trust. The
+accounts, secrets and certificates came back with their old values, which the attacker may
+hold; replacing them adds about three hours, so the estimate is at least 25 hours, before the
+checks that open the clean room to stores and counterparts, and the board's objective is
+still open. And the last clean copy was ten days old: orders since then have
+to be rebuilt from confirmation messages, carriers' manifests and payment records
+*(assumed)*. The recovery plan now has a step for the first, an accepted loss for the
+second, and May 2027 as the date to prove both.
+
+The same exercise found that stores could not trade through all of those hours. Since the
+store zero trust rollout ended in June 2026, staff sign-ins
+depend on a central decision point that the vault did not hold. Staff already signed in
+keep their access for three to four hours, the next shift cannot sign in, and offline
+tills add two hours of sales *(handbook 10.6; the finding is assumed)*. The store reference architecture had
+warned of this dependency in July, and the warning never reached the owner of the recovery
+plan. Until May 2027 stores fall back on printed price lists for their best sellers, and the
+risk committee has accepted what remains *(assumed)*. It is the first exercise's lesson a
+second time: the vault's scope has to follow every new dependency.
 
 ## Provenance
 
 The cyber recovery vault is not the immutable backup vault of the store systems in the
-enterprise architecture cases. The figures come from Sections 4.6 and 21.2 to 21.6 of the *Security Architecture
+enterprise architecture cases. The figures come from Sections 4.6, 10.6, 15.3 and 21.1 to 21.6 of the *Security Architecture
 Handbook* v1.0.0. The important business services and the store recovery domain are
 those of the enterprise architecture cases' operational resilience case.

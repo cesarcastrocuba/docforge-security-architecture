@@ -1,5 +1,7 @@
-# Figures the handbook does not give. Each one is illustrative and needs the
-# author's approval before a document uses it (status: proposed -> approved).
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
 case: customer-assistant
 assumptions:
   - id: client-profile
@@ -8,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the company unnamed and gives no dates."
     status: proposed
   - id: calendar
-    value: "decision record 14 November 2025; threat model 1.0 on 5 December 2025, 1.1 on 13 February 2026 and 1.2 on 10 April 2026; data architecture 1.0 on 30 January 2026, 1.1 on 10 April 2026 and 1.2 on 26 June 2026; launch 2 March 2026; return-period incident in March 2026; goodwill-code weekend 5 to 8 June 2026; governance board deck 25 September 2026"
+    value: "five months of design and testing counted from October 2025, when RFC 0001 was accepted, to the launch; decision record 14 November 2025; threat model 1.0 on 5 December 2025, 1.1 on 13 February 2026, 1.2 on 10 April 2026 and 1.3 on 26 June 2026; data architecture 1.0 on 30 January 2026, 1.1 on 10 April 2026 and 1.2 on 26 June 2026; DPIA signed 6 February 2026, as in the enterprise architecture cases; launch 2 March 2026; return-period incident in March 2026; goodwill-code weekend 5 to 8 June 2026; governance board deck 25 September 2026"
     used_in: [adr, threat-model, data-architecture, deck]
     why: "The handbook gives about five months of work, an incident three months after launch and results after six months, not dates."
     status: proposed
@@ -18,17 +20,17 @@ assumptions:
     why: "The incident comes from the enterprise architecture generative AI case; the security handbook does not describe it."
     status: proposed
   - id: threat-ratings
-    value: "threats T-01 to T-18 with their likelihood, impact, status and residual ratings; the mapping of each threat to OWASP LLM risks and ATLAS techniques; attack-tree feasibility ratings; acceptance of T-12 by the head of customer operations with monthly red-team runs; the audience label optional in April 2026 and proposed as mandatory"
+    value: "threats T-01 to T-19 with their likelihood, impact, status and residual ratings; the mapping of each threat to OWASP LLM risks and ATLAS techniques; attack-tree feasibility ratings; acceptance of T-12 by the head of customer operations with monthly red-team runs; the audience label optional in April 2026 and proposed as mandatory without an owner or a date, mandatory since June; next steps and review dates of the residual risks; the content questions added to the red team"
     used_in: [threat-model]
     why: "The handbook lists the threat categories and controls, not a rated threat list."
     status: proposed
   - id: data-design
-    value: "the entity catalogue, owners, stewards, classifications and retention values beyond the 90 days of conversation logs; purposes and legal bases recorded in the DPIA; volumes of about 60,000 conversations a month, 1.5 tool calls per conversation, about 180,000 conversations held and about 45 documents for customers in the policy set; quality thresholds; the deletion handler acting within a day of the event; the analytics extract kept 13 months under its own pseudonym; masking of card numbers by the input guardrail; legal holds; a canary phrase in every new document until its owner marks it for customers"
+    value: "the entity catalogue, owners, stewards, classifications and retention values beyond the 90 days of conversation logs; case emails kept in the customer service case system and read through the Orders API; purposes and legal bases recorded in the DPIA; volumes of about 60,000 conversations a month, 1.5 tool calls per conversation, about 180,000 conversations held and about 45 documents for customers in the policy set; quality thresholds; the deletion handler acting within a day of the event; the analytics extract kept 13 months under its own pseudonym; masking of card numbers by the input guardrail; legal holds; a canary phrase in every new document until a second person approves it for customers, and always in staff templates and folders; the index pipeline refusing documents that carry one; agent audit records of returns and vouchers kept 13 months"
     used_in: [data-architecture]
     why: "The handbook gives the 90-day log retention, the deletion event rule and the customer data product's protections, not the assistant's data catalogue."
     status: proposed
   - id: action-controls
-    value: "token exchange details (audience, per-tool scopes, lifetime of minutes, actor claim, token kept out of the model's context); customer confirmation of returns and vouchers built from the tool's parameters; schema validation of the summarizer's output; delay status taken from the Orders API; text-only answers with links to the retailer's domains; the model pinned by version at the gateway; append-only logs"
+    value: "the assistant's place in the reference architecture for acting agents of October 2025 (contact-centre agent case): registry entry, tool gateway, a five-minute token for the gateway exchanged again per API, shared audit log; order notes and case emails fetched by the tool gateway with the customer's token and passed only to the summarizer; no access to the customer data product; per-tool scopes, actor claim, token kept out of the model's context; one return per order line; customer confirmation of returns and vouchers built from the tool's parameters; schema validation of the summarizer's output; delay status taken from the Orders API; text-only answers with links to the retailer's domains; the model pinned by version at the gateway; append-only logs"
     used_in: [adr, threat-model, data-architecture]
     why: "The handbook names token exchange, four tools, the policy engine and the summarizer, not these details."
     status: proposed
@@ -43,7 +45,7 @@ assumptions:
     why: "The handbook says the codes were redeemed over a weekend before monitoring flagged the spike, not at what times."
     status: proposed
   - id: board-asks
-    value: "the AI governance board consulted on the tier in November 2025 (bounded actions keep the tier; refunds come back to the board); quarterly red-team reports to the board; redemption alerts on call at any hour; the head of customer operations accountable for audience labels; quarterly review of index sources; new tools, starting with address changes for undelivered parcels, through the board with an updated threat model"
+    value: "the AI governance board consulted on the tier in November 2025 (bounded actions keep the tier; refunds come back to the board); quarterly red-team reports to the board; redemption alerts on call at any hour; the head of customer operations accountable for audience labels; quarterly review of index sources; the statement that customers talk to an AI from the launch, before Article 50 of the AI Act applies on 2 August 2026; new tools, starting with address changes for undelivered parcels, through the board with an updated threat model, an AI system impact assessment and an updated DPIA, the last two as in the contact-centre agent case"
     used_in: [adr, deck]
     why: "The handbook gives the fixes after the incident, not the governance board's decisions."
     status: proposed

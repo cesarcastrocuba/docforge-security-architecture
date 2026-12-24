@@ -35,7 +35,7 @@ document_control:
 
 # Purpose and Scope {#sec-purpose}
 
-Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved 31 applications between April and October 2025, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6; @cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
+Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved 31 applications between April and October 2025, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
 
 They sit below the enterprise principles and the information security policy, and above the cloud standards that make them testable. Each one passed the same tests as the enterprise principles: a sensible team could choose the opposite, it decided at least one real question in the wave, and its costs are stated. "Migrated workloads must be secure" was rejected because it decides nothing. The wording is the security architecture team's own; the handbook gives the guardrails, not a principle set [@cloud-assumptions].
 
@@ -88,11 +88,11 @@ All 31 applications migrated on schedule; 27 fitted a pattern and four needed ex
 | CSP-05 | 3 migrated repositories onboarded to the pipeline with blocking checks from their first build |
 | CSP-06 | 1 load balancer type replaced before migration |
 | CSP-07 | 4 exceptions registered; none expired unreviewed |
-| CSP-08 | 6 new remediating rules each ran two weeks in notification mode |
+| CSP-08 | 18 remediating rules sent back to two weeks in notification mode after the outage; 2 of them changed before they remediated again |
 
 : Questions decided in wave 1 (illustrative counts) {#tbl-usage}
 
-The counts are illustrative [@cloud-assumptions]. CSP-08 was added after the second week, when a remediation rule removed public read access from the bucket that served product images, and the images disappeared from the website for about 25 minutes [@cloud-handbook-12-6]. Public content then moved behind the content delivery network with origin access control, and CSP-02's implications changed with it. After the wave, posture management showed no publicly accessible storage, no exposed management ports and customer-managed keys on all personal-data storage, with under one critical finding per migrated account against 14 in the older accounts [@cloud-handbook-12-6]. Use is reviewed after each wave: a principle that decides nothing is merged or removed.
+The counts are illustrative [@cloud-assumptions]. CSP-08 was added after the second week, when a remediation rule removed public read access from the bucket that served product images, and the images disappeared from the website for about 25 minutes [@cloud-handbook-12-6]. Public content then moved behind the content delivery network with origin access control, and CSP-02's implications changed with it. The principle also applied to the rules already in use, since the other 17 had passed the same incomplete rehearsal. From 25 April all 18 only alerted for two weeks, now against production, and the platform on-call fixed by hand what they reported. The chief information security officer accepted the slower correction for those two weeks. Sixteen rules returned to remediation unchanged on 9 May; two would have removed access a migrated application needed, and returned after a change. After the wave, posture management showed no publicly accessible storage, no exposed management ports and customer-managed keys on all personal-data storage, with under one critical finding per migrated account against 14 in the older accounts [@cloud-handbook-12-6]. Use is reviewed after each wave: a principle that decides nothing is merged or removed.
 
 # Standards and Guidelines {#sec-standards}
 

@@ -1,5 +1,7 @@
-# Figures the handbook does not give. Each one is illustrative and needs the
-# author's approval before a document uses it (status: proposed -> approved).
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
 case: acquired-chain-day-one
 assumptions:
   - id: client-profile
@@ -8,27 +10,57 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the companies unnamed."
     status: proposed
   - id: control-statuses
-    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; exclusions of A.8.4 and A.8.28"
+    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; the reason for including each control; exclusions of A.8.4 and A.8.28; the work package and end date for each unfinished control, and the acceptance of the webshop partner's controls and of the seven without a package"
     used_in: [control-matrix]
     why: "The handbook gives the Day-1 controls and the gap counts, not a Statement of Applicability."
     status: proposed
   - id: gap-blocks
-    value: "the names and results of the 18 critical standards, the building blocks of the gap analysis, the bridging controls named as endpoint detection, log collection and the connection zone, and the work package for each gap"
-    used_in: [gap-analysis, roadmap]
+    value: "the names and results of the 18 critical standards, the building blocks of the gap analysis, the bridging controls named as endpoint detection, log collection and the connection zone, and the work package for each gap; the 98% threshold of the endpoint detection standard, with the devices that cannot run the agent listed, kept out of the connection zone and given a replacement date"
+    used_in: [gap-analysis, control-matrix, roadmap]
     why: "The handbook gives 18 standards, 11 gaps and 3 bridging controls without listing them."
     status: proposed
   - id: work-package-dates
-    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria"
+    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria; store work from December 2024 to June 2025, as in the payment page case; the state of each package on 2025-11-14 where the handbook gives none, including masked webshop test data since 2025-03-28 and about half of the files moved and classified"
     used_in: [roadmap]
     why: "The handbook gives durations of the related programmes, not one security roadmap."
     status: proposed
   - id: day3-times
-    value: "the times between the Day-3 reset, the failed nightly job, opening and the tracing of the failure"
-    used_in: [roadmap]
+    value: "two batches of credential resets, administrators on Day 1 and privileged service accounts on the evening of Day 3; the times between the Day-3 reset, the failed nightly job, opening and the tracing of the failure"
+    used_in: [roadmap, control-matrix, case]
     why: "The handbook gives the Day-3 failure and its four hours of manual discounts, not the hour-by-hour sequence."
     status: proposed
   - id: document-dates
-    value: "deck 2024-07-05, gap analysis and control matrix 2024-12-06, roadmap 2024-12-13, baseline 2024-12-01, tranche months mapped to November 2024 to October 2026, the trust's selective authentication and SID filtering, and the alert on failed price jobs"
+    value: "deck 2024-07-05, gap analysis and control matrix 2024-12-06, roadmap 2024-12-13 with a first-year review on 2025-11-14, baseline 2024-12-01, tranche months mapped to November 2024 to October 2026, the trust's selective authentication and SID filtering, and the alert on failed price jobs"
     used_in: [deck, gap-analysis, control-matrix, roadmap]
     why: "The handbook gives durations and the one-way trust, not dates or the trust's configuration."
+    status: proposed
+  - id: temporary-trusts
+    value: "the request and approval of the two two-way trusts in January 2025, the options compared, the conditions (selective authentication, SID filtering, no ticket delegation, named groups, no privileged accounts, each trust as its own named flow in the zone), the end date of 2025-07-31 and the one application that moved two weeks later"
+    used_in: [roadmap]
+    why: "The handbook says that two two-way trusts eased the first tranche and were gone by month 9, without the decision behind them."
+    status: proposed
+  - id: webshop-support
+    value: "the acquired webshop's platform is out of vendor support, known since due diligence, as in the enterprise architecture acquisition case; monthly external scans from December 2024; the acquirer's web application firewall in front of the webshop by 31 January 2025 as part of SW-02; the seven days for a critical weakness; the switch-off at the end of January 2026, on a one-month extension of the platform contract"
+    used_in: [case, deck, gap-analysis, control-matrix, roadmap]
+    why: "The security handbook names the webshop and the end of its platform contract, not its support status or its interim protection."
+    status: proposed
+  - id: first-flows
+    value: "in the first week a flow opened when every server behind it reported to the security operations centre, and users reached the three acquirer applications only from devices with the agent; other devices stayed outside the zone"
+    used_in: [deck, roadmap]
+    why: "The handbook gives flows from the first week and 99% coverage within three weeks, not the rule that joins the two."
+    status: proposed
+  - id: webshop-card-payments
+    value: "customers of the acquired webshop pay on the page of Vantmoor's own payment provider; Vantmoor attests as the merchant with SAQ A to its card-acquiring bank, told in December 2024; the hosting partner has no attestation of its own; the compensating control for requirement 6.3.3 (firewall rules per published weakness, weekly review, monitored logs, daily check of the redirect), its worksheet by 31 January 2025, and the bank's written agreement on 21 February 2025 until 31 January 2026"
+    used_in: [case, deck, gap-analysis, control-matrix, roadmap]
+    why: "The handbook puts the acquired stores in the PCI DSS assessment and does not say how the acquired webshop takes payments."
+    status: proposed
+  - id: webshop-partner-terms
+    value: "the partner processes the customer data under a contract without the terms of GDPR Article 28, amended by 31 January 2025, with deletion of the data when the shop is switched off; its servers run no endpoint agent, stay outside the connection zone and have forwarded their logs to the log collector since Day 1"
+    used_in: [gap-analysis, control-matrix, roadmap]
+    why: "The handbook gives logs and detection for the acquired estate as a whole, not for the partner's servers or its contract."
+    status: proposed
+  - id: integration-code
+    value: "the application suppliers maintain the six integrations as standard connectors, and the nightly price and promotion job is a function of the till supplier's software"
+    used_in: [control-matrix]
+    why: "The handbook names the integrations and the price job, not who maintains their code."
     status: proposed

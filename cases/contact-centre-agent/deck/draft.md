@@ -63,7 +63,7 @@ Kicker: Where each limit is enforced
 Source: [@cca-handbook-9-5]
 
 Note:
-The model never sees the token. The tool gateway refuses any call that is not in the agent's registry entry, and the policy decision point decides each refund from the order's own data.
+The model never sees the token. The tool gateway refuses any call that is not in the agent's registry entry, and the policy decision point decides each refund from the order's own data: what has been refunded so far and, since February, whether the delivery was really late.
 
 ---
 
@@ -107,14 +107,14 @@ Kicker: December 2025 to March 2026
 type: incident-timeline
 id: fig-deck-split
 title: "The split-refund weeks"
-alt: "Timeline. On 29 December emails start asking for a delayed-delivery refund in two parts because of a bank limit; the agent proposes mostly two refunds of about 15 euros on the same order and staff confirm them. The last such email arrives on 16 January. On 19 January the weekly review of agent actions finds the pattern on 37 orders. On 23 January the refund limit starts to count the order's total. In February the threat model is updated and in March the reference architecture."
+alt: "Timeline. On 29 December emails start asking for a delayed-delivery refund in two parts because of a bank limit; the agent proposes mostly two refunds of about 15 euros on the same order and staff confirm them. The last such email arrives on 16 January. On 19 January, three weeks after the first email, the third weekly review of agent actions finds the pattern on 37 orders. On 23 January the refund limit starts to count the order's total. In February the threat model is updated and in March the reference architecture."
 phases:
   - {id: exposure, label: Exposure}
   - {id: response, label: Response}
 events:
   - {id: first, time: "29 Dec", label: First split request confirmed, kind: event, phase: exposure}
   - {id: last, time: "16 Jan", label: Last split request, kind: event, phase: exposure}
-  - {id: found, time: "19 Jan", label: Weekly review finds 37 orders, kind: milestone, phase: response}
+  - {id: found, time: "19 Jan", label: Third weekly review finds 37 orders, kind: milestone, phase: response}
   - {id: rule, time: "23 Jan", label: Limit counts the order total, kind: action, phase: response}
   - {id: tm, time: "27 Feb", label: Threat model 2.0, kind: action, phase: response}
   - {id: ra, time: "20 Mar", label: Reference architecture 1.1, kind: milestone, phase: response}
@@ -133,12 +133,13 @@ Kicker: Why it happened and what changed
 
 ## Cause
 - Limit checked on each call
-- Agent proposes as many calls as asked
+- Claimed delay never checked
 - Staff confirmed what looked routine
 
 ## Fix
 - Limit on the order's total
-- Agent and staff refunds counted together
+- Delay checked against the order
+- June: email read apart from refund step
 
 ## For every agent
 - Aggregate limits in the reference architecture
@@ -147,7 +148,7 @@ Kicker: Why it happened and what changed
 Source: [@cca-assumptions]
 
 Note:
-The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern three days after the last email; nothing would have raised it sooner.
+The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern on 19 January, three days after the last email but three weeks after the first. The two reviews before it had listed refused calls, and none of these was refused. Two rules changed. The limit counts all refunds on the order, by agent and staff together. And a refund for a delay needs a late delivery in the order system: 29 of the 37 orders had arrived on time, and nothing had looked. A claim of damage cannot be checked that way, so it still rests on the staff member and on sampling. With the June release a separate step reads the email and hands over only an order number and a reason code, so the step that proposes a refund no longer sees the customer's text. A behaviour baseline would have shown repeated refunds on one order within days, which is why we ask you to fund it.
 
 ---
 

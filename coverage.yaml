@@ -2,9 +2,9 @@
 # `docforge site coverage .` fails when a type is neither covered by a document
 # nor listed here, and when a covered type stays listed.
 #
-# Cases 4 to 6 of this repository and the two other security case repositories
+# The two other security case repositories
 # (cesarcastrocuba/docforge-secure-software-delivery and
-# cesarcastrocuba/docforge-detection-response) cover the operational types; each
+# cesarcastrocuba/docforge-detection-response) cover the operational types; an
 # entry leaves this list when a case here uses it.
 # mindmap arrived with DocForge 0.10.0 for the learning pack's study pages; no case of
 # this repository draws one.

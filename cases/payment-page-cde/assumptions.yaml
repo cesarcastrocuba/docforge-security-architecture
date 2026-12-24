@@ -1,5 +1,7 @@
-# Figures the handbook does not give. Each one is illustrative and needs the
-# author's approval before a document uses it (status: proposed -> approved).
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
 case: payment-page-cde
 assumptions:
   - id: client-profile
@@ -8,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise."
     status: proposed
   - id: dates
-    value: "document dates from November 2024 to November 2025, the review on 2025-01-31, the PCI DSS assessment at the end of July 2025, the last acquired store migrated at the end of June 2025, and the finding due dates"
+    value: "document dates from November 2024 to November 2025, the review on 2025-01-31, CSP enforcement on 2025-03-03 after four weeks in report-only mode, the last acquired store migrated at the end of June 2025, the PCI DSS assessment at the end of July 2025, the segmentation test at the end of August 2025, and the finding due dates"
     used_in: [threat-model, security-requirements, arch-review, deck]
     why: "The handbook gives durations (eight months to the assessment, seven months of work, three months for the page), not dates."
     status: proposed
@@ -33,7 +35,27 @@ assumptions:
     why: "The handbook says alerts go to the security operations centre, without a response time."
     status: proposed
   - id: failure-alert
-    value: "an alert that joins CSP frame-src violations with the payment failure rate by issuer"
+    value: "an alert that joins CSP frame-src violations with the payment failure rate by issuer; the medium residual rating of T-06 and the payments lead's fast path for a missing issuer domain"
     used_in: [threat-model]
     why: "The handbook says the correlation was made by people after two hours; the rule is this case's answer."
+    status: proposed
+  - id: original-store-segment
+    value: "in January 2025 a store firewall holds the terminal segment of the original stores; the gateway pair arrives there with the store zero trust programme, while the acquired stores receive theirs with the site template"
+    used_in: [case, arch-review]
+    why: "The handbook places the original stores' terminals behind the enclave gateway without dating the gateway."
+    status: proposed
+  - id: script-inventory
+    value: "the nine approved scripts S-1 to S-9 with their purposes, owners and approval dates (17 January 2025, and 21 February 2025 for the three unpinned ones); the five further files that S-6 and S-8 load; the comparison of 'strict-dynamic' with a host list"
+    used_in: [threat-model, security-requirements]
+    why: "The handbook gives nine scripts in five groups, not their names, owners or approvals."
+    status: proposed
+  - id: script-pinning
+    value: "which suppliers serve fixed versions: the two hosted-fields scripts and the consent manager do, the 3-D Secure scripts and fraud fingerprinting do not; an unpinned script that takes more than four hours to remove after a bad change loses its acceptance"
+    used_in: [threat-model, security-requirements]
+    why: "The handbook says scripts are pinned where the provider allows it, without naming them."
+    status: proposed
+  - id: acquired-webshop
+    value: "the acquired Vantmoor webshop is outside this PCI DSS assessment: it redirects to its own provider's page and Vantmoor attests for it separately to its card-acquiring bank until January 2026, as in the acquired chain case"
+    used_in: [case, arch-review]
+    why: "The handbook's assessment covers the retailer's payment page and the acquired stores and does not mention the acquired webshop."
     status: proposed

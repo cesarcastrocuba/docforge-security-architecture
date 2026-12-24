@@ -25,6 +25,7 @@ the acquired chain is called Vantmoor Stores here, and the timing is illustrativ
 Store and warehouse staff do not work like office staff. Most have no corporate
 mailbox and no personal corporate device. They share about 1,900 handheld scanners
 across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 10)*.
+Cashiers share about 1,300 tills and self-checkouts *(assumed)*.
 
 ## 2. Business context and drivers
 
@@ -35,7 +36,8 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
   *(handbook 7.6)*.
 - **Payment terminals are already segmented.** The enterprise roadmap segmented the
   terminals from every other store system; staff access is the next step
-  *(handbook 10.6)*.
+  *(handbook 10.6)*. A store firewall holds that segment until the site gateways
+  arrive *(assumed)*.
 - **Trading cannot wait.** Store sales tolerate 2 hours with offline tills, and a
   store connection can fail for hours *(handbook 10.6)*.
 
@@ -45,7 +47,7 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
 | --- | --- |
 | Directories | Three workforce directories, two identity providers, 11 trust and synchronization relationships, two of them two-way forest trusts *(handbook 6.6)* |
 | Identities | About 16,500 workforce identities for about 13,800 people *(handbook 6.6)* |
-| Store devices | Shared handhelds and back-office PCs that trust the store network *(handbook 10.6)* |
+| Store devices | Shared handhelds, back-office PCs *(handbook 10.6)* and tills *(assumed)* that trust the store network |
 | Privilege | Store managers are local administrators; 46 store support staff hold permanent administrative rights; 1,180 standing privileged role assignments *(handbook 7.6)* |
 | Store network | 46 broad store-network rules *(handbook 10.6)* |
 | Device posture | Not used in store access decisions *(handbook 10.6)* |
@@ -54,7 +56,7 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
 
 A compromised back-office PC or a stolen handheld reaches every store system,
 because the network decides who is trusted. The chief information security
-officer's question: *how can each staff session be tied to a named person on a known
+officer asks: *how can each staff session be tied to a named person on a known
 device, decided centrally, without stopping a till queue or a picking wave when the
 store loses its connection?*
 
@@ -62,7 +64,7 @@ store loses its connection?*
 
 | Objective | Measure | Target |
 | --- | --- | --- |
-| Named sessions | Store sessions tied to a named person and a known device | 100% |
+| Named sessions | Staff sessions in stores tied to a named person and a known device; self-checkout sessions, tied to a device only, are counted apart | 100% |
 | Smaller trust zones | Broad store-network rules | from 46 to ten or fewer |
 | Decisions use posture | Store access decisions taken with device posture | 95% or more |
 | Revocation | Revoked sessions end, online | 5 minutes for money and administration, 60 minutes for sales and stock *(handbook 10.4)* |
@@ -156,7 +158,15 @@ seconds *(handbook 10.6)*. In the first pilot region a Saturday policy release r
 a fresh posture signal that the device-management service updated only once a day;
 handhelds were refused stock access from opening, every handheld in 30 stores by
 mid-morning, and the rule was rolled back within 40 minutes of the incident
-*(handbook 10.6)*.
+*(handbook 10.6)*. The proposal had promised releases to one store first; the pipeline
+could not do it, and nobody had said so *(assumed)*.
+
+The September 2025 re-baseline cut wave 3 to the 32 stores that could finish before the
+peak freeze, and the last broad rules went in June 2026 *(assumed)*. The purple-team
+exercise that followed reached only the store system's sign-in page *(handbook 10.6)*.
+Its success created a new dependency that nobody owned at first: once every store asks
+one central service for its decisions, that service belongs in the
+cyber recovery plan.
 
 ## Principles the design is reviewed against
 
@@ -169,5 +179,6 @@ mid-morning, and the rule was rolled back within 40 minutes of the incident
 The figures come from Sections 6.6, 7.6, 10.1, 10.4, 10.6 and 11.6 and Appendix A
 of the *Security Architecture Handbook* v1.0.0. The documents are dated in 2025, when
 the work happens in the story; the handbook they cite was published later, so its
-citations carry the release date. The architecture trilogy's enterprise is reused, not copied: see the
+citations carry the release date. The reference architecture's current version is dated
+July 2026, after the rollout, and is the only document here that reports results. The architecture trilogy's enterprise is reused, not copied: see the
 [enterprise architecture cases](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/).

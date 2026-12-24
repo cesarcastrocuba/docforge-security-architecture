@@ -25,7 +25,7 @@ language: "en"
 
 # Context and Problem Statement {#sec-context}
 
-The data centre exit moves 31 applications in its first wave, from April to October 2025: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6; @cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2; @cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
+The data centre exit moves 31 applications in its first wave, from April to October 2025: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
 
 How should the wave be secured so that every application moves on its date, and none arrives with the exposures that its data centre network used to hide?
 
@@ -47,7 +47,7 @@ nodes:
   - {id: image, label: "Run a root or unsigned image", parent: goal, feasibility: low, mitigations: ["Admission policy (inherited)"]}
 ```
 
-Feasibility is rated for a lift and shift into the existing accounts, before this decision; signed-image admission already runs on the container platform, so that leaf is rated low and its control is inherited [@cloud-handbook-13-6]. The accounts that predate the landing zone carry about 14 critical findings each, which is what an unguarded move produces [@cloud-handbook-12-6; @cloud-assumptions].
+Feasibility is rated for a lift and shift into the existing accounts, before this decision; signed-image admission already runs on the container platform, so that leaf is rated low and its control is inherited [@cloud-handbook-13-6]. The accounts that predate the landing zone carry about 14 critical findings each, which is what an unguarded move produces [@cloud-handbook-12-6] [@cloud-assumptions].
 
 The forces:
 
@@ -62,7 +62,8 @@ The forces:
 # Decision Drivers {#sec-decision_drivers}
 
 - Every wave 1 application migrates on its planned date.
-- No publicly accessible storage and no exposed management ports in migrated accounts, from the first cut-over.
+- No public IP address on a virtual machine and no exposed management port at any time, from the first cut-over.
+- No storage left public: public access that nobody approved lasts minutes, not weeks.
 - Customer-managed keys on every personal-data store.
 - Full threat models for the pricing engine and the two personal-data applications, which the business cannot afford to get wrong.
 - The same controls reusable for waves 2 and 3 without redesign.
@@ -80,7 +81,7 @@ Chosen option: **3, guardrails as a migration product**, because it is the only 
 The decision has five parts:
 
 1. **A migration unit.** A new organizational unit for migrated workloads inherits the 21 preventive policies and adds three: no public IP addresses on virtual machines, no management ports reachable from outside the hub, and customer-managed keys for storage tagged as personal data [@cloud-handbook-12-6].
-2. **Detective rules.** Fifty-two rules run in the CNAPP for the unit; 18 remediate automatically, such as removing public access from storage and enabling encryption. Findings go to the owning team's backlog, not to a central queue [@cloud-handbook-12-4; @cloud-handbook-12-6].
+2. **Detective rules.** Fifty-two rules run in the CNAPP for the unit; 18 remediate automatically, such as removing public access from storage and enabling encryption. Public storage is detected and corrected rather than denied, because some of the 31 applications publish content from storage today and a denial would block their cut-over on the day; the price is a window of minutes in which a mistake is live. Findings go to the owning team's backlog, not to a central queue [@cloud-handbook-12-4] [@cloud-handbook-12-6].
 3. **Three patterns with templates.** A rehosted virtual machine behind the application gateway, a replatformed web application on the container platform, and a database moved to a managed service with private endpoints, each as infrastructure-as-code templates that already pass the policies [@cloud-handbook-12-6]. The patterns use workload identity, so a migrated workload holds no static secrets [@cloud-handbook-9-6].
 4. **Review by exception.** An application that fits a pattern needs no individual review. An application that does not gets an exception with an owner and an expiry. The pricing engine and the two personal-data applications receive full threat models whatever their pattern [@cloud-handbook-12-6].
 5. **A go-live check.** Before cut-over, the platform team confirms the workload is in the unit, deployed from a template or covered by an exception, and free of critical findings; the readiness review checks the unit itself before the first cut-over.
@@ -121,10 +122,12 @@ relations:
 
 - Good, because review effort goes to the three applications where a mistake costs most, instead of being spread over 31.
 - Good, because the controls are code: the same unit and templates serve waves 2 and 3.
-- Good, because exposure is denied before deployment rather than found after it, so the targets hold from the first cut-over.
+- Good, because public IP addresses, management ports and tagged personal data without a customer-managed key are denied before deployment, so those three targets hold from the first cut-over.
+- Neutral, because public storage is found after deployment. A bucket opened by mistake stays readable until the rule acts, within about five minutes [@cloud-assumptions]. The chief information security officer accepts that window until public content no longer needs a public bucket; the rule can then become a denial.
+- Bad, because the key policy trusts a tag. The tag policy refuses storage without a data class, but it cannot tell whether the class is right: personal data in a store tagged as something else is not denied. A detective rule looks for it and the owner corrects the tag and the key.
 - Bad, because the 120 days come before any application has moved, while the migration teams wait for the templates.
 - Bad, because some legacy designs will be blocked and need either a change before migration or an exception, which the programme sees as delay.
-- Bad, because automatic remediation can remove access a migrated application still relies on; the rules alert the owning team when they act, so a person can restore what the business needs.
+- Bad, because automatic remediation can remove access a migrated application still relies on; the rules alert the owning team when they act, so a person can restore what the business needs. The readiness review has to show that the rules were tried on the wave's own designs, not only on test resources.
 
 ## Failure behaviour decided here {#sec-failure-behaviour}
 
@@ -139,7 +142,7 @@ relations:
 
 ## Confirmation {#sec-confirmation}
 
-The decision is confirmed when, after the wave, posture management shows no publicly accessible storage and no exposed management ports in the unit, every personal-data store uses a customer-managed key, critical findings stay under one per migrated account, and every exception has an owner and an expiry [@cloud-handbook-12-6]. The chief security architect reports these measures monthly to the design authority during the wave.
+The decision is confirmed when, after the wave, posture management shows no publicly accessible storage and no exposed management ports in the unit, no bucket was public for longer than the rule's window without an approval, every personal-data store uses a customer-managed key, critical findings stay under one per migrated account, and every exception has an owner and an expiry [@cloud-handbook-12-6]. The chief security architect reports these measures monthly to the design authority during the wave.
 
 # Pros and Cons of the Options {#sec-pros_and_cons}
 
@@ -152,7 +155,7 @@ The decision is confirmed when, after the wave, posture management shows no publ
 ## Migrate first into the existing accounts, harden later
 
 - Good, because it costs nothing before the move and never blocks a cut-over.
-- Bad, because each application is exposed from the day it moves, in accounts that already average 14 critical findings [@cloud-handbook-12-6; @cloud-assumptions].
+- Bad, because each application is exposed from the day it moves, in accounts that already average 14 critical findings [@cloud-handbook-12-6] [@cloud-assumptions].
 - Bad, because hardening after the move competes with the next wave and is rarely finished.
 
 ## Guardrails as a migration product

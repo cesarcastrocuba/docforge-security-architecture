@@ -4,13 +4,13 @@ B-02,Separate three-person security team of the acquired chain,business,yes,no,e
 B-03,Joint incident response plan tested across both organizations,business,no,yes,develop,process,Retainer and Day-1 runbook become one plan with a joint exercise,,SW-01
 D-01,Acquired customer accounts with fast password hashes and unverified email,data,yes,no,eliminate,information,Wrapped hashes and merge only after proof of control,D-02,SW-04
 D-02,Customer identity platform of the acquirer,data,yes,yes,,,,,
-D-03,Card data readable on acquired store networks,data,yes,no,eliminate,information,Validated point-to-point encryption terminals,T-03,SW-06
+D-03,Card data readable on acquired store networks,data,yes,no,eliminate,information,Validated point-to-point encryption terminals,T-02,SW-06
 A-01,Acquired workforce directory,application,yes,no,eliminate,,Consolidation into one cloud identity provider; bridged by a trust limited to three applications and directory logs in the SOC,A-02,SW-03
 A-02,One workforce identity provider,application,no,yes,develop,tools,Human resources drives one identity per person,,SW-03
-A-03,Standing privilege on acquired servers and PCs,application,yes,no,eliminate,process,Tiering and just-in-time elevation; bridged by the Day-1 credential reset and alerts on privileged sign-ins,,SW-05
+A-03,Standing privilege on acquired servers and PCs,application,yes,no,eliminate,process,Tiering and just-in-time elevation; bridged by the first credential resets and alerts on privileged sign-ins,,SW-05
 A-04,Unmanaged supplier remote access,application,yes,no,eliminate,tools,Suppliers on named accounts with per-session approval; the dormant tool found in week one removed,,SW-05
-A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired once its customers have moved,D-01,SW-08
+A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired once its customers have moved; until then monthly external scans and a web application firewall by 31 January 2025 (SW-02),D-01,SW-08
 T-01,Flat store networks in 40 stores,technology,yes,no,eliminate,facilities,Standard site template with enclave gateways and network access control; bridged by endpoint detection and the connection zone,,SW-06
-T-03,Terminal segment with P2PE in every store,technology,no,yes,develop,tools,Template and validated P2PE terminals,T-01,SW-06
-T-04,Endpoint detection on every device,technology,yes,yes,,,,,
-T-05,Central log collection for the acquired estate,technology,yes,yes,,,,,
+T-02,Terminal segment with P2PE in every store,technology,no,yes,develop,tools,Template and validated P2PE terminals,T-01,SW-06
+T-03,Endpoint detection on every device,technology,yes,yes,,,,,
+T-04,Central log collection for the acquired estate,technology,yes,yes,,,,,

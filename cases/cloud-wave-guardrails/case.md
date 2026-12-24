@@ -146,7 +146,12 @@ accessible storage, no exposed management ports and customer-managed keys on all
 personal-data storage; critical findings averaged under one per migrated account,
 against 14 in the older accounts *(handbook 12.6)*. In the second week, an automatic
 remediation removed public read access from the bucket that served product images,
-and the images disappeared from the website for about 25 minutes *(handbook 12.6)*.
+and the images disappeared from the website for about 25 minutes *(handbook 12.6)*. The
+readiness review had left one item open that week: the remediating rules had been run on
+two rehearsal applications, not yet on the wave's own designs. The rerun in non-production
+did not meet the bucket either, because that copy of the website read its images from
+another store *(assumed)*. Public content then moved behind the content delivery network,
+and new remediating rules now run two weeks in notification mode *(handbook 12.6)*.
 
 ## Provenance
 

@@ -1,13 +1,14 @@
 service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
-Workforce identity,1,24h,6h,24h,backup-restore,,2026-11-07,pass
-PKI and secrets,1,24h,9h,24h,backup-restore,Workforce identity,2026-11-07,pass
-Platforms and data,1,24h,16h,24h,backup-restore,PKI and secrets,2026-11-07,pass
-Payment integration,1,24h,20h,24h,backup-restore,Platforms and data,2026-11-07,pass
-Online ordering (core range),1,24h,20h,24h,backup-restore,Platforms and data;Payment integration,2026-11-07,pass
-Customer refunds in stores,1,24h,20h,24h,backup-restore,Payment integration,2026-11-07,pass
-Store replenishment (two largest DCs),1,24h,22h,24h,backup-restore,Platforms and data,2026-11-07,pass
-Price file distribution,1,24h,22h,24h,backup-restore,Platforms and data,2026-11-07,pass
-Label printing,1,24h,22h,24h,backup-restore,Price file distribution,2026-11-07,pass
-Bank connectivity gateway,1,24h,22h,24h,backup-restore,PKI and secrets;Platforms and data,2026-11-07,pass
-Supplier and staff payment,1,24h,22h,24h,backup-restore,Platforms and data;Bank connectivity gateway,2026-11-07,pass
-Store trading with cards and cash,1,2h,0m,0m,multi-site,,2026-11-07,pass
+Workforce identity,1,24h,8h,24h,backup-restore,,2026-11-07,partial
+PKI and secrets,1,24h,11h,24h,backup-restore,Workforce identity,2026-11-07,partial
+Platforms and data,1,24h,18h,24h,backup-restore,PKI and secrets,2026-11-07,partial
+Payment integration,1,24h,21h,24h,backup-restore,Platforms and data,2026-11-07,partial
+Online ordering (core range),1,24h,21h,24h,backup-restore,Platforms and data;Payment integration,2026-11-07,partial
+Customer refunds in stores,1,24h,21h,24h,backup-restore,Payment integration,2026-11-07,partial
+Store replenishment (two largest DCs),1,24h,23h,24h,backup-restore,Platforms and data,2026-11-07,partial
+Price file distribution,1,24h,23h,24h,backup-restore,Platforms and data,2026-11-07,partial
+Label printing,1,24h,23h,24h,backup-restore,Price file distribution,2026-11-07,partial
+Bank connectivity gateway,1,24h,23h,24h,backup-restore,PKI and secrets;Platforms and data,2026-11-07,partial
+Supplier and staff payment,1,24h,23h,24h,backup-restore,Platforms and data;Bank connectivity gateway,2026-11-07,partial
+Store trading on cached decisions (three to four hours),1,2h,0m,0m,multi-site,,2026-04-24,pass
+Store trading after cached decisions expire,1,2h,1h,0m,pilot-light,,2026-11-07,fail

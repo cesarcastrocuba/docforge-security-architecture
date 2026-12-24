@@ -22,7 +22,7 @@
   domain: "data"
   statement: "Storage tagged as holding personal data is encrypted with customer-managed keys in EU regions."
   rationale: "Two applications of the wave hold personal data at scale; key control and location are the evidence regulators and customers ask for."
-  implications: "A preventive policy refuses personal-data storage without a customer-managed key; key administration is separate from data administration; untagged storage that holds personal data is a finding."
+  implications: "A preventive policy refuses personal-data storage without a customer-managed key; key administration is separate from data administration; storage without a data-class tag is refused, and storage that holds personal data under another class is a finding."
   status: "Approved"
 
 - id: "CSP-04"
@@ -62,5 +62,5 @@
   domain: "technology"
   statement: "A new detective rule runs in notification mode for two weeks before it may remediate automatically."
   rationale: "A remediation that removes access the business needs is an outage caused by security, as the product images showed in the second week of the wave."
-  implications: "Each remediating rule records its notification period and the alerts it would have raised; the rule's owner and the platform team approve the switch; remediation is reverted in code, not by hand."
+  implications: "The rules that already remediated when this principle was adopted go back to notification mode for the same two weeks; each remediating rule records its notification period and the alerts it would have raised; the rule's owner and the platform team approve the switch; remediation is reverted in code, not by hand."
   status: "Approved"

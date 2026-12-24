@@ -22,7 +22,7 @@ The assessment is eight months away [@pay-handbook, Section 11.6]. Two changes d
 
 <!-- layout: section -->
 # The acquired stores
-Thousands of devices in scope that need not be
+Tills, cameras and PCs in scope that need not be
 
 ---
 
@@ -86,7 +86,7 @@ Kicker: Three ways to protect the payment page
 Source: [@pay-handbook, Section 17.6]
 
 Note:
-Monitoring alone would meet the letter of requirement 11.6.1 but leave every script that could skim a card on the page. Redirecting moves the risk to the provider but takes the checkout out of our hands in the peak season.
+Monitoring alone would meet the letter of requirement 11.6.1 but leave every script that could skim a card on the page. Redirecting moves card entry to the provider, leaves us responsible for the page that redirects, and takes the checkout out of our hands in the peak season.
 
 ---
 
@@ -135,7 +135,7 @@ nodes:
 Source: [@pay-handbook, Section 17.6]
 
 Note:
-The medium branches are the ones we keep watching: supplier scripts that cannot be pinned, and an overlay that stays inside the policy. Both are seen by the synthetic browser within 15 minutes, not prevented; the threat model records them as accepted residual risk.
+The medium branches are the ones we keep watching: supplier scripts that cannot be pinned, with the files they load for themselves, and an overlay that stays inside the policy. Both are seen by the synthetic browser within 15 minutes, not prevented; the threat model records them as accepted residual risk.
 
 ---
 
@@ -148,7 +148,7 @@ Kicker: What could go wrong in the change itself
 - Policy rolled back in one release
 
 ## Supplier scripts we cannot pin
-- A recorded decision per script
+- A recorded decision for each one
 - Hash compared every 15 minutes
 
 ## Evidence the assessor rejects

@@ -1,5 +1,7 @@
-# Figures the handbook does not give. Each one is illustrative and needs the
-# author's approval before a document uses it (status: proposed -> approved).
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
 case: cyber-recovery-vault
 assumptions:
   - id: client-profile
@@ -8,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the company unnamed and gives no dates."
     status: proposed
   - id: calendar
-    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027"
+    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027; recovery plan 1.1 approved by the risk committee on 4 December 2026, the date of the deck"
     used_in: [business-case, bcdr, exercise-plan, deck]
     why: "The handbook gives about ten months of build and two exercises, not dates."
     status: proposed
@@ -18,17 +20,37 @@ assumptions:
     why: "The handbook quantifies the store ransomware scenario, not the central one."
     status: proposed
   - id: cashflows
-    value: "options O-1 to O-5, their CSF results and optimism bias; cash flows in EUR thousand over six years; 15% contingency; delivery milestones in months 2, 5, 8 and 10; the insurer's review at renewal"
+    value: "options O-1 to O-5, their CSF results and optimism bias; cash flows in EUR thousand over six years; 15% contingency held outside the appraisal; delivery milestones in months 2, 5, 8 and 10; the insurer's review at renewal; the sensitivity cases"
     used_in: [business-case]
     why: "The handbook gives three options, the vault's build and running cost, not an appraisal."
     status: proposed
   - id: recovery-objectives
-    value: "per-row maximum tolerable periods, recovery time and point objectives of the cyber recovery plan; 48 hours for supplier and staff payment; the impact tolerance table taken from the enterprise architecture resilience plan; re-entry rules for orders and payroll; the roles table; that the first exercise did not prove the objective"
+    value: "per-row maximum tolerable periods, recovery time objectives (8, 11, 18, 21 and 23 hours, set in July 2026) and recovery point objectives of the cyber recovery plan; 24 hours for supplier and staff payment; partial results where the counterpart was simulated, the data was old or the credentials were not replaced; the impact tolerance table taken from the enterprise architecture resilience plan; the roles table; that the first exercise did not prove the objective; the declaration at 40 minutes and the evaluators' rating of O-1 to O-7"
     used_in: [bcdr, deck]
     why: "The handbook gives the 24-hour objective and the measured step times, not per-service objectives."
     status: proposed
+  - id: credential-reset
+    value: "two hours to replace directory and identity provider credentials and one hour to replace secrets and issuing authorities, estimated by the incident response retainer from the second exercise, which gives at least 25 hours in all, without the gate, the opening of the routes and the counterparts' certificates, which nobody has timed; the decision for each certificate authority; the gate before any connection; the actions, owners and dates; the added objectives of May 2027"
+    used_in: [bcdr, exercise-plan, case, deck]
+    why: "The handbook asks for credentials to be rebuilt before applications and gives 22 hours for the exercise; it does not say whether the hours include replacing them. The case assumes that they do not."
+    status: proposed
+  - id: recovery-point
+    value: "a recovery point ten days back, eleven for product data; how the gap is filled for each data set, what stays lost and who accepted it; confirmation messages kept for 35 days by the sending provider; the append-only order journal pulled every hour, due 2027-04-09"
+    used_in: [bcdr, case, deck]
+    why: "The handbook says that recovery may go back days or weeks and that data is then re-entered, without figures or sources for this retailer."
+    status: proposed
   - id: exercise-design
-    value: "objectives O-1 to O-7, the 16 injects, their planned times from the first exercise's runbooks, participants, logistics, shifts and ground rules of the second full exercise"
+    value: "objectives O-1 to O-7, the 16 injects, their planned times, the end 24 hours after the declaration from the first exercise's runbooks, participants, logistics, shifts and ground rules of the second full exercise"
     used_in: [exercise-plan]
     why: "The handbook gives the exercise's outcome, not its plan."
+    status: proposed
+  - id: key-origin
+    value: "keys for in-scope data are generated in the retailer's own HSM, imported into the production key service and pulled wrapped into the vault; the order database and the customer data product moved to such keys in September 2026, and the older monthly copies were restored, re-encrypted and written as new locked copies while the old keys still answered"
+    used_in: [bcdr, case]
+    why: "The handbook says keys are escrowed when created. A key generated inside a cloud key service normally cannot be exported, so the case states how escrow is possible."
+    status: proposed
+  - id: store-trading-gap
+    value: "the second exercise's finding that store trading is covered for three to four hours for staff already signed in, plus two with offline tills, because the policy decision point was not in the vault; its actions, owners and dates; the emergency store policy; the printed price list of 300 articles in every store by 2026-12-11 and the risk committee's acceptance of the remaining store risk until the May 2027 exercise; the July warning that did not reach the plan's owner; the four-hour outage tests of the store rollout, last accepted on 2026-04-24"
+    used_in: [bcdr, deck, case]
+    why: "The handbook gives four hours of offline store trading and a 22-hour recovery in different chapters and does not say what stores do in between."
     status: proposed

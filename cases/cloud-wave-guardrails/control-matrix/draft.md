@@ -49,12 +49,12 @@ This is not the retailer's Statement of Applicability, which covers the certifie
 | CNAPP rule set | The 52 detective rules, the 18 that remediate, and their owners [@cloud-handbook-12-6] |
 | Pattern templates | What each pattern deploys: identity, network, keys, logs, zones |
 | Responsibility matrix | The customer-side controls of each cloud service the patterns use [@cloud-handbook-12-2] |
-| Rehearsal migrations | Two test applications moved through each pattern in non-production |
+| Rehearsal migrations | Two test applications in non-production that cover the three patterns: one rehosted on virtual machines, one web application on the container platform with its database on the managed service |
 | Exception register | The workloads not expected to fit a pattern |
 
 : Evidence behind the statuses {#tbl-sources}
 
-Statuses follow one rule: a control is **implemented** when the unit provides it to every workload that fits a pattern and the evidence is in the platform's own tools; **partial** when the unit provides it for some patterns or some of the control, and the application owner or another team provides the rest; **planned** when nobody provides it yet and the work is scheduled; **not-implemented** when nobody provides it and nothing is scheduled. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory.
+Statuses follow one rule: a control is **implemented** when the unit provides it to every workload that fits a pattern and the evidence is in the platform's own tools; **partial** when the unit provides it for some patterns or some of the control, and the application owner or another team provides the rest; **planned** when nobody provides it yet and the work is scheduled; **not-implemented** when nobody provides it and nothing is scheduled. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory. The data file behind the matrix gives, for each control, the reason it is included and what the unit does for it so far.
 
 The statuses, owners and evidence are the case's own; the handbook gives the guardrails and their counts, not the matrix [@cloud-assumptions].
 
@@ -116,12 +116,12 @@ columns:
       - {label: Missing flow log, coverage: partial}
 ```
 
-Public storage is deliberately a detective rule with remediation rather than a preventive denial: a few migrated applications publish content, and the rule was judged safer than a policy that blocks a cut-over on the day. Static secrets are left to the owner because no policy can see inside an application's configuration; the patterns avoid them by design, and secret scanning in the pipeline finds those that remain [@cloud-handbook-9-6].
+Public storage is deliberately a detective rule with remediation rather than a preventive denial: a few migrated applications publish content, and a rule that acts within minutes was preferred to a policy that blocks a cut-over on the day. ADR 0001 records the window as an accepted risk. Static secrets are left to the owner because no policy can see inside an application's configuration; the patterns avoid them by design, and secret scanning in the pipeline finds those that remain [@cloud-handbook-9-6].
 
 The twenty partial controls fall into four groups:
 
 - **Shared with the application owner.** Classification (A.5.12), continuity (A.5.30), vulnerability management of rehosted virtual machines (A.8.8, to the known-exploited deadlines of 7 and 14 days [@cloud-handbook-13-1]), backup restores (A.8.13), masking and test data (A.8.11, A.8.33), source code (A.8.4), the development life cycle and secure coding (A.8.25, A.8.28) depend on each application. The unit gives the mechanism; the owner gives the schedule.
-- **Weaker for rehosted virtual machines.** Malware protection (A.8.7) and software installation (A.8.19) are enforced on the container platform, where signed-image admission runs with the same policy as the pipeline [@cloud-handbook-13-6], but a rehosted virtual machine still has local administrators.
+- **Weaker for rehosted virtual machines.** Software installation (A.8.19) is enforced on the container platform, where signed-image admission runs with the same policy as the pipeline [@cloud-handbook-13-6]. A rehosted virtual machine gets its malware agent from the template (A.8.7), but it still has local administrators, who can install software and stop the agent.
 - **Detective rather than preventive.** Public storage (A.8.3) is removed by a remediation rule, not denied; egress (A.8.12), identity and credentials (A.5.16, A.5.17) hold for the patterns, while the workloads expected to need exceptions may differ until each exception expires.
 - **Not finished before the first cut-over.** The runbook for a compromised workload identity (A.5.24), detection use cases for migrated workloads (A.8.16), the threat models of the two personal-data applications (A.8.26), the impact assessment of one of them (A.5.34) and the replacement of one load balancer type (A.8.24) are due before those applications move, not before the wave starts.
 

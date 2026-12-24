@@ -4,5 +4,5 @@ O-2,Deploy the clean room and choose a recovery point with forensics before any 
 O-3,Restore directory and identity provider from vault material only,Identity recovery,Administrators sign in to the clean room's identity provider; no production credential or system used
 O-4,Decrypt every in-scope copy with escrowed keys,Key management,The customer data product and the order database restore with keys from the vault's HSM partition; no simulated access to production keys
 O-5,Restore the central systems of the minimum viable company within 24 hours,Recovery sequencing,First online order accepted and supplier payment run started within 24 hours of declaration
-O-6,Run degraded operations while central systems are down,Business continuity,Stores trade on the last price file; replenishment from the two largest distribution centres follows the manual list
+O-6,Run degraded operations while central systems are down,Business continuity,Stores can trade on the last price file until central systems return; replenishment from the two largest distribution centres follows the manual list
 O-7,Keep the crisis committee's decisions and communication on record,Crisis management,Decisions on ransom position and external statements logged with owner and time
