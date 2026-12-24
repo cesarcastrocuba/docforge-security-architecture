@@ -1,5 +1,5 @@
 ---
-title: "Central systems back within a day, from the vault alone"
+title: "Central systems restored in 22 hours; a trusted recovery needs three more"
 subtitle: "Results of the second full recovery exercise"
 author: "Security architecture"
 doc_type: "presentation"
@@ -12,11 +12,11 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Risk committee
-# Central systems back within a day, from the vault alone
+# Central systems restored in 22 hours; a trusted recovery needs three more
 Results of the second full recovery exercise
 
 Note:
-You asked last year how our central systems would recover from a destructive attack. This is the answer for the central systems, measured rather than estimated. It also has a gap we found in the same exercise: stores cannot trade through the whole recovery yet. We ask you to approve closing it.
+You asked last year how our central systems would recover from a destructive attack. This is the answer for the central systems, measured rather than estimated. It also has gaps we found in the same exercise. The restored accounts and secrets kept their old values, and replacing them would take the recovery to about 25 hours. And stores cannot trade through the whole recovery yet. We ask you to approve closing both.
 
 ---
 
@@ -28,7 +28,7 @@ A board objective that we could not meet
 
 <!-- layout: comparison -->
 Kicker: Recovery of central systems after a full compromise
-# From five days to under the board's 24 hours
+# From five days to 22 hours, in an exercise
 
 | | Before the vault | Exercise 2 |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Kicker: Recovery of central systems after a full compromise
 Source: [@vault-handbook, Section 21.6]
 
 Note:
-Before the vault, replication copied any encryption, some backup policies could be changed through the production cloud organization, and the keys of the order database and customer data product lived only in production.
+Before the vault, replication copied any encryption, some backup policies could be changed through the production cloud organization, and the keys of the order database and customer data product lived only in production. The 22 hours restore the systems; they do not include replacing credentials an attacker may hold, which is on a later slide.
 
 ---
 
@@ -126,47 +126,49 @@ The vault's scope drifts as the estate changes. The fix makes escrow automatic, 
 
 <!-- layout: cards -->
 Kicker: What remains open
-# Stores can trade for hours, not yet for the whole recovery
+# Three gaps stand between the exercise and a real night
 
 ## Store trading
 - Signed-in staff: 3 to 4 hours; no new sign-ins
 - Central recovery takes 22
 
+## Credentials and data
+- Old credentials restored: 3 more hours
+- Orders ten days old, to be rebuilt
+
 ## Live connections
 - Payment provider and bank simulated
 - Test with each in 2027
 
-## Identity
-- Six of the 22 hours
-- Every service waits for it
-
 Source: [@vault-assumptions]
 
 Note:
+Accounts, secrets and certificates came back as they were in the copies. An attacker may hold them, so a real recovery replaces them first. We estimate three hours, which makes 25 and misses your objective by one until we shorten the sequence. The last clean copy was ten days old. Orders since then are rebuilt from confirmation messages, carriers' manifests and payment records, and the owner of each data set has accepted what stays lost.
+
 Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. Staff already signed in keep working for three to four hours on cached decisions, the next shift cannot sign in, and offline tills carry sales for about two hours more. An attack before opening would leave only those two hours. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
 
 ---
 
 <!-- layout: cards -->
 Kicker: What we ask you to approve
-# Close the store gap before May, and keep testing
+# Close the gaps before May, and keep testing
 
 ## Store trading
 - Decision point in the vault by February
 - Emergency sales policy by March
 
-## Exercises
-- Two full exercises a year
-- May: stores trade for all 24 hours
+## Trusted recovery
+- Credential replacement scripted by March
+- Order journal in the vault by April
 
-## Scope
-- Asked at every design review
-- Gaps reported to this committee
+## Exercises
+- May: 24 hours with new credentials
+- May: stores trade throughout
 
 Source: [@vault-assumptions]
 
 ---
 
 <!-- layout: closing -->
-# A destructive attack no longer means days without central systems
-Next: stores that trade through the whole recovery, proven in May
+# Restoring central systems now takes hours, not days
+Next: new credentials inside 24 hours and stores that keep trading, proven in May

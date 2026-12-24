@@ -36,7 +36,7 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-Quillmere Retail Group asks the risk committee to fund a cyber recovery vault and clean room for the central systems of its minimum viable company: a separate cloud organization with its own identity provider, daily pulled copies of the data the minimum viable company needs, escrowed keys and a recovery sequence that can run without anything from production [@vault-handbook-21-6]. Today a full compromise of central systems would take about five days to recover from, against the board's 24-hour objective [@vault-handbook-21-6] [@vault-handbook-21-4]. The vault is the only option that meets every critical success factor, and it has the highest net present value of the short list. It is estimated at about 1.9 million euros to build over about ten months and about 420,000 euros a year to run, before the 15% contingency and the optimism bias the appraisal adds [@vault-handbook-21-6] [@vault-assumptions]. The loss estimates and cash flows are illustrative [@vault-assumptions].
+Quillmere Retail Group asks the risk committee to fund a cyber recovery vault and clean room for the central systems of its minimum viable company: a separate cloud organization with its own identity provider, daily pulled copies of the data the minimum viable company needs, escrowed keys and a recovery sequence that can run without anything from production [@vault-handbook-21-6]. Today a full compromise of central systems would take about five days to recover from, against the board's 24-hour objective [@vault-handbook-21-6] [@vault-handbook-21-4]. The vault is the only option that meets every critical success factor, and it has the highest net present value of the short list. It is estimated at about 1.9 million euros to build over about ten months and about 420,000 euros a year to run, before the 20% optimism bias the appraisal adds to its costs. A contingency of 15% of the build, 285,000 euros, is held outside the appraisal [@vault-handbook-21-6] [@vault-assumptions]. The loss estimates and cash flows are illustrative [@vault-assumptions].
 
 <!-- standards -->
 
@@ -87,6 +87,7 @@ The vault's benefit rests on two estimates nobody can verify: how often such an 
 | Loss of 3 million euros a day | 862 | 627 |
 | Vault recovers in two days, not one | 1,540 | 1,304 |
 | Vault build costs 50% more | 2,432 | 1,304 |
+| Vault contingency of 285 spent in full, on top of the 20% bias | 3,287 | 1,304 |
 
 : Net present value in EUR thousand when one input changes {#tbl-sensitivity}
 
@@ -109,7 +110,7 @@ The vault is built by the platform and security teams in a separate organization
 
 # Financial Case {#sec-financial_case}
 
-Funding comes from the security investment envelope, with the build in the 2025 and 2026 budgets and the running cost, mostly storage, the HSM partition and the custodians' time, in the infrastructure run budget from 2026. A contingency of 15% of the build is held by the sponsor. The cyber insurer has said it will review the vault's exercise evidence at the next renewal [@vault-assumptions].
+Funding comes from the security investment envelope, with the build in the 2025 and 2026 budgets and the running cost, mostly storage, the HSM partition and the custodians' time, in the infrastructure run budget from 2026. A contingency of 15% of the build, 285,000 euros, is held by the sponsor. It is not in the net present value of the economic case; the sensitivity table shows the value if all of it is spent. The cyber insurer has said it will review the vault's exercise evidence at the next renewal [@vault-assumptions].
 
 # Management Case {#sec-management_case}
 

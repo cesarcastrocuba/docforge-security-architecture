@@ -20,17 +20,27 @@ assumptions:
     why: "The handbook quantifies the store ransomware scenario, not the central one."
     status: proposed
   - id: cashflows
-    value: "options O-1 to O-5, their CSF results and optimism bias; cash flows in EUR thousand over six years; 15% contingency; delivery milestones in months 2, 5, 8 and 10; the insurer's review at renewal; the sensitivity cases"
+    value: "options O-1 to O-5, their CSF results and optimism bias; cash flows in EUR thousand over six years; 15% contingency held outside the appraisal; delivery milestones in months 2, 5, 8 and 10; the insurer's review at renewal; the sensitivity cases"
     used_in: [business-case]
     why: "The handbook gives three options, the vault's build and running cost, not an appraisal."
     status: proposed
   - id: recovery-objectives
-    value: "per-row maximum tolerable periods, recovery time objectives (8, 11, 18, 21 and 23 hours, set in July 2026) and recovery point objectives of the cyber recovery plan; 24 hours for supplier and staff payment; partial results where the counterpart was simulated; the impact tolerance table taken from the enterprise architecture resilience plan; re-entry rules for orders and payroll; the roles table; that the first exercise did not prove the objective; the declaration at 40 minutes and the evaluators' rating of O-1 to O-7"
+    value: "per-row maximum tolerable periods, recovery time objectives (8, 11, 18, 21 and 23 hours, set in July 2026) and recovery point objectives of the cyber recovery plan; 24 hours for supplier and staff payment; partial results where the counterpart was simulated, the data was old or the credentials were not replaced; the impact tolerance table taken from the enterprise architecture resilience plan; the roles table; that the first exercise did not prove the objective; the declaration at 40 minutes and the evaluators' rating of O-1 to O-7"
     used_in: [bcdr, deck]
     why: "The handbook gives the 24-hour objective and the measured step times, not per-service objectives."
     status: proposed
+  - id: credential-reset
+    value: "two hours to replace directory and identity provider credentials and one hour to replace secrets and issuing authorities, estimated by the incident response retainer from the second exercise, which gives about 25 hours in all; the decision for each certificate authority; the gate before any connection; the actions, owners and dates; the added objectives of May 2027"
+    used_in: [bcdr, exercise-plan, case, deck]
+    why: "The handbook asks for credentials to be rebuilt before applications and gives 22 hours for the exercise; it does not say whether the hours include replacing them. The case assumes that they do not."
+    status: proposed
+  - id: recovery-point
+    value: "a recovery point ten days back, eleven for product data; how the gap is filled for each data set, what stays lost and who accepted it; confirmation messages kept for 35 days by the sending provider; the append-only order journal pulled every hour, due 2027-04-09"
+    used_in: [bcdr, case, deck]
+    why: "The handbook says that recovery may go back days or weeks and that data is then re-entered, without figures or sources for this retailer."
+    status: proposed
   - id: exercise-design
-    value: "objectives O-1 to O-7, the 16 injects, their planned times from the first exercise's runbooks, participants, logistics, shifts and ground rules of the second full exercise"
+    value: "objectives O-1 to O-7, the 16 injects, their planned times, the end 24 hours after the declaration from the first exercise's runbooks, participants, logistics, shifts and ground rules of the second full exercise"
     used_in: [exercise-plan]
     why: "The handbook gives the exercise's outcome, not its plan."
     status: proposed

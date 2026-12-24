@@ -14,4 +14,4 @@ I-12,T+18h,When platforms and data are restored (planned T+18h): applications te
 I-13,T+19h,The bank asks how it can trust the restored payment system's certificate,Controller as bank,Applications team,Present the certificate issued from the vault's PKI and its registration record,O-5
 I-14,T+21h,When online ordering is ready (planned T+21h): business owner asked to accept,Applications team,Business owner of online ordering,Accept the service with a test order before customers,O-5
 I-15,T+23h,When finance systems are ready (planned T+23h): supplier payment run requested,Finance (controller),Applications team,Start the run from the restored finance exports,O-5;O-6
-I-16,T+24h,Exercise end,Exercise director,All,Stop the clock; hot wash,O-5
+I-16,T+25h,"Exercise end, 24 hours after the declaration and at T+25h at the latest",Exercise director,All,Stop the clock 24 hours after the recorded declaration; hot wash,O-5

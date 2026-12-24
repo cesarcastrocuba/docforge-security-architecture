@@ -196,6 +196,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch04-security-risk-engineering.qmd"
+  - id: vault-handbook-15-3
+    title: "Security Architecture Handbook, Section 15.3: PKI and certificate architecture"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch15-cryptography-and-key-management.qmd"
   - id: vault-handbook-21-1
     title: "Security Architecture Handbook, Section 21.1: Assume breach and blast radius"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
