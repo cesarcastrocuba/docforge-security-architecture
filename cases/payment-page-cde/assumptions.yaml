@@ -44,7 +44,7 @@ assumptions:
     used_in: [case, arch-review]
     why: "The handbook places the original stores' terminals behind the enclave gateway without dating the gateway."
     status: proposed
-    - id: script-inventory
+  - id: script-inventory
     value: "the nine approved scripts S-1 to S-9 with their purposes, owners and approval dates (17 January 2025, and 21 February 2025 for the three unpinned ones); the five further files that S-6 and S-8 load; the comparison of 'strict-dynamic' with a host list"
     used_in: [threat-model, security-requirements]
     why: "The handbook gives nine scripts in five groups, not their names, owners or approvals."
