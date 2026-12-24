@@ -38,7 +38,7 @@ document_control:
 
 This document describes the data of the customer assistant on Quillmere's website and app: what it reads, what it creates, who owns each part, for which purpose it is used, how long it is kept and how it is deleted. The assistant answers order questions, explains policies, starts returns and offers goodwill vouchers for late deliveries within policy [@asst-handbook-20-6]. Its access design is recorded in the decision record and its threats in the threat model; this document is the data view the data protection officer asked for as input to the DPIA, which personal data made necessary [@asst-handbook-20-6] and which was signed on 6 February 2026, before the launch [@asst-assumptions].
 
-The assistant brings no new source of customer data. It reads orders through the tool gateway and the Orders API with a token derived from the customer's own session, and customer details through the customer data product, which already applies keyed pseudonyms, masked contact fields and purpose-based access to about 7.2 million customers [@asst-handbook-14-6]. What it does create is new: conversations, tool call records and a customer-facing index of policy content. These are the subject of most of this document.
+The assistant brings no new source of customer data. It reads orders through the tool gateway and the Orders API with a token derived from the customer's own session. Name, address and contact details reach it only as they stand on those orders. It has no tool and no token for the customer data product, which holds the profiles of about 7.2 million customers behind keyed pseudonyms, masked contact fields and purpose-based access [@asst-handbook-14-6]. What it does create is new: conversations, tool call records and a customer-facing index of policy content. These are the subject of most of this document.
 
 Out of scope: the customer data product's own design, the AI platform's shared components and the model provider's processing, which its contract governs.
 
@@ -46,7 +46,7 @@ Out of scope: the customer data product's own design, the AI platform's shared c
 
 # Data Domains and Ownership {#sec-data_domains_and_ownership}
 
-Three domains own the assistant's data. **Customer service** owns conversations, tool call records, policy documents and the customer index; the head of customer operations is accountable for them, and the customer assistant team and the customer service content team are their stewards. **Customer** owns the customer profile; the data domain owner decides which purposes may read which fields [@asst-handbook-14-6]. **Commerce** owns orders and order notes. Goodwill vouchers sit with the voucher service, which applies the published policy; the assistant only requests them.
+Three domains own the assistant's data. **Customer service** owns conversations, tool call records, policy documents and the customer index; the head of customer operations is accountable for them, and the customer assistant team and the customer service content team are their stewards. **Customer** owns the analytics pseudonym and the erasure receipts; the data domain owner decides which purposes may read which fields of the customer data product [@asst-handbook-14-6]. **Commerce** owns orders and order notes. Goodwill vouchers sit with the voucher service, which applies the published policy; the assistant only requests them.
 
 <!-- data-ownership -->
 
@@ -58,7 +58,7 @@ A **conversation** belongs to one signed-in **customer** and one session. It con
 
 A **policy document** is a version of a published rule, such as the returns policy or the goodwill policy for late deliveries, with an owner, an effective date and an **audience**: customers, staff or both. A **customer index passage** is a section of a policy document whose audience includes customers, embedded for retrieval and linked to the document version it came from.
 
-**Order notes** and **case emails** are text that customers, couriers and staff write about an order. They are personal data and third-party text at once: the assistant reads them only through the summarizer, which passes a structured summary forward [@asst-handbook-20-6].
+**Order notes** and **case emails** are text that customers, couriers and staff write about an order. They are personal data and third-party text at once: the tool gateway fetches them with the customer's token and sends them to the summarizer, which passes a structured summary forward; the orchestrator never holds the raw text [@asst-handbook-20-6].
 
 ## Purposes {#sec-purposes}
 
@@ -66,7 +66,7 @@ Each use of the data has one stated purpose, registered in the purpose catalogue
 
 | Purpose | Data | Legal basis (as recorded in the DPIA) |
 | :--- | :--- | :--- |
-| Serve the customer in the conversation | Orders, order notes, profile fields the customer can see | Contract |
+| Serve the customer in the conversation | The customer's own orders with the contact details on them, order notes | Contract |
 | Keep evidence of answers and actions | Conversations and tool call records, 90 days | Legitimate interest |
 | Investigate abuse and incidents | The same records, by security operations; the tool gateway's audit records, 13 months for returns and vouchers | Legitimate interest |
 | Improve answers | Conversations under a customer-service-analytics pseudonym, 13 months | Legitimate interest, with objection honoured |
@@ -91,14 +91,14 @@ The purposes and their bases are the case's own, set by the data protection offi
 
 # Data Flows and Lineage {#sec-data_flows_and_lineage}
 
-@fig-assistant-data shows the flows. The customer assistant process stands for the orchestrator, the model gateway, the summarizer and the tools, which the threat model separates; here they are one process because they share one store of record, the conversation log. The assistant writes to two systems of record, both through its tools and both after the customer confirms: a return request to the Orders API and a voucher request to the voucher service, which the policy engine decides.
+@fig-assistant-data shows the flows. The customer assistant process stands for the orchestrator, the model gateway, the summarizer and the tool gateway, which the threat model separates; here they are one process because they share one store of record, the conversation log. The assistant writes to two systems of record, both through its tools and both after the customer confirms: a return request to the Orders API and a voucher request to the voucher service, which the policy engine decides.
 
 ```diagram
 type: dataflow
 id: fig-assistant-data
 orientation: portrait
 title: "Customer assistant data flow"
-alt: "Content authors publish policy documents to the policy set. The index pipeline reads documents whose audience includes customers and writes passages to the customer policy index, which the customer assistant reads. The customer exchanges messages with the assistant. The assistant reads orders, notes and profile fields from the Orders API and customer data product with the customer's token, sends prompts to the model provider and writes conversations and tool calls to the conversation logs. The privacy request service sends a deletion event to the deletion handler, which deletes the customer's conversations."
+alt: "Content authors publish policy documents to the policy set. The index pipeline reads documents whose audience includes customers and writes passages to the customer policy index, which the customer assistant reads. The customer exchanges messages with the assistant. The assistant reads the customer's own orders and their notes from the Orders API with the customer's token, sends prompts to the model provider and writes conversations and tool calls to the conversation logs. The privacy request service sends a deletion event to the deletion handler, which deletes the customer's conversations."
 elements:
   - {id: authors, kind: external, label: "Content authors", at: [0, 0]}
   - {id: policyset, kind: store, label: "D1 Policy set", at: [0, 1]}
@@ -107,7 +107,7 @@ elements:
   - {id: assistant, kind: process, label: "1. Customer assistant", at: [1, 1]}
   - {id: index, kind: store, label: "D2 Customer policy index", at: [1, 2]}
   - {id: provider, kind: external, label: "Model provider", at: [2, 0]}
-  - {id: orders, kind: external, label: "Orders API, vouchers, customer data", at: [2, 1]}
+  - {id: orders, kind: external, label: "Orders API, voucher service", at: [2, 1]}
   - {id: logs, kind: store, label: "D3 Conversation logs", at: [2, 2]}
   - {id: privacy, kind: external, label: "Privacy request service", at: [3, 1]}
   - {id: deletion, kind: process, label: "3. Deletion handler", at: [3, 2]}
@@ -187,7 +187,7 @@ Index passages have no retention of their own: they exist while their source ver
 
 # Integration and Interoperability {#sec-integration_and_interoperability}
 
-The assistant integrates through existing contracts: the tool gateway with delegated tokens for the Orders API and the voucher service, the customer data product's purpose-based views, the voucher service's policy engine and the privacy request service's deletion event. Outside its 90-day logs it keeps customer data in two places: the pseudonymized analytics extract, for 13 months, and the audit records of returns and vouchers, also for 13 months. Both are registered in the catalogue with an owner and a retention, so neither is one of the unofficial copies the customer data product spent nine months removing [@asst-handbook-14-6].
+The assistant integrates through existing contracts: the tool gateway with delegated tokens for the Orders API and the voucher service, the voucher service's policy engine and the privacy request service's deletion event. Outside its 90-day logs it keeps customer data in two places: the pseudonymized analytics extract, for 13 months, and the audit records of returns and vouchers, also for 13 months. Both are registered in the catalogue with an owner and a retention, so neither is one of the unofficial copies the customer data product spent nine months removing [@asst-handbook-14-6].
 
 Two alternatives were rejected. Giving the assistant a nightly extract of orders would have made answers faster to build but created a new copy of personal data with its own deletion problem. Indexing the whole policy set and filtering at query time by audience would have kept one index, but a missing filter, like a missing label, would expose staff content; separate indexes by audience make the mistake visible at build time instead.
 

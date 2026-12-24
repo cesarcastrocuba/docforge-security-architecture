@@ -33,7 +33,7 @@ The forces:
 
 - **Value.** The business case rests on resolving order contacts without staff; an assistant that only answers cannot resolve order-specific questions [@asst-handbook-20-6].
 - **Injection is not preventable in the model.** Input screening reduces attempts; it does not stop all of them [@asst-handbook-20-6].
-- **Data.** Order and contact data of about 7.2 million customers sits behind the Orders API and the customer data product, which already restricts contact fields by purpose [@asst-handbook-14-6].
+- **Data.** Order and contact data of about 7.2 million customers sits behind the Orders API and the customer data product [@asst-handbook-14-6]. The assistant needs only the orders of the person it talks to, so it gets no access to the customer data product.
 - **Money.** Goodwill vouchers are money; the policy sets the amounts.
 - **Cost.** Floods of expensive requests on sale days cost money per token [@asst-handbook-20-6].
 
@@ -61,7 +61,7 @@ Chosen option: **3, a constrained agent with delegated access**, because it is t
 2. **Four tools behind the tool gateway.** List orders, get order status, start a return and issue a goodwill voucher. There is no refund tool and no tool to change an address or a payment. The assistant's registry entry lists these four with their scopes and limits, and the gateway refuses anything else, so a fifth tool cannot appear without a registry change.
 3. **A policy engine on the tools that write.** The gateway asks it before every return and voucher. Amounts are limited to the published policy and to one voucher per delayed order, a return to once per order line, and the engine takes the delay from the Orders API, never from the model or a summary; the model proposes, the engine decides.
 4. **Customer confirmation of actions.** Before a return starts or a voucher is issued, the website shows a confirmation built from the tool's parameters, not from the model's text, and the tool runs only when the customer confirms.
-5. **Third-party text through a summarizer.** Case emails and order notes are summarized by a separate component without tools, and only its structured output, validated against a schema with allow-listed values, reaches the assistant.
+5. **Third-party text through a summarizer.** Case emails and order notes come with the two read tools, so the tool gateway fetches them from the Orders API with the same customer's token. It takes these free-text fields out of the result and passes them to the summarizer; the orchestrator never receives the raw text. The summarizer has no credentials and can ask for nothing itself. The text is summarized by a separate component without tools, and only its structured output, validated against a schema with allow-listed values, reaches the assistant.
 6. **Guardrails at the gateway.** Every model call, the summarizer's included, goes through the model gateway. Inputs are screened for injection and payment card numbers are masked before any model sees them; outputs are screened for personal data of other people and off-topic content.
 7. **A customer-facing index.** Retrieval uses an index built for customers from the policy set, not the contact centre's.
 8. **Limits.** Rate limits per customer and per session and a daily budget at the gateway, with bot signals from the edge.
@@ -73,7 +73,7 @@ The diagram shows where each limit is enforced.
 type: c4-container
 id: fig-assistant
 title: "The constrained customer assistant"
-alt: "The customer talks to the assistant orchestrator, which makes every model call through the model gateway; the gateway applies input and output guardrails, rate limits and a daily budget before reaching the model provider. The orchestrator retrieves from the customer policy index and calls four tools through the tool gateway with a token exchanged from the customer's session. The gateway asks the policy engine before a return or a voucher and calls the Orders API, which returns only that customer's orders, with a token exchanged for that API alone. Order notes and case emails from the Orders API pass through a summarizer without tools, which calls the model through the gateway and gives the orchestrator validated structured output only."
+alt: "The customer talks to the assistant orchestrator, which makes every model call through the model gateway; the gateway applies input and output guardrails, rate limits and a daily budget before reaching the model provider. The orchestrator retrieves from the customer policy index and calls four tools through the tool gateway with a token exchanged from the customer's session. The gateway asks the policy engine before a return or a voucher and calls the Orders API, which returns only that customer's orders, with a token exchanged for that API alone. The gateway passes order notes and case emails to a summarizer without tools or credentials, which calls the model through the gateway and gives the orchestrator validated structured output only."
 legend: auto
 orientation: landscape
 contrast: aa
@@ -97,7 +97,7 @@ relations:
   - {from: summarizer, to: assistant, label: "Validated summary", technology: "JSON"}
   - {from: assistant, to: tools, label: "Tool calls", technology: "Function calling"}
   - {from: tools, to: orders, label: "Customer's token", technology: "Token exchange"}
-  - {from: orders, to: summarizer, label: "Order notes", technology: "HTTPS"}
+  - {from: tools, to: summarizer, label: "Order notes, case emails", technology: "HTTPS"}
 ```
 
 ## Consequences {#sec-consequences}
@@ -105,7 +105,7 @@ relations:
 - Good, because the worst outcome of a successful injection is bounded by what the customer could do themselves, and vouchers by policy.
 - Good, because the summarizer keeps instructions hidden in order notes and emails away from a component that can act.
 - Good, because the evidence of every tool call makes voucher abuse and odd behaviour visible to monitoring.
-- Bad, because the design and testing take longer: estimated at about five months and about 450,000 euros, including red teaming and contact centre integration [@asst-handbook-20-6].
+- Bad, because the design and testing take longer: about five months and about 450,000 euros, including red teaming and contact centre integration [@asst-handbook-20-6]. The five months count from October 2025, when RFC 0001 was accepted and the design work began, to the launch planned for 2 March 2026 [@asst-assumptions].
 - Bad, because requests outside the four tools are handed to staff, which lowers the share of contacts resolved.
 - Bad, because the limits rest on the policy engine's rules and on the index holding only what customers may read; both are content that people change.
 

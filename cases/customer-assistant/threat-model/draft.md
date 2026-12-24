@@ -51,7 +51,7 @@ Version 1.2 had named that path. It rated T-07 as a medium residual, noted that 
 
 | Asset | Why it matters | Where it lives |
 | :--- | :--- | :--- |
-| Customers' orders and contact data | About 7.2 million customers; GDPR [@asst-handbook-14-6] | Orders API; customer data product |
+| Customers' orders and contact data | About 7.2 million customers; GDPR [@asst-handbook-14-6] | Orders API; the customer data product, which the assistant cannot reach |
 | Goodwill vouchers | Money, within a published policy | Voucher service behind the policy engine |
 | Discretionary goodwill codes | Money outside the policy engine: whoever has a code can redeem it | Staff tool; until June 2026 also a guide in the policy set |
 | Policy content | What the assistant tells customers is binding in practice | Policy set; customer index |
@@ -70,7 +70,7 @@ Version 1.2 had named that path. It rated T-07 as a medium residual, noted that 
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
-@fig-dfd shows the conversation path. The orchestrator holds the conversation, calls the tools and writes the logs; it reaches the model only through the gateway, which screens every prompt and answer and applies the limits, and so does the summarizer. Order notes and case emails reach the summarizer from the Orders API: customers, couriers and staff write them, so the model treats them as third-party text.
+@fig-dfd shows the conversation path. The orchestrator holds the conversation, calls the tools and writes the logs; it reaches the model only through the gateway, which screens every prompt and answer and applies the limits, and so does the summarizer. The tool gateway fetches order notes and case emails with the customer's token, like any other order data, and hands them to the summarizer instead of the orchestrator. Customers, couriers and staff write them, so the model treats them as third-party text.
 
 ```diagram
 type: dataflow
@@ -103,7 +103,7 @@ relations:
   - {from: tools, to: assistant, label: tool results}
   - {from: tools, to: orders, label: "token for one API"}
   - {from: orders, to: tools, label: "own orders, decisions"}
-  - {from: orders, to: summarizer, label: "order notes, case emails"}
+  - {from: tools, to: summarizer, label: "order notes, case emails"}
   - {from: assistant, to: logs, label: "conversation, sources, tool calls"}
 ```
 
@@ -137,7 +137,7 @@ relations:
 | :--- | :--- | :--- |
 | Customer to orchestrator | Messages | Signed-in session; rate-limited per customer and session; screened at the gateway before any model sees it |
 | Gateway to model provider | Prompts with context | No training on prompts; EU processing; only the customer's own data and the notes on their orders; card numbers masked |
-| Orders API to summarizer | Order notes, case emails | Text is data; the summarizer has no tools; its output is validated against a schema |
+| Tool gateway to summarizer | Order notes, case emails | Fetched with the customer's token, so only from the customer's own orders; the raw text never goes to the orchestrator; the summarizer has no tools or credentials; its output is validated against a schema |
 | Orchestrator to tool gateway | Tool calls | A token naming the customer and the assistant, with the gateway as audience; only the four tools of the registry entry |
 | Tool gateway to Orders API and policy engine | Authorized calls | A second token for that one API, same customer and assistant; decisions by the engine from the API's own data, not the model's |
 | Policy set to customer index | Documents | Only current documents labelled for customers and approved as such by a second person; no label, or a canary still in the text, no index |
@@ -199,7 +199,7 @@ Feasibility is rated against a model with no controls. Most leaves rest on ident
 | Four tools in the registry entry, no refund or address change | T-01, T-04 | Tool gateway |
 | Customer confirmation before a return or voucher | T-18 | Website, from the tool's parameters |
 | Policy engine on vouchers, with the API's delay status | T-02, T-04 | Voucher service |
-| Summarizer without tools, schema-validated output | T-02 | Separate component |
+| Summarizer without tools or credentials, schema-validated output | T-02 | Separate component; the tool gateway sends it the free-text fields |
 | Input and output guardrails, card masking | T-01, T-06, T-11, T-12 | Gateway |
 | Text-only answers, links to own domains | T-14 | Website |
 | Model pinned by version, evaluation before change | T-16 | Gateway |

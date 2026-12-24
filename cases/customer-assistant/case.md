@@ -24,10 +24,10 @@ the consolidated customer policy set, and tools that read the signed-in customer
 orders *(handbook 20.6)*. The contact centre's internal order assistant already runs
 on the same platform *(handbook 20.6)*.
 
-The customer data the assistant reads comes from the customer data product, about 7.2
-million customers, already protected with keyed pseudonyms, masked contact fields,
-purpose-based access and a consent-filtered re-identification interface *(handbook
-14.6)*. Erasure requests run through the central privacy request service, which every
+The assistant reads the signed-in customer's own orders. The profiles of all about 7.2
+million customers stay in the customer data product, already protected with keyed
+pseudonyms, masked contact fields, purpose-based access and a consent-filtered
+re-identification interface *(handbook 14.6)*. Erasure requests run through the central privacy request service, which every
 new application holding personal data must join *(handbook 16.6)*.
 
 ## 2. Business context and drivers
@@ -95,8 +95,8 @@ enterprise architecture cases cover.
 
 ## 9. Constraints
 
-- The assistant uses the Orders API and the customer data product; it does not get its
-  own copy *(handbook 14.6)*.
+- The assistant reads customer data only through the Orders API. It gets no copy of its own
+  *(handbook 14.6)* and no access to the customer data product *(assumed)*.
 - Refunds are not approved by the assistant *(assumed, as in the enterprise
   architecture cases)*.
 
