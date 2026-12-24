@@ -129,7 +129,7 @@ Kicker: What remains open
 # Stores can trade for hours, not yet for the whole recovery
 
 ## Store trading
-- Staff sign-ins stop after about 4 hours
+- Signed-in staff: 3 to 4 hours; no new sign-ins
 - Central recovery takes 22
 
 ## Live connections
@@ -143,7 +143,7 @@ Kicker: What remains open
 Source: [@vault-assumptions]
 
 Note:
-Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. When cached decisions expire, offline tills carry sales for about two hours more. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
+Since June, store staff sign in through the central decision point. The vault does not hold it, because its scope was set earlier. Staff already signed in keep working for three to four hours on cached decisions, the next shift cannot sign in, and offline tills carry sales for about two hours more. An attack before opening would leave only those two hours. It is the first exercise's lesson again: something in-scope services need was added and the vault did not follow. The fix is to add the decision point to the vault and to prepare a signed emergency policy for sales only.
 
 ---
 

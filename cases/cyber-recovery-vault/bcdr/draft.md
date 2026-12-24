@@ -29,7 +29,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-11-27"
       author: "Head of infrastructure"
-      changes: "Automatic key escrow after the first exercise; measured times and results per objective of the second; store trading after hour 4 recorded as not covered, with actions; services tested against a simulated counterpart marked partial"
+      changes: "Automatic key escrow after the first exercise; measured times and results per objective of the second; recovery objectives kept from version 1.0 and shown beside the measured times; store trading recorded as covered for three to four hours only, with actions; services tested against a simulated counterpart marked partial"
 ---
 
 # Scope and Context {#sec-scope_and_context}
@@ -42,11 +42,11 @@ The scenario is the one ordinary disaster recovery does not cover: the attacker 
 
 # Business Impact Analysis {#sec-business_impact_analysis}
 
-In this plan the maximum tolerable period of each central row is the board's severe-scenario objective of 24 hours for the minimum viable company, not the impact tolerance the operational resilience plan sets for ordinary disruptions; the two are kept apart, and degraded operations cover the gap [@vault-handbook-21-4]. Store trading keeps its two-hour impact tolerance and has two rows. For the first four hours it does not wait for central systems, because store cells sell offline for that long [@vault-handbook-21-1]. After that it does: @sec-store_trading explains why, and why the row has failed. Recovery time objectives are cumulative from the declaration and follow the recovery sequence, not each system's own restore time, because nothing can be restored before identity, PKI and secrets [@vault-handbook-21-2]. The recovery point column gives the copy frequency, the best case. The real recovery point is the last copy verified clean before the compromise, which forensics chooses and which may be days old, up to the 35 days the copies are locked; orders since that point are re-entered from the payment provider's records and payroll is re-run from the bank's last confirmation [@vault-handbook-21-2] [@vault-assumptions].
+In this plan the maximum tolerable period of each central row is the board's severe-scenario objective of 24 hours for the minimum viable company, not the impact tolerance the operational resilience plan sets for ordinary disruptions; the two are kept apart, and degraded operations cover the gap [@vault-handbook-21-4]. Store trading keeps its two-hour impact tolerance and has two rows. For the first three to four hours it does not wait for central systems. The handbook plans four hours of offline trading for a store cell [@vault-handbook-21-1]; the store access design guarantees at least about three to staff who were already signed in. After that trading does wait: @sec-store_trading explains why, and why the row has failed. Recovery time objectives were set in version 1.0, before either full exercise, and leave one to two hours at each step for what a real night adds. They are cumulative from the declaration and follow the recovery sequence, not each system's own restore time, because nothing can be restored before identity, PKI and secrets [@vault-handbook-21-2]. The recovery point column gives the copy frequency, the best case. The real recovery point is the last copy verified clean before the compromise, which forensics chooses and which may be days old, up to the 35 days the copies are locked; orders since that point are re-entered from the payment provider's records and payroll is re-run from the bank's last confirmation [@vault-handbook-21-2] [@vault-assumptions].
 
 <!-- bcdr-bia -->
 
-The per-row objectives are the case's own; the step times come from the second exercise [@vault-handbook-21-6] [@vault-assumptions]. **Partial** marks a service that worked in the clean room against a simulated counterpart: card payments and refunds ran in the payment provider's test environment, and a controller played the bank. A real recovery needs both to accept connections and certificates from a new environment, and no exercise has shown that yet.
+The per-row objectives are the case's own; the measured times are in @tbl-sequence [@vault-handbook-21-6] [@vault-assumptions]. **Partial** marks a service that worked in the clean room against a simulated counterpart: card payments and refunds ran in the payment provider's test environment, and a controller played the bank. A real recovery needs both to accept connections and certificates from a new environment, and no exercise has shown that yet.
 
 | Service | Impact tolerance (operational resilience plan) | Severe-scenario objective | Degraded operation in the gap |
 | :--- | :--- | :--- | :--- |
@@ -57,11 +57,11 @@ The per-row objectives are the case's own; the step times come from the second e
 
 : Impact tolerances and the severe-scenario objective {#tbl-tolerances}
 
-## Store trading after the fourth hour {#sec-store_trading}
+## Store trading when cached decisions expire {#sec-store_trading}
 
-In the first hours stores need no central system: terminals authorize with the payment provider directly, tills use the last price file, and staff who are signed in keep their session decisions in the site gateway's cache. Those decisions expire four hours after they were made. The central policy decision point then has to answer every staff sign-in, and in this scenario it is gone.
+In the first hours stores need no central system: terminals authorize with the payment provider directly, tills use the last price file, and staff who are signed in keep their session decisions in the site gateway's cache. Those decisions expire four hours after they were made and are renewed every hour while the decision point answers, so an entry can already be an hour old when the attack comes: staff have three to four hours. Nobody else can sign in to the store applications, because every new sign-in needs the central policy decision point, and in this scenario it is gone. When the shift changes, or if the attack comes before opening, there is no cached decision to use at all. What then remains is the tills' own offline mode, in which any rostered cashier can sell from the last price file for up to two hours.
 
-The decision point became a dependency of store trading during the store zero trust rollout, which ended in June 2026. The vault's scope was set before that and was not reviewed for it. The second exercise found the gap through a simple question from store managers, whether they could sell tomorrow as well as today, which nobody could answer with yes. Until the actions below are done, the plan covers store trading for about four hours, plus the two hours in which offline tills can carry sales, and the central systems need 22 [@vault-assumptions].
+The decision point became a dependency of store trading during the store zero trust rollout, which ended in June 2026. The vault's scope was set before that and was not reviewed for it. The second exercise found the gap through a simple question from store managers, whether they could sell tomorrow as well as today, which nobody could answer with yes. Until the actions below are done, the plan covers store trading for three to four hours plus two on offline tills, so five to six at best and two at worst, and the central systems need 22 [@vault-assumptions].
 
 | Action | Owner | Due |
 | :--- | :--- | :--- |
@@ -114,7 +114,7 @@ Central systems use one strategy, backup and restore into a clean room, because 
 - **Keys.** Escrowed copies of the keys needed to decrypt the copied data, in a dedicated HSM partition. Since the first exercise, every customer-managed key that protects in-scope data is escrowed automatically when it is created, and a daily check compares the keys used by copied data with the keys in escrow [@vault-handbook-21-6].
 - **Clean room.** A template deployed inside the vault organization in about two hours.
 
-Escrow only works if the key can leave the place where it was made, and a key generated inside the cloud provider's key service cannot. Keys for in-scope data are therefore generated in the retailer's own HSM and imported into the production key service. At creation the same key is wrapped under the public key of the vault's HSM partition, and the vault pulls the wrapped copy, so production still never writes into the vault. A preventive policy refuses in-scope storage whose key was not imported this way. The order database and the customer data product were moved to imported keys in September 2026. The monthly copies made before that were taken again under the new keys, because copies in compliance mode cannot be re-encrypted in place [@vault-assumptions].
+Escrow only works if the key can leave the place where it was made, and a key generated inside the cloud provider's key service cannot. Keys for in-scope data are therefore generated in the retailer's own HSM and imported into the production key service. At creation the same key is wrapped under the public key of the vault's HSM partition, and the vault pulls the wrapped copy, so production still never writes into the vault. A preventive policy refuses in-scope storage whose key was not imported this way. The order database and the customer data product were moved to imported keys in September 2026. Copies made before that stayed under keys the vault does not hold, and a copy in compliance mode cannot be re-encrypted in place. While the old keys still answered, a one-time job in the vault was therefore allowed to decrypt with them: it restored each monthly copy, encrypted it under the new key and wrote it as a new locked copy with its original date; the daily copies simply aged out after 35 days [@vault-assumptions].
 
 The diagram shows the vault and its one-way relation to production.
 
@@ -152,16 +152,16 @@ relations:
 
 **Sequence.** The recovery follows the order every runbook starts from, because every important service depends on workforce identity, PKI and the secrets manager [@vault-handbook-21-2]:
 
-| Step | Restores | Measured in exercise 2 | Hours since declaration |
-| :--- | :--- | :--- | :--- |
-| 1 | Clean room deployed (about 2 hours), recovery point chosen, then directory, identity provider and DNS | 6 hours | 6 hours |
-| 2 | PKI and secrets manager | 3 hours | 9 hours |
-| 3 | Logging, container platform, data stores from clean copies | 7 hours | 16 hours |
-| 4 | Order platform, payment integration, refunds, replenishment, price files, bank gateway and supplier payment | 6 hours | 22 hours |
+| Step | Restores | Duration in exercise 2 | Reached at | Objective |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Clean room deployed (about 2 hours), recovery point chosen, then directory, identity provider and DNS | 6 hours | Hour 6 | 8 hours |
+| 2 | PKI and secrets manager | 3 hours | Hour 9 | 11 hours |
+| 3 | Logging, container platform, data stores from clean copies | 7 hours | Hour 16 | 18 hours |
+| 4 | Order platform, payment integration, refunds, replenishment, price files, bank gateway and supplier payment | 6 hours | Hour 22; online ordering at hour 20 | 23 hours; online ordering 21 |
 
-: Recovery sequence {#tbl-sequence}
+: Recovery sequence, measured times and objectives, in hours since the declaration {#tbl-sequence}
 
-The step times are the second exercise's [@vault-handbook-21-6]. Online ordering took its first orders at hour 20, before the last applications of step 4 finished.
+The step times are the second exercise's [@vault-handbook-21-6]. Every step finished inside its objective, but the last one with only an hour to spare and two before the board's 24. A repeat of the first exercise's nine-hour stop would miss both.
 
 **Return to normal.** Production is rebuilt from the clean room outward, not the other way round: the restored systems become production, and the compromised estate is kept for forensics until the incident is closed.
 

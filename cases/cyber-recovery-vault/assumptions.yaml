@@ -25,7 +25,7 @@ assumptions:
     why: "The handbook gives three options, the vault's build and running cost, not an appraisal."
     status: proposed
   - id: recovery-objectives
-    value: "per-row maximum tolerable periods, recovery time and point objectives of the cyber recovery plan; 24 hours for supplier and staff payment; partial results where the counterpart was simulated; the impact tolerance table taken from the enterprise architecture resilience plan; re-entry rules for orders and payroll; the roles table; that the first exercise did not prove the objective; the declaration at 40 minutes and the evaluators' rating of O-1 to O-7"
+    value: "per-row maximum tolerable periods, recovery time objectives (8, 11, 18, 21 and 23 hours, set in July 2026) and recovery point objectives of the cyber recovery plan; 24 hours for supplier and staff payment; partial results where the counterpart was simulated; the impact tolerance table taken from the enterprise architecture resilience plan; re-entry rules for orders and payroll; the roles table; that the first exercise did not prove the objective; the declaration at 40 minutes and the evaluators' rating of O-1 to O-7"
     used_in: [bcdr, deck]
     why: "The handbook gives the 24-hour objective and the measured step times, not per-service objectives."
     status: proposed
@@ -35,12 +35,12 @@ assumptions:
     why: "The handbook gives the exercise's outcome, not its plan."
     status: proposed
   - id: key-origin
-    value: "keys for in-scope data are generated in the retailer's own HSM, imported into the production key service and pulled wrapped into the vault; the order database and the customer data product moved to such keys in September 2026, and the monthly copies were taken again"
+    value: "keys for in-scope data are generated in the retailer's own HSM, imported into the production key service and pulled wrapped into the vault; the order database and the customer data product moved to such keys in September 2026, and the older monthly copies were restored, re-encrypted and written as new locked copies while the old keys still answered"
     used_in: [bcdr, case]
     why: "The handbook says keys are escrowed when created. A key generated inside a cloud key service normally cannot be exported, so the case states how escrow is possible."
     status: proposed
   - id: store-trading-gap
-    value: "the second exercise's finding that store trading is covered for about four hours, plus two with offline tills, because the policy decision point was not in the vault; its actions, owners and dates; the emergency store policy; the four-hour outage tests of the store rollout, last accepted on 2026-04-24"
+    value: "the second exercise's finding that store trading is covered for three to four hours for staff already signed in, plus two with offline tills, because the policy decision point was not in the vault; its actions, owners and dates; the emergency store policy; the four-hour outage tests of the store rollout, last accepted on 2026-04-24"
     used_in: [bcdr, deck, case]
     why: "The handbook gives four hours of offline store trading and a 22-hour recovery in different chapters and does not say what stores do in between."
     status: proposed
