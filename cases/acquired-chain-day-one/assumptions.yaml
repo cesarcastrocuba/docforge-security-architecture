@@ -10,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the companies unnamed."
     status: proposed
   - id: control-statuses
-    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; the reason for including each control; exclusions of A.8.4 and A.8.28"
+    value: "Annex A applicability, implementation status, owners, evidence and CSF subcategories of the acquired estate, including the five-store visit sample, the 22 stores with uninterruptible power and the four not-implemented webshop controls; the reason for including each control; exclusions of A.8.4 and A.8.28; the work package and end date for each unfinished control, and the acceptance of the webshop partner's controls and of the seven without a package"
     used_in: [control-matrix]
     why: "The handbook gives the Day-1 controls and the gap counts, not a Statement of Applicability."
     status: proposed

@@ -85,7 +85,7 @@ At the end of the third tranche the acquired stores, staff and customers use the
 
 # Gap Analysis {#sec-gap_analysis}
 
-The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by building block, and the control matrix shows the Annex A controls behind them. Each of the 11 gaps belongs to exactly one work package below. Four Annex A controls outside the 18 standards had no package in version 1.0. The integration board assigned them in January 2025: masked test data (A.8.11, A.8.33) to SW-04 and classification and labelling (A.5.12, A.5.13) to SW-03 [@day1-assumptions].
+The gap assessment against the 18 critical standards found 11 gaps; three received bridging controls on Day 1 [@day1-handbook-2-6]. The gap analysis lists them by building block, and the control matrix shows the Annex A controls behind them. Each of the 11 gaps belongs to exactly one work package below. The control matrix also names Annex A controls outside the 18 standards. Most of them belong to one of these packages or stay with their owners as normal work, but four absent controls had no package in version 1.0. The integration board assigned them in January 2025: masked test data (A.8.11, A.8.33) to SW-04 and classification and labelling (A.5.12, A.5.13) to SW-03 [@day1-assumptions].
 
 # Transition Plateaus {#sec-transition_plateaus}
 
@@ -107,7 +107,7 @@ Months 15 to 24, February to October 2026. The webshop is retired once its custo
 
 Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 19, because 19 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; the plan records only start dependencies, so the T3 gate checks it. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
 
-SW-06 runs from December 2024 to June 2025. It does not wait for SW-02, because it brings its own network, and it starts in the first tranche because the assessment in July does not wait for the second, and it passes the T2 gate with the packages that need its result.
+SW-06 runs from December 2024 to June 2025. It can start before SW-02 is finished, because it brings its own network. It starts in the first tranche because the PCI DSS assessment in July 2025 will not wait for the second. It passes the T2 gate, together with the packages that need its result.
 
 | Package | Effort and cost | Basis |
 | :--- | :--- | :--- |

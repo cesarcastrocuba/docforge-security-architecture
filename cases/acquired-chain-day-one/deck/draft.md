@@ -81,11 +81,11 @@ Kicker: How a compromise could cross on Day 1
 type: attack-tree
 id: fig-deck-cross
 title: "A compromise crosses into the acquirer on Day 1"
-alt: "Attack tree. A compromise could cross into the acquirer through an exposed remote desktop service, closed before closing as a deal condition; through leaked credentials, reset on Day 1 with multi-factor authentication; from an unmonitored device, answered by endpoint detection everywhere on Day 1; by using access an attacker planted before closing, answered by detection before any connection; or by abusing the link between the estates, answered by a trust limited to three applications and nine filtered flows."
+alt: "Attack tree. A compromise could cross into the acquirer through an exposed remote desktop service, closed before closing as a deal condition; through leaked credentials, which the target resets before closing, with every privileged credential reset again on Day 1 and multi-factor authentication added; from an unmonitored device, answered by endpoint detection everywhere on Day 1; by using access an attacker planted before closing, answered by detection before any connection; or by abusing the link between the estates, answered by a trust limited to three applications and nine filtered flows."
 nodes:
   - {id: goal, label: A compromise crosses into the acquirer}
   - {id: rdp, label: Use an exposed remote desktop, parent: goal, feasibility: high, mitigations: [Closed before closing]}
-  - {id: creds, label: Sign in with leaked credentials, parent: goal, feasibility: high, mitigations: [Reset and MFA on Day 1]}
+  - {id: creds, label: Sign in with leaked credentials, parent: goal, feasibility: high, mitigations: ["Reset before closing; MFA on Day 1"]}
   - {id: device, label: Act from an unmonitored device, parent: goal, feasibility: medium, mitigations: [Detection from Day 1]}
   - {id: planted, label: Use access already planted, parent: goal, feasibility: medium, mitigations: [Detection before connection]}
   - {id: link, label: Abuse the link between estates, parent: goal, feasibility: medium, mitigations: [One-way trust; nine flows]}
@@ -94,7 +94,7 @@ nodes:
 Source: [@day1-handbook, Section 19.6]
 
 Note:
-Feasibility is rated as things stand today, before any of these controls exist. The connection zone is the last of the four answers to be put in place: no flow opens until detection runs on the acquired estate.
+Feasibility is rated as things stand today, before any of these controls exist. The nine leaked accounts are reset by the target before closing. On Day 1 we reset every privileged credential ourselves, because we cannot verify the target's work until then. Of the five answers, the connection zone comes last: no flow opens until detection runs on the acquired estate.
 
 ---
 
@@ -117,7 +117,7 @@ Kicker: Three moments
 Source: [@day1-handbook, Section 19.6]
 
 Note:
-The target closes the exposed services and resets the leaked credentials as a deal condition. The 30-day assessment uses what Day 1 gives us, detection and logs, rather than a questionnaire.
+The target closes the exposed services and resets the nine leaked credentials as a deal condition. The privileged resets of Day 1 are a second, wider step that we run ourselves. The 30-day assessment uses what Day 1 gives us, detection and logs, rather than a questionnaire.
 
 ---
 
