@@ -54,7 +54,7 @@ assumptions:
     used_in: [reference-arch, adr, migration-plan]
     why: "The handbook gives a 4-hour cache of decisions and posture and a decision per new session; the refresh, expiry behaviour and shared-device handover are this design's refinements."
     status: proposed
-    - id: tills
+  - id: tills
     value: "about 1,300 tills and self-checkouts in the 180 stores, inferred from about 1,600 payment terminals over 220 stores with one terminal per till; cashiers sign in with badge and PIN; the tills reach the store system only through the gateway; an offline mode of up to 2 hours for cashiers on a signed daily roster; self-checkouts identified by device certificate only"
     used_in: [case, reference-arch, adr, migration-plan, deck]
     why: "The handbook names tills that trade offline with cached staff credentials (Section 18.3) and a 2-hour tolerance (10.6), without a till count or their path through the gateway."
