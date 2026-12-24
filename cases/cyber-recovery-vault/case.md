@@ -143,7 +143,7 @@ played by a controller and card payments used the provider's test environment, s
 connections are not proven yet *(assumed)*.
 
 The same exercise found that stores could not trade through all of those hours. Since the
-[store zero trust rollout](../store-zero-trust/case.md) ended in June 2026, staff sign-ins
+store zero trust rollout ended in June 2026, staff sign-ins
 depend on a central decision point that the vault did not hold. Staff already signed in
 keep their access for three to four hours, the next shift cannot sign in, and offline
 tills add two hours of sales *(handbook 10.6; the finding is assumed)*. It is the first exercise's lesson a
