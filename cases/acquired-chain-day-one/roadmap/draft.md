@@ -37,14 +37,14 @@ Four drivers shape it:
 
 - **Trading continues.** Stores and the webshop trade without interruption; stores tolerate two hours offline at most, so store work runs overnight [@day1-handbook-6-6].
 - **The business works together from week one.** Email, collaboration and finance reporting cross both organizations from the first week [@day1-handbook-19-6].
-- **The acquirer must not inherit a compromise.** Detection on the acquired estate came before any connection, and every widening of the connection waits for checks.
+- **The acquirer must not inherit a compromise.** Detection came before each connection. In the first week a flow opened only when every server behind it reported to the acquirer's security operations centre, and acquired users reached the three acquirer applications only from devices with the agent. Coverage of the whole estate reached 99% within three weeks [@day1-handbook-19-6]; a device without the agent stayed outside the zone [@day1-assumptions]. Every widening of the connection waits for checks.
 - **Deadlines outside security.** The acquired customer platform's contract ends 14 months after closing [@day1-handbook-8-6], and the PCI DSS assessment at the end of July 2025 includes the acquired stores [@day1-handbook-11-6].
 
 <!-- standards -->
 
 # Baseline Architecture {#sec-baseline_architecture}
 
-The baseline is the acquired estate on 1 December 2024, 30 days after closing. On Day 1 it received endpoint detection on all endpoints and servers, new credentials for every administrator, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre [@day1-handbook-19-6]. The credentials of privileged service accounts followed as a second batch on Day 3 [@day1-assumptions]. @fig-zone shows how the two estates are joined.
+The baseline is the acquired estate on 1 December 2024, 30 days after closing. On Day 1 it received the rollout of endpoint detection to all endpoints and servers, new credentials for every administrator, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre [@day1-handbook-19-6]. The credentials of privileged service accounts followed as a second batch on Day 3 [@day1-assumptions]. @fig-zone shows how the two estates are joined.
 
 ```diagram
 type: c4-container
@@ -73,6 +73,8 @@ relations:
 
 The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the first credential resets and alerts on privileged sign-ins) [@day1-handbook-2-6].
 
+One gap has no bridge. The webshop stays public until January 2026 on a platform that its vendor no longer supports. Monthly external scans since December 2024 and a web application firewall by 31 January 2025, part of SW-02, reduce that risk and do not close it [@day1-assumptions].
+
 # Target Architecture {#sec-target_architecture}
 
 At the end of the third tranche the acquired stores, staff and customers use the acquirer's security architecture:
@@ -91,7 +93,7 @@ The gap assessment against the 18 critical standards found 11 gaps; three receiv
 
 ## T1 Stable Day 1 {#sec-plateau-t1}
 
-Months 0 to 6, November 2024 to April 2025. Packages are placed in the plateau whose gate they must pass; several start earlier. The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6]. The federated practice takes in the acquired security team, and the joint incident response plan replaces the retainer-only arrangement. **Gate:** no open critical detection on the acquired estate, every flow in the zone owned and reviewed, service accounts of the acquired directory inventoried.
+Months 0 to 6, November 2024 to April 2025. Packages are placed in the plateau whose gate they must pass; several start earlier. The acquired estate is monitored and contained: endpoint detection at 99%, internet exposure at none, nine flows through the connection zone [@day1-handbook-19-6]. The federated practice takes in the acquired security team, and the joint incident response plan replaces the retainer-only arrangement. **Gate:** SW-02 closed, no open critical detection on the acquired estate, every flow in the zone owned and reviewed, service accounts of the acquired directory inventoried, the acquirer policy set in force and the joint response plan exercised once.
 
 ## T2 Shared Commerce {#sec-plateau-t2}
 
@@ -99,7 +101,7 @@ Months 6 to 15, May 2025 to January 2026. Identity, privilege, customers and sto
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-Months 15 to 24, February to October 2026. The webshop is retired once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6], the acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
+Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6]. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
@@ -131,7 +133,8 @@ SW-03 and SW-05 are estate-wide programmes of which the acquired estate is one p
 | Store network work closes a store | Low | Medium | Overnight changes, store by store [@day1-handbook-11-6] |
 | Anyone who controls the acquired directory uses the trust | Medium | High | Trust limited to three applications with selective authentication and SID filtering; sign-ins through it monitored; standing privilege removed in T2 |
 | Temporary two-way trusts outlive their purpose | Medium until July 2025, now closed | High | Approved with an end date and conditions, see @tbl-trust-options; removed by the end of July 2025, month 9 [@day1-handbook-6-6] |
-| A remote access tool left by a supplier is used | Medium: one found in week one | High | Remove on detection; suppliers only on named accounts [@day1-handbook-19-6] |
+| A supplier's remote access is misused, or a tool it left behind | Medium: one tool found in week one | High | Remove on detection [@day1-handbook-19-6]; named accounts with per-session approval with SW-05, by the end of 2025; until then multi-factor authentication and monitoring of every supplier sign-in |
+| An attacker uses a flaw in the webshop that its vendor no longer patches | Medium until January 2026 | High: 1.4 million customer accounts | Monthly external scans; web application firewall by 31 January 2025; a critical weakness not closed within seven days goes to the chief information security officer and the commerce domain, who decide which function goes offline; no extension of the shop beyond January 2026 [@day1-assumptions] |
 
 : Dependencies and risks {#tbl-risks}
 
@@ -190,13 +193,13 @@ The first year closed on 1 November 2025 without a security incident that crosse
 | Package | Plan | State on 14 November 2025 |
 | :--- | :--- | :--- |
 | SW-01 | End of 2025 | Practice, awareness and the joint response plan in place; clauses signed as contracts renew |
-| SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6] |
+| SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6]. The web application firewall has stood in front of the webshop since 31 January 2025 |
 | SW-03 | Second quarter of 2026 | On course; both temporary trusts removed; directory still in use. Files are classified and labelled when their owner moves them; about half have moved (A.5.12, A.5.13) |
 | SW-04 | End of 2025 | On course to finish before the platform contract ends in December; no margin beyond that month. The webshop's tests have used masked copies since 28 March 2025, inside tranche 1, and the hosting partner confirmed in writing that the old copies are deleted (A.8.11, A.8.33) |
 | SW-05 | End of 2025 | In its last region |
 | SW-06 | End of June 2025 | Done in 40 stores. The segmentation test in August found an unmanaged signage player on a statically configured terminal port; 14 more static exceptions were removed by 26 September [@day1-handbook-11-6] |
 | SW-07 | End of 2025 | Restore tests under way |
-| SW-08 | Fourth quarter of 2026 | Started with the webshop's retirement plan |
+| SW-08 | Fourth quarter of 2026 | Started with the webshop's retirement plan; switch-off planned for the end of January 2026 |
 
 : Work packages after one year {#tbl-first-year}
 

@@ -79,7 +79,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.5.6 | Risk: sector warnings about retail ransomware reach only members | The acquired team takes part in no sector information sharing; it joins through the acquirer's membership in SW-01 |
 | A.5.7 | Risk: the retailer and its suppliers are targets of active ransomware groups | Detection rules of the acquirer cover the acquired estate; threat intelligence shared by the acquirer SOC |
 | A.5.8 | Risk: integration projects open new flows between the estates every month | Two integration projects started without a security review; integration projects now pass the design authority with the combined checklist |
-| A.5.9 | Risk: an unlisted device or data set cannot be protected or migrated | Endpoints and servers inventoried with an owner by endpoint detection, which meets the acquirer standard for devices; information assets and store devices that cannot run an agent are not yet listed |
+| A.5.9 | Risk: an unlisted device or data set cannot be protected or migrated | Endpoints and servers inventoried with an owner by endpoint detection, which meets the acquirer standard for devices; information assets are not yet listed, nor are the cameras, signage and network equipment outside the endpoint standard |
 | A.5.10 | Acquirer policy: store staff handle customer data and shared devices | An acceptable use statement exists for office staff only; store staff covered when they join the acquirer awareness programme |
 | A.5.11 | Risk: store devices hold access to stock and customer systems | Store leavers return devices to the store manager without a record; the acquirer leaver process applies when human resources records move |
 | A.5.12 | Law: personal data of 1.4 million customers must be identified to be protected | The acquired chain classifies no information; the acquirer scheme applies with the data migration of each tranche |
@@ -148,7 +148,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.8.5 | Risk: passwords alone protected remote access and email | Multi-factor authentication on remote access and email from Day 1; webshop customers still sign in against fast-hashed passwords and unverified emails |
 | A.8.6 | Risk: the first peak season started two weeks after closing | Capacity of acquired servers monitored by the hosting partner; no capacity planning for peak season |
 | A.8.7 | Risk: ransomware in stores is the group's largest modelled loss | Endpoint detection on 99% of devices since week three, above the 98% of the critical standard; each device that cannot run the agent is listed with a replacement date |
-| A.8.8 | Risk: 14 services were exposed to the internet before closing | Internet-exposed services closed before closing; internal scanning starts in tranche 1 |
+| A.8.8 | Risk: 14 services were exposed to the internet before closing | The 14 exposed services were closed before closing. The webshop has to stay public on a platform out of vendor support, which gets no more patches: it is scanned from outside every month and gets a web application firewall by 31 January 2025. Internal scanning starts in tranche 1 |
 | A.8.9 | Risk: stores configured one by one cannot be checked or recovered alike | Configuration baselines applied with the site template |
 | A.8.10 | Law: GDPR gives customers the right to erasure | Customer data deletion requests handled by hand in the webshop; automated in the merged customer platform |
 | A.8.11 | Law: GDPR limits the use of live customer data in tests | Webshop test environment uses copies of live customer data; masked copies required from tranche 1 |
@@ -178,7 +178,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 
 # Exclusions {#sec-exclusions}
 
-Two controls are excluded because the acquired estate holds no source code and develops no software; the webshop is developed and hosted by a partner, which A.8.30 covers. Both exclusions end if the webshop code is brought in house, which the integration does not plan, because the webshop is retired in the third tranche.
+Two controls are excluded because the acquired estate holds no source code and develops no software; the webshop is developed and hosted by a partner, which A.8.30 covers. Both exclusions end if the webshop code is brought in house, which the integration does not plan, because the webshop is switched off in January 2026.
 
 <!-- control-exclusions -->
 
@@ -202,7 +202,7 @@ Nineteen controls are planned: the control itself is absent today and a work pac
 - **Before the tranche 1 gate, with SW-02.** Blocking of removable media (A.7.10) and security requirements for the six integrations (A.8.26).
 - **Across the organization.** Supplier clauses and the ICT supply chain (A.5.20, A.5.21), awareness (A.6.3) and sector information sharing (A.5.6) with SW-01; continuity of the acquired applications (A.5.30) with SW-07.
 
-The four not-implemented controls concern information handling: the acquired chain classifies and labels no information (A.5.12, A.5.13), and the webshop's test environment uses live customer data (A.8.11, A.8.33). The webshop is retired once its customers have moved, about 14 months after closing [@day1-handbook-8-6], but 1.4 million customer accounts are too many to leave in a test environment that long; masked test data is required from tranche 1.
+The four not-implemented controls concern information handling: the acquired chain classifies and labels no information (A.5.12, A.5.13), and the webshop's test environment uses live customer data (A.8.11, A.8.33). The webshop's customers move before its platform contract ends, about 14 months after closing [@day1-handbook-8-6], and the shop is switched off in the month after, but 1.4 million customer accounts are too many to leave in a test environment that long; masked test data is required from tranche 1.
 
 # Gaps and Treatment {#sec-gaps_and_treatment}
 
@@ -216,12 +216,12 @@ Every one of the 82 unfinished controls is in one row of this table; the first c
 | A.8: 3, 12 | Broad access to file shares; no data leakage prevention | Shares move to the acquirer's platform with their owners; its leakage rules then apply | SW-03, Q2 2026 |
 | A.5: 3, 19; A.8: 2, 18, 19 | Standing privilege, local administrators and unmanaged supplier access | Tiering and just-in-time elevation; suppliers on named accounts [@day1-handbook-7-6] | SW-05, Q4 2025 |
 | A.5: 17, 33, 34; A.8: 5, 10 | Customer accounts with fast password hashes, unverified email and manual deletion | Wrapped hashes and merge after proof of control; the acquirer's consent, retention and deletion rules apply to the merged accounts [@day1-handbook-8-6] | SW-04, Q4 2025 |
-| A.5: 9, 14; A.7: 10; A.8: 8, 26, 32 | Day-1 baseline incomplete: information assets, supplier transfers, removable media, internal scanning, integration requirements, change process | Finished as the second half of the baseline, before the tranche 1 gate | SW-02, Q1 2025 |
-| A.5: 1, 2, 4, 5, 6, 7, 8, 10, 24, 27, 37; A.6: 3, 8; A.8: 27 | Policies, roles, procedures, reporting and response still partly the acquired chain's | Acquirer policy set, joint response plan, awareness programme and design authority replace them | SW-01; policy set and awareness at the tranche 1 gate, the rest Q4 2025 |
+| A.5: 9, 14; A.7: 10; A.8: 8, 26, 32 | Day-1 baseline incomplete: information assets and equipment outside the endpoint standard, supplier transfers, removable media, internal scanning, integration requirements, change process; webshop without vendor patches | Finished as the second half of the baseline, before the tranche 1 gate, with the web application firewall in front of the webshop by 31 January 2025. Cameras, signage and network equipment are listed store by store during the SW-06 visits. The missing patches stay as a risk, accepted with the webshop partner's row | SW-02, Q1 2025; store equipment June 2025 |
+| A.5: 1, 2, 4, 5, 6, 7, 8, 10, 24, 27, 37; A.6: 3, 8; A.8: 27 | Policies, roles, procedures, reporting and response still partly the acquired chain's | Acquirer policy set, joint response plan, awareness programme and design authority replace them | SW-01; policy set, awareness and the joint response plan with its first exercise at the tranche 1 gate, the rest Q4 2025 |
 | A.6: 1, 2, 4, 6 | Employment terms and the disciplinary process name no security duties; contractors screened late | Contract harmonization led by human resources, with the acquirer's clauses; privileged contractors re-screened first | SW-01, Q4 2025 |
 | A.5: 20, 21, 22; A.7: 13; A.8: 21 | Supplier contracts without security clauses, monitoring or visit records | Clauses at renewal; critical suppliers monitored now | SW-01, Q4 2025 |
 | A.5: 29, 30; A.8: 6, 13, 14 | Continuity and capacity of the acquired applications untested; webshop in one data centre | Restore and load tests in tranche 2. No second site is built for a webshop that is being retired | SW-07, Q4 2025 |
-| A.8: 25, 29, 30, 31 | The webshop partner's development, testing and environments follow its own rules | Not rebuilt. Yearly penetration test findings fixed, separate administrator accounts requested; the rest accepted until the webshop is retired | SW-08; retirement from January 2026 |
+| A.8: 25, 29, 30, 31 | The webshop partner's development, testing and environments follow its own rules, on a platform out of vendor support | Not rebuilt or upgraded. Monthly external scans, web application firewall from January 2025, yearly penetration test with its findings fixed in the partner's code and configuration, separate administrator accounts requested; the rest accepted until the webshop is retired | SW-08; switched off January 2026 |
 | A.5: 23, 31, 32, 35, 36; A.7: 9, 14 | Cloud settings, obligations, licences, internal audit, standards compliance, laptop tracking and disposal | No package: each control's owner in the matrix closes it as normal work and reports at the tranche gates | None; first report April 2025 |
 | A.8: 11, 33 | Live customer data in webshop tests | Masked test data from tranche 1 | Not yet assigned |
 | A.5: 12, 13 | No classification or labelling | The acquirer scheme with each data migration | Not yet assigned |
@@ -230,7 +230,7 @@ Every one of the 82 unfinished controls is in one row of this table; the first c
 
 The last two rows hold the four controls that are absent and have no work package yet. The integration security lead brings them to the next integration board with a proposal to add the test data to SW-04, which already owns the customer data, and classification to SW-03, which moves the files [@day1-assumptions].
 
-The chief information security officer accepts the remaining risk of two rows by approving this matrix. For the webshop partner, the acceptance ends when the webshop is retired, or earlier if a penetration test finds a critical weakness that the partner does not fix. For the seven controls without a package, it lasts until the tranche 1 gate, where a control that shows no progress is given a package.
+The chief information security officer accepts the remaining risk of two rows by approving this matrix. The webshop's row is the heavier one: for about 14 months a public shop with 1.4 million accounts runs on software that its vendor no longer patches, and until the end of January 2025 without a firewall of its own. The acceptance ends when the webshop is switched off. It ends earlier if a scan or a test finds a critical weakness that neither the partner nor the firewall closes within seven days; the chief information security officer and the commerce domain then decide which function goes offline [@day1-assumptions]. For the seven controls without a package, it lasts until the tranche 1 gate, where a control that shows no progress is given a package.
 
 # Approval {#sec-approval}
 

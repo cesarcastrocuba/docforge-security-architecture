@@ -39,6 +39,7 @@ in three tranches *(handbook 2.6)*.
 | Endpoints | Detection on about 61% of devices *(handbook 19.6)* |
 | Networks | Flat store networks; terminals share them with tills, PCs and cameras *(handbook 11.6)* |
 | Identity | One directory; customer passwords with a fast, outdated hash *(handbook 8.6)* |
+| Webshop | Run by a partner on a platform out of vendor support *(assumed, as in the enterprise architecture cases)* |
 | Security team | Three people, no architects *(handbook 2.6)* |
 
 ## 4. The problem
@@ -53,7 +54,7 @@ acquirer's architecture within the tranches?*
 | Objective | Measure | Target |
 | --- | --- | --- |
 | Visibility | Endpoint detection coverage of the acquired estate | 61% to 99% in three weeks *(handbook 19.6)* |
-| Exposure | Internet-exposed services | none before closing *(handbook 19.6)* |
+| Exposure | Services exposed to the internet that should not be | none before closing *(handbook 19.6)* |
 | Containment | Security incidents crossing between the estates in the first year | none *(handbook 19.6)* |
 | A plan | Gaps against the 18 critical standards with dates in the tranches | within 30 days *(handbook 2.6)* |
 
@@ -112,7 +113,10 @@ Dates, the names of the work packages and the control statuses are illustrative;
 
 The Day-1 programme costs about 1.3 million euros in its first six months, with a
 temporary team of eight *(handbook 19.6)*. The connection zone slows some
-integrations, which wait for their flow to be allowed.
+integrations, which wait for their flow to be allowed. The webshop runs until
+January 2026 on a platform that its vendor no longer patches, scanned every month and, from the
+end of January 2025, behind a web application firewall; replacing the platform for so short a
+time was rejected *(assumed)*.
 
 ## What happened
 

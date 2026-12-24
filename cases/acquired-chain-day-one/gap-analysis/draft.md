@@ -66,17 +66,21 @@ The target is the acquirer's own security architecture at the end of the third t
 | S-09 Customer email verified before an account change | Gap | D-01 |
 | S-10 Store networks on the standard site template | Gap, bridged | T-01 |
 | S-11 Card data encrypted from the terminal to the provider | Gap | D-03, T-03 |
-| S-12 Only supported software on internet-facing systems | Gap | A-05 |
+| S-12 Only supported software on internet-facing systems | Gap: the webshop's platform is out of vendor support; no bridge on Day 1 | A-05 |
 | S-13 No administrative service exposed to the internet | Met (before closing) | — |
 | S-14 Incident response plan for the whole organization, exercised | Gap | B-03 |
 | S-15 Security roles with an architect for each domain | Gap | B-02 |
 | S-16 Backups of business applications isolated from the directory | Met | — |
-| S-17 Internet-facing systems scanned, findings fixed within deadlines | Met (external scan) | — |
+| S-17 Internet-facing systems scanned, findings fixed within deadlines | Met (external scan; patches that no longer exist for the webshop count under S-12) | — |
 | S-18 Inventory of endpoints and servers with an owner | Met (from endpoint detection) | — |
 
 : Result of the 30-day assessment against the 18 critical standards {#tbl-standards}
 
 Eight standards were met and ten were not. The ten unmet standards break down into the 11 gaps of the building blocks below: S-04 and S-11 each need two blocks, while S-08 and S-09 share one [@day1-handbook-2-6]. Three gaps were bridged on Day 1 [@day1-handbook-2-6]: the separate directory (A-01) by a trust limited to three acquirer applications and the directory's logs in the acquirer's security operations centre, standing privilege (A-03) by the reset of privileged credentials in the first three days and alerts on privileged sign-ins, and the flat store networks (T-01) by endpoint detection and the connection zone, which keeps the stores out of the acquirer's networks. Six of the eight met standards were met only because of work done for closing: the exposed services the target closed as a deal condition (S-13), and what Day 1 installed, namely detection and the inventory it yields (S-01, S-18), log collection (S-02), the connection zone (S-03) and multi-factor authentication (S-05) [@day1-handbook-19-6]. Without the Day-1 programme the acquired chain would have met two of 18.
+
+## The gap without a bridge {#sec-webshop}
+
+The webshop (A-05) is the most exposed of the gaps that nothing bridges. It has to stay on the internet, it holds 1.4 million customer accounts, and its platform no longer receives security patches from its vendor. It will stay so until January 2026, when it is switched off after its customers have moved. Replacing the platform for that time was rejected, because the replacement would be ready only shortly before the retirement. Two interim measures reduce the risk [@day1-assumptions]: an external scan every month, which began in December 2024, and the acquirer's web application firewall in front of the shop by 31 January 2025, after the peak season, as part of SW-02. A firewall blocks known attacks and repairs nothing, so the gap stays open and the chief information security officer accepts the remaining risk in the control matrix.
 
 # Gap Matrices {#sec-gap_matrix}
 
