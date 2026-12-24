@@ -71,7 +71,9 @@ segment and the terminal management segment in all stores, and the controls and
 evidence for PCI DSS requirements 6.4.3, 11.6.1 and 10.4.
 
 Out of scope: the provider's own environment, customer sign-in, and the other
-checkout pages, which receive the same pattern afterwards.
+checkout pages, which receive the same pattern afterwards. The acquired Vantmoor webshop is
+also out of scope: it sends customers to its own provider's page and Vantmoor attests for it
+separately, as the merchant, until it is switched off in January 2026 *(assumed)*.
 
 ## 7. Stakeholders
 

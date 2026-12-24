@@ -45,7 +45,7 @@ Kicker: What due diligence found
 Source: [@day1-handbook, Section 19.6]
 
 Note:
-This is from the data room, interviews and the external assessment; we will know more only after closing, including how the store networks are built. One finding will outlast Day 1: the webshop, with 1.4 million customer accounts, runs on a platform out of vendor support and must keep trading until its customers have moved. We will report how we protect it with the 30-day assessment.
+This is from the data room, interviews and the external assessment; we will know more only after closing, including how the store networks are built. One finding will outlast Day 1: the webshop, with 1.4 million customer accounts, runs on a platform out of vendor support and must keep trading until its customers have moved. Customers pay on a payment provider's page, but the shop still has a PCI DSS duty that an unsupported platform cannot fully meet, so its card-acquiring bank has to agree to any interim solution. We will report how we protect it with the 30-day assessment.
 
 ---
 

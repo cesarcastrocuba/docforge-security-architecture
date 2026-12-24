@@ -90,7 +90,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.5.17 | Risk: leaked credentials for 9 accounts were found before closing | Administrators' credentials reset on Day 1 and those of privileged service accounts on Day 3; since the Day-3 price failure every reset is preceded by service account discovery; customer passwords are still stored with a fast outdated hash until the account merge |
 | A.5.18 | Risk: rights in the acquired directory were never reviewed | Rights in the acquired directory have never been reviewed; the first review runs in tranche 1 as the start of SW-03 |
 | A.5.19 | Risk: a former supplier left a remote access tool in the estate | Former supplier remote access tool removed; supplier inventory under review |
-| A.5.20 | Law: NIS2 requires security in the supply chain, which contracts must carry | Acquired supplier contracts lack security clauses; renewed at term |
+| A.5.20 | Law: NIS2 requires security in the supply chain, which contracts must carry | Acquired supplier contracts lack security clauses; added at renewal, except for the webshop partner, whose contract is amended by 31 January 2025 |
 | A.5.21 | Law: NIS2; the acquired applications depend on software suppliers nobody assessed | ICT supply chain controls follow the supplier review |
 | A.5.22 | Risk: the webshop and terminals run on suppliers' services | Critical suppliers monitored by the acquirer; others at contract renewal |
 | A.5.23 | Risk: acquired cloud services sit outside the acquirer's guardrails | Acquired cloud services run on the acquired chain's own settings and are now listed; the acquirer's guardrails apply after migration |
@@ -101,10 +101,10 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.5.28 | Law: evidence may be needed for claims against the seller and for authorities | Evidence from the acquired estate is collected by the retainer and the acquirer SOC under the joint runbook |
 | A.5.29 | Risk: stores must sell through an incident or a lost connection | Stores keep trading on offline tills; continuity plans of the acquired estate under review |
 | A.5.30 | Risk: nobody has tested whether the acquired applications can be restored | ICT continuity of acquired applications assessed in tranche 2 |
-| A.5.31 | Law and contract: PCI DSS, NIS2 and GDPR apply from closing | Acquired obligations listed in due diligence; PCI DSS applies to the acquired stores and NIS2 to the combined entity |
+| A.5.31 | Law and contract: PCI DSS, NIS2 and GDPR apply from closing | Acquired obligations listed in due diligence; NIS2 applies to the combined entity; PCI DSS applies to the acquired stores and to the webshop, whose unsupported platform cannot meet the patching requirement and has no compensating control accepted by the card-acquiring bank yet |
 | A.5.32 | Contract: software licences transfer with conditions | Software licences of the acquired applications checked in due diligence; store software licence counts not yet reconciled |
 | A.5.33 | Law: accounting, staff and sales records have legal retention periods | Retention of acquired customer and staff records follows the acquired schedules until the data migration |
-| A.5.34 | Law: GDPR applies to 1.4 million customer accounts and the staff records | The acquired chain handles consent and data requests by its own procedure; the merge rules apply when customer accounts move |
+| A.5.34 | Law: GDPR applies to 1.4 million customer accounts and the staff records | The acquired chain handles consent and data requests by its own procedure; the contract with the webshop partner, which processes the customer data, lacks the security, breach notice and deletion terms of GDPR Article 28; the merge rules apply when customer accounts move |
 | A.5.35 | Acquirer policy: the certified scope needs an independent review each year | The external pre-closing assessment is the only independent review; internal audit samples the acquired estate in its next annual plan |
 | A.5.36 | Acquirer policy: the 18 critical standards bind every estate of the group | Compliance measured in the gap assessment: 8 of the 18 critical standards met, 10 not |
 | A.5.37 | Risk: the acquired estate's knowledge sits with a few people who may leave | Store procedures are documented; server and directory procedures were written during the Day-1 runbook preparation |
@@ -147,7 +147,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.8.3 | Risk: file shares are open to broad groups | Broad group access to file shares in the acquired directory; narrowed when shares move to the acquirer platform |
 | A.8.5 | Risk: passwords alone protected remote access and email | Multi-factor authentication on remote access and email from Day 1; webshop customers still sign in against fast-hashed passwords and unverified emails |
 | A.8.6 | Risk: the first peak season started two weeks after closing | Capacity of acquired servers monitored by the hosting partner; no capacity planning for peak season |
-| A.8.7 | Risk: ransomware in stores is the group's largest modelled loss | Endpoint detection on 99% of devices since week three, above the 98% of the critical standard; each device that cannot run the agent is listed with a replacement date |
+| A.8.7 | Risk: ransomware in stores is the group's largest modelled loss | Endpoint detection on 99% of devices since week three, above the 98% of the critical standard; each device that cannot run the agent is listed with a replacement date, the partner's webshop servers among them |
 | A.8.8 | Risk: 14 services were exposed to the internet before closing | The 14 exposed services were closed before closing. The webshop has to stay public on a platform out of vendor support, which gets no more patches: it is scanned from outside every month and gets a web application firewall by 31 January 2025. Internal scanning starts in tranche 1 |
 | A.8.9 | Risk: stores configured one by one cannot be checked or recovered alike | Configuration baselines applied with the site template |
 | A.8.10 | Law: GDPR gives customers the right to erasure | Customer data deletion requests handled by hand in the webshop; automated in the merged customer platform |
@@ -155,7 +155,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.8.12 | Risk: customer and staff files leave unnoticed by email or share | None today; the leakage rules of the acquirer apply when shares and mailboxes move with the directory consolidation |
 | A.8.13 | Risk: ransomware recovery depends on backups | Backups exist; restore tests of acquired applications in tranche 2 |
 | A.8.14 | Risk: the webshop must trade until its customers have moved | The hosting partner runs the webshop on redundant servers in one data centre; there is no second site |
-| A.8.15 | Risk: an attack across two estates can only be followed in one log | Logs of the acquired estate flow to the acquirer SOC through a log collector |
+| A.8.15 | Risk: an attack across two estates can only be followed in one log | Logs of the acquired estate flow to the acquirer SOC through a log collector; the partner forwards the webshop's web, application and administrator logs to it |
 | A.8.16 | Risk: a compromise that predates closing has to be found | Acquired estate monitored by the acquirer SOC from Day 1 |
 | A.8.17 | Risk: events of both estates must line up in time | All acquired servers and PCs synchronise time from the directory; checked by the log collector |
 | A.8.18 | Risk: administrative tools on store PCs help an intruder | Administrative tools installed on store PCs; removed with local administrator rights |
@@ -165,7 +165,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 | A.8.22 | Contract: PCI DSS scope includes every device beside a terminal | Flat store networks rebuilt on the site template |
 | A.8.23 | Risk: store PCs browse the internet | Web filtering on head office only; store PCs browse without filtering until the site template |
 | A.8.24 | Contract: PCI DSS; card data crosses the store network | Terminals in the acquired stores do not use point-to-point encryption; replaced with validated P2PE terminals with the site template |
-| A.8.25 | Risk: the partner changes a webshop that takes payments | The webshop partner has its own development process, which nobody at the retailer has reviewed |
+| A.8.25 | Risk: the partner changes the webshop that sends customers to the payment page | The webshop partner has its own development process, which nobody at the retailer has reviewed |
 | A.8.26 | Risk: six application integrations cross the connection zone | The six application integrations were approved as flows without security requirements for the applications; the requirements are written by the end of SW-02 |
 | A.8.27 | Risk: acquired designs were never reviewed for security | Acquired designs were never reviewed; new designs go to the design authority; existing ones are retired with the tranches |
 | A.8.29 | Risk: the webshop faces the internet | The webshop partner runs a yearly penetration test; findings shared after closing |
@@ -178,7 +178,7 @@ ISO/IEC 27001 asks for the reason behind every control in the Statement of Appli
 
 # Exclusions {#sec-exclusions}
 
-Two controls are excluded because the acquired estate holds no source code and develops no software; the webshop is developed and hosted by a partner, which A.8.30 covers. Both exclusions end if the webshop code is brought in house, which the integration does not plan, because the webshop is switched off in January 2026.
+Two controls are excluded because the acquired estate holds no source code and develops no software; the webshop is developed and hosted by a partner, which A.8.30 covers. The assessment checked the two places where code was likely. The six application integrations are standard connectors that the application suppliers maintain, and the nightly price and promotion job is a function of the till supplier's software, which the acquired staff schedule and do not program [@day1-assumptions]. Changes to either go through change management (A.8.32). Both exclusions end if the webshop code is brought in house, which the integration does not plan, because the webshop is switched off in January 2026.
 
 <!-- control-exclusions -->
 
@@ -219,10 +219,10 @@ Every one of the 82 unfinished controls is in one row of this table; the first c
 | A.5: 9, 14; A.7: 10; A.8: 8, 26, 32 | Day-1 baseline incomplete: information assets and equipment outside the endpoint standard, supplier transfers, removable media, internal scanning, integration requirements, change process; webshop without vendor patches | Finished as the second half of the baseline, before the tranche 1 gate, with the web application firewall in front of the webshop by 31 January 2025. Cameras, signage and network equipment are listed store by store during the SW-06 visits. The missing patches stay as a risk, accepted with the webshop partner's row | SW-02, Q1 2025; store equipment June 2025 |
 | A.5: 1, 2, 4, 5, 6, 7, 8, 10, 24, 27, 37; A.6: 3, 8; A.8: 27 | Policies, roles, procedures, reporting and response still partly the acquired chain's | Acquirer policy set, joint response plan, awareness programme and design authority replace them | SW-01; policy set, awareness and the joint response plan with its first exercise at the tranche 1 gate, the rest Q4 2025 |
 | A.6: 1, 2, 4, 6 | Employment terms and the disciplinary process name no security duties; contractors screened late | Contract harmonization led by human resources, with the acquirer's clauses; privileged contractors re-screened first | SW-01, Q4 2025 |
-| A.5: 20, 21, 22; A.7: 13; A.8: 21 | Supplier contracts without security clauses, monitoring or visit records | Clauses at renewal; critical suppliers monitored now | SW-01, Q4 2025 |
+| A.5: 20, 21, 22; A.7: 13; A.8: 21 | Supplier contracts without security clauses, monitoring or visit records | Clauses at renewal; the webshop partner's contract amended by 31 January 2025; critical suppliers monitored now | SW-01, Q4 2025 |
 | A.5: 29, 30; A.8: 6, 13, 14 | Continuity and capacity of the acquired applications untested; webshop in one data centre | Restore and load tests in tranche 2. No second site is built for a webshop that is being retired | SW-07, Q4 2025 |
-| A.8: 25, 29, 30, 31 | The webshop partner's development, testing and environments follow its own rules, on a platform out of vendor support | Not rebuilt or upgraded. Monthly external scans, web application firewall from January 2025, yearly penetration test with its findings fixed in the partner's code and configuration, separate administrator accounts requested; the rest accepted until the webshop is retired | SW-08; switched off January 2026 |
-| A.5: 23, 31, 32, 35, 36; A.7: 9, 14 | Cloud settings, obligations, licences, internal audit, standards compliance, laptop tracking and disposal | No package: each control's owner in the matrix closes it as normal work and reports at the tranche gates | None; first report April 2025 |
+| A.8: 25, 29, 30, 31 | The webshop partner's development, testing and environments follow its own rules, on a platform out of vendor support | Not rebuilt or upgraded. Monthly external scans, web application firewall from January 2025, yearly penetration test with its findings fixed in the partner's code and configuration, separate administrator accounts requested; the rest accepted until the webshop is retired, except the PCI DSS duty of @sec-webshop-pci | SW-08; switched off January 2026 |
+| A.5: 23, 31, 32, 35, 36; A.7: 9, 14 | Cloud settings, obligations, licences, internal audit, standards compliance, laptop tracking and disposal | No package: each control's owner in the matrix closes it as normal work and reports at the tranche gates | None; first report April 2025, but the webshop's part of A.5.31 by 31 January 2025 (@sec-webshop-pci) |
 | A.8: 11, 33 | Live customer data in webshop tests | Masked test data from tranche 1 | Not yet assigned |
 | A.5: 12, 13 | No classification or labelling | The acquirer scheme with each data migration | Not yet assigned |
 
@@ -230,7 +230,24 @@ Every one of the 82 unfinished controls is in one row of this table; the first c
 
 The last two rows hold the four controls that are absent and have no work package yet. The integration security lead brings them to the next integration board with a proposal to add the test data to SW-04, which already owns the customer data, and classification to SW-03, which moves the files [@day1-assumptions].
 
-The chief information security officer accepts the remaining risk of two rows by approving this matrix. The webshop's row is the heavier one: for about 14 months a public shop with 1.4 million accounts runs on software that its vendor no longer patches, and until the end of January 2025 without a firewall of its own. The acceptance ends when the webshop is switched off. It ends earlier if a scan or a test finds a critical weakness that neither the partner nor the firewall closes within seven days; the chief information security officer and the commerce domain then decide which function goes offline [@day1-assumptions]. For the seven controls without a package, it lasts until the tranche 1 gate, where a control that shows no progress is given a package.
+The chief information security officer accepts the remaining risk of two rows by approving this matrix. The webshop's row is the heavier one: for about 14 months a public shop with 1.4 million accounts runs on software that its vendor no longer patches, and until the end of January 2025 without a firewall of its own. The acceptance ends when the webshop is switched off. It ends earlier if a scan or a test finds a critical weakness that neither the partner nor the firewall closes within seven days; the chief information security officer and the commerce domain then decide which function goes offline [@day1-assumptions]. This acceptance covers the retailer's own risk. It does not replace the agreement of the card-acquiring bank, which the next section describes. For the seven controls without a package, it lasts until the tranche 1 gate, where a control that shows no progress is given a package.
+
+## The webshop's duty under PCI DSS {#sec-webshop-pci}
+
+The webshop holds no card data, and it still has a duty under PCI DSS. A server that sends customers to a payment provider's page must itself be protected, patches included, because whoever changes the redirect can send customers to a false page [@day1-pci-redirect]. A platform without vendor support cannot meet the patching requirement (6.3.3). A compensating control can answer it for a limited time, with a plan to leave the platform, and an external scan may report the platform as failed until that control is assessed [@day1-pci-unsupported]. The facts and dates below are the case's own [@day1-assumptions].
+
+| Question | Answer on 6 December 2024 |
+| :--- | :--- |
+| Who takes the card data? | Vantmoor's payment provider, on its own page. The checkout redirects the customer there and receives only a payment reference and a token |
+| Who attests? | Vantmoor, as the merchant. The payments lead prepares self-assessment questionnaire A (SAQ A) and an executive officer of Vantmoor signs the attestation for the card-acquiring bank. The provider's attestation covers the provider's page only |
+| What about the hosting partner? | It has no attestation of its own, so its hosting is assessed as part of Vantmoor's. The contract amendment records which requirements each party meets (12.8) and adds the data protection terms of A.5.34 |
+| What cannot be met? | Requirement 6.3.3 on the redirecting server: no patches exist |
+| What compensates? | Web application firewall rules for each published weakness of the platform, a weekly review of new weaknesses and exploits, the webshop's logs monitored by the security operations centre, and a daily check that the checkout still leads to the provider's address. One monthly scan in each quarter is run by an approved scanning vendor (11.3.2) |
+| Who decides whether that is enough? | The card-acquiring bank, told in December 2024. It receives the compensating control worksheet with the SAQ A by 31 January 2025, when the firewall is in place |
+
+: The webshop's card payments under PCI DSS {#tbl-webshop-pci}
+
+Until the bank agrees in writing, requirement 6.3.3 is reported as not in place. If the bank refuses, the chief information security officer and the commerce domain agree with it which payment methods the shop may keep. The stores and the acquirer's own payment page are assessed separately, at the end of July 2025 [@day1-handbook-11-6].
 
 # Approval {#sec-approval}
 

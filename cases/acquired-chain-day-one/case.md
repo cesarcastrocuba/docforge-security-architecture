@@ -39,7 +39,7 @@ in three tranches *(handbook 2.6)*.
 | Endpoints | Detection on about 61% of devices *(handbook 19.6)* |
 | Networks | Flat store networks; terminals share them with tills, PCs and cameras *(handbook 11.6)* |
 | Identity | One directory; customer passwords with a fast, outdated hash *(handbook 8.6)* |
-| Webshop | Run by a partner on a platform out of vendor support *(assumed, as in the enterprise architecture cases)* |
+| Webshop | Run by a partner on a platform out of vendor support *(assumed, as in the enterprise architecture cases)*; customers pay on the page of Vantmoor's own payment provider *(assumed)* |
 | Security team | Three people, no architects *(handbook 2.6)* |
 
 ## 4. The problem
@@ -73,6 +73,7 @@ cases cover.
 | Integration programme director | Tranche dates; email, collaboration and reporting from week one |
 | Vantmoor security team | Day-1 runbook under the clean-team rules; their roles after closing |
 | Security operations | Monitoring the acquired estate from Day 1 |
+| Card-acquiring bank | PCI DSS attestation of the webshop, which Vantmoor signs as the merchant |
 | Store operations | No store closes for security work |
 
 ## 8. Requirements
@@ -116,7 +117,9 @@ temporary team of eight *(handbook 19.6)*. The connection zone slows some
 integrations, which wait for their flow to be allowed. The webshop runs until
 January 2026 on a platform that its vendor no longer patches, scanned every month and, from the
 end of January 2025, behind a web application firewall; replacing the platform for so short a
-time was rejected *(assumed)*.
+time was rejected *(assumed)*. The shop takes no card data, but PCI DSS asks for patches on the server
+that sends customers to the payment page, so the card-acquiring bank had to accept a compensating
+control *(assumed)*.
 
 ## What happened
 
@@ -125,7 +128,9 @@ incident crossed between the estates in the first year; detection found a dorman
 remote access tool left by a former supplier *(handbook 19.6)*. On the third day, the
 second batch of credential resets broke the service account that sent nightly prices to the 40
 stores, which opened with the previous day's prices *(handbook 19.6)*. All 40 stores were on the
-site template by the end of June 2025 *(date assumed)*, before the PCI DSS assessment. To
+site template by the end of June 2025 *(date assumed)*, before the PCI DSS assessment. The
+card-acquiring bank accepted the compensating control for the webshop on 21 February 2025, until
+the end of January 2026 *(assumed)*. To
 ease the first application moves the integration used two two-way directory trusts, which
 it had refused for closing day; they were removed by month 9, and the acquired directory
 was switched off in month 19 *(handbook 6.6)*. The roadmap was reviewed after one year

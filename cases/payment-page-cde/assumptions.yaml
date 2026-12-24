@@ -54,3 +54,8 @@ assumptions:
     used_in: [threat-model, security-requirements]
     why: "The handbook says scripts are pinned where the provider allows it, without naming them."
     status: proposed
+  - id: acquired-webshop
+    value: "the acquired Vantmoor webshop is outside this PCI DSS assessment: it redirects to its own provider's page and Vantmoor attests for it separately to its card-acquiring bank until January 2026, as in the acquired chain case"
+    used_in: [case, arch-review]
+    why: "The handbook's assessment covers the retailer's payment page and the acquired stores and does not mention the acquired webshop."
+    status: proposed

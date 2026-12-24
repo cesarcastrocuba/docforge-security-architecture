@@ -68,7 +68,7 @@ The panel used the review checklists as its questions: is the regulated environm
 
 : Evidence the panel read {#tbl-evidence}
 
-Not reviewed: the provider's environment and the validation of its P2PE solution, which the provider evidences.
+Not reviewed: the provider's environment and the validation of its P2PE solution, which the provider evidences. The acquired chain's webshop is not part of this assessment either: Vantmoor attests for it separately to its own card-acquiring bank until the shop is switched off in January 2026 [@pay-assumptions].
 
 # Business Drivers {#sec-business_drivers}
 

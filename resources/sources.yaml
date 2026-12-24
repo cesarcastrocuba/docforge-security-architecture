@@ -131,6 +131,16 @@ sources:
     url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/acquired-chain-day-one/assumptions.yaml"
     publisher: "DocForge security architecture examples"
     date: "2026-12-16"
+  - id: day1-pci-redirect
+    title: "FAQ 1439: How do PCI DSS Requirements 2, 6 and 8 apply to SAQ A merchants?"
+    publisher: "PCI Security Standards Council"
+    date: "2019-05"
+    url: "https://www.pcisecuritystandards.org/faqs/1439/"
+  - id: day1-pci-unsupported
+    title: "FAQ 1130: Are operating systems that are no longer supported by the vendor non-compliant with the PCI DSS?"
+    publisher: "PCI Security Standards Council"
+    date: "2013-06"
+    url: "https://www.pcisecuritystandards.org/faqs/1130/"
   - id: cloud-handbook
     title: "Security Architecture Handbook, release v1.0.0"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

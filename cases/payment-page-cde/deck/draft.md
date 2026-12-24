@@ -86,7 +86,7 @@ Kicker: Three ways to protect the payment page
 Source: [@pay-handbook, Section 17.6]
 
 Note:
-Monitoring alone would meet the letter of requirement 11.6.1 but leave every script that could skim a card on the page. Redirecting moves the risk to the provider but takes the checkout out of our hands in the peak season.
+Monitoring alone would meet the letter of requirement 11.6.1 but leave every script that could skim a card on the page. Redirecting moves card entry to the provider, leaves us responsible for the page that redirects, and takes the checkout out of our hands in the peak season.
 
 ---
 

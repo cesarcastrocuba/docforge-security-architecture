@@ -49,3 +49,18 @@ assumptions:
     used_in: [deck, roadmap]
     why: "The handbook gives flows from the first week and 99% coverage within three weeks, not the rule that joins the two."
     status: proposed
+  - id: webshop-card-payments
+    value: "customers of the acquired webshop pay on the page of Vantmoor's own payment provider; Vantmoor attests as the merchant with SAQ A to its card-acquiring bank, told in December 2024; the hosting partner has no attestation of its own; the compensating control for requirement 6.3.3 (firewall rules per published weakness, weekly review, monitored logs, daily check of the redirect), its worksheet by 31 January 2025, and the bank's written agreement on 21 February 2025 until 31 January 2026"
+    used_in: [case, deck, gap-analysis, control-matrix, roadmap]
+    why: "The handbook puts the acquired stores in the PCI DSS assessment and does not say how the acquired webshop takes payments."
+    status: proposed
+  - id: webshop-partner-terms
+    value: "the partner processes the customer data under a contract without the terms of GDPR Article 28, amended by 31 January 2025, with deletion of the data when the shop is switched off; its servers run no endpoint agent, stay outside the connection zone and have forwarded their logs to the log collector since Day 1"
+    used_in: [gap-analysis, control-matrix, roadmap]
+    why: "The handbook gives logs and detection for the acquired estate as a whole, not for the partner's servers or its contract."
+    status: proposed
+  - id: integration-code
+    value: "the application suppliers maintain the six integrations as standard connectors, and the nightly price and promotion job is a function of the till supplier's software"
+    used_in: [control-matrix]
+    why: "The handbook names the integrations and the price job, not who maintains their code."
+    status: proposed

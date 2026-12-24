@@ -73,7 +73,7 @@ relations:
 
 The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the first credential resets and alerts on privileged sign-ins) [@day1-handbook-2-6].
 
-One gap has no bridge. The webshop stays public until January 2026 on a platform that its vendor no longer supports. Monthly external scans since December 2024 and a web application firewall by 31 January 2025, part of SW-02, reduce that risk and do not close it [@day1-assumptions].
+One gap has no bridge. The webshop stays public until January 2026 on a platform that its vendor no longer supports. Monthly external scans since December 2024 and a web application firewall by 31 January 2025, part of SW-02, reduce that risk and do not close it [@day1-assumptions]. The shop sends customers to its payment provider's page to pay, which leaves Vantmoor, as the merchant, with a PCI DSS duty for the redirecting server: the card-acquiring bank has to accept a compensating control for the missing patches [@day1-pci-redirect].
 
 # Target Architecture {#sec-target_architecture}
 
@@ -101,7 +101,7 @@ Months 6 to 15, May 2025 to January 2026. Identity, privilege, customers and sto
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6]. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
+Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6]. The hosting partner then deletes the customer data it holds, backups included, and confirms it in writing. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
@@ -135,6 +135,7 @@ SW-03 and SW-05 are estate-wide programmes of which the acquired estate is one p
 | Temporary two-way trusts outlive their purpose | Medium until July 2025, now closed | High | Approved with an end date and conditions, see @tbl-trust-options; removed by the end of July 2025, month 9 [@day1-handbook-6-6] |
 | A supplier's remote access is misused, or a tool it left behind | Medium: one tool found in week one | High | Remove on detection [@day1-handbook-19-6]; named accounts with per-session approval with SW-05, by the end of 2025; until then multi-factor authentication and monitoring of every supplier sign-in |
 | An attacker uses a flaw in the webshop that its vendor no longer patches | Medium until January 2026 | High: 1.4 million customer accounts | Monthly external scans; web application firewall by 31 January 2025; a critical weakness not closed within seven days goes to the chief information security officer and the commerce domain, who decide which function goes offline; no extension of the shop beyond January 2026 [@day1-assumptions] |
+| The card-acquiring bank refuses or withdraws the compensating control for the webshop | Low since its agreement of 21 February 2025 | High: the shop could lose card payments | Worksheet and self-assessment sent by 31 January 2025; quarterly scan results sent to the bank; with a refusal, the chief information security officer and the commerce domain agree with the bank which payment methods stay [@day1-assumptions] |
 
 : Dependencies and risks {#tbl-risks}
 
@@ -193,7 +194,7 @@ The first year closed on 1 November 2025 without a security incident that crosse
 | Package | Plan | State on 14 November 2025 |
 | :--- | :--- | :--- |
 | SW-01 | End of 2025 | Practice, awareness and the joint response plan in place; clauses signed as contracts renew |
-| SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6]. The web application firewall has stood in front of the webshop since 31 January 2025 |
+| SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6]. The web application firewall has stood in front of the webshop since 31 January 2025. On 21 February 2025 the card-acquiring bank accepted the compensating control for the webshop's missing patches in writing, until 31 January 2026; the partner's contract had been amended by the end of January [@day1-assumptions] |
 | SW-03 | Second quarter of 2026 | On course; both temporary trusts removed; directory still in use. Files are classified and labelled when their owner moves them; about half have moved (A.5.12, A.5.13) |
 | SW-04 | End of 2025 | On course to finish before the platform contract ends in December; no margin beyond that month. The webshop's tests have used masked copies since 28 March 2025, inside tranche 1, and the hosting partner confirmed in writing that the old copies are deleted (A.8.11, A.8.33) |
 | SW-05 | End of 2025 | In its last region |
