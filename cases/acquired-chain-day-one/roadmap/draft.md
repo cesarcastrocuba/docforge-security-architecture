@@ -71,7 +71,7 @@ relations:
   - {from: zone, to: apps, label: "Allowed flows", technology: "HTTPS, SMTP"}
 ```
 
-The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the first credential resets and alerts on privileged sign-ins) [@day1-handbook-2-6].
+The connection zone keeps the estates apart: only the nine business flows, the one-way trust with its three applications, and the log and detection channel cross, and each has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the first credential resets and alerts on privileged sign-ins) [@day1-handbook-2-6].
 
 One gap has no bridge. The webshop stays public until January 2026 on a platform that its vendor no longer supports. Monthly external scans since December 2024 and a web application firewall by 31 January 2025, part of SW-02, reduce that risk and do not close it [@day1-assumptions]. The shop sends customers to its payment provider's page to pay, which leaves Vantmoor, as the merchant, with a PCI DSS duty for the redirecting server: the card-acquiring bank has to accept a compensating control for the missing patches [@day1-pci-redirect].
 
@@ -101,13 +101,13 @@ Months 6 to 15, May 2025 to January 2026. Identity, privilege, customers and sto
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved and the acquired platform's contract has ended at month 14 [@day1-handbook-8-6]. The hosting partner then deletes the customer data it holds, backups included, and confirms it in writing. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
+Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved. The acquired platform's contract ends at month 14 [@day1-handbook-8-6] and is extended by one month, to 31 January 2026, for the switch-off [@day1-assumptions]. The hosting partner then deletes the customer data it holds, backups included, and confirms it in writing. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
 <!-- roadmap-plan -->
 
-Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 19, because 19 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; the plan records only start dependencies, so the T3 gate checks it. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
+Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 19, because 19 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; in the plan, a dependency means that a package may start once the other has started, so the T3 gate checks the end. In the same way, only the switch-off in SW-08 waits for the end of SW-04. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
 
 SW-06 runs from December 2024 to June 2025. It can start before SW-02 is finished, because it brings its own network. It starts in the first tranche because the PCI DSS assessment in July 2025 will not wait for the second. It passes the T2 gate, together with the packages that need its result.
 
@@ -155,7 +155,7 @@ The new risk is not only the obvious one. The direction that lets acquired users
 
 - selective authentication, SID filtering and no ticket delegation across either trust;
 - sign-in only for named groups of the moving applications, and never for privileged accounts of either estate;
-- each trust as its own named flow in the connection zone, logged in the security operations centre, which raised the flows from nine to eleven;
+- each trust as its own named flow in the connection zone, logged in the security operations centre, two more than the nine business flows and the Day-1 trust;
 - an end date of 31 July 2025, after which the zone drops the flows whether or not the moves have finished.
 
 Both trusts were removed by that date. One application had not finished its move and went to the cloud identity provider two weeks later, with its users signing in to the old copy in the meantime.

@@ -35,12 +35,12 @@ assumptions:
     why: "The handbook gives durations and the one-way trust, not dates or the trust's configuration."
     status: proposed
   - id: temporary-trusts
-    value: "the request and approval of the two two-way trusts in January 2025, the options compared, the conditions (selective authentication, SID filtering, no ticket delegation, named groups, no privileged accounts, two extra flows in the zone), the end date of 2025-07-31 and the one application that moved two weeks later"
+    value: "the request and approval of the two two-way trusts in January 2025, the options compared, the conditions (selective authentication, SID filtering, no ticket delegation, named groups, no privileged accounts, each trust as its own named flow in the zone), the end date of 2025-07-31 and the one application that moved two weeks later"
     used_in: [roadmap]
     why: "The handbook says that two two-way trusts eased the first tranche and were gone by month 9, without the decision behind them."
     status: proposed
   - id: webshop-support
-    value: "the acquired webshop's platform is out of vendor support, known since due diligence, as in the enterprise architecture acquisition case; monthly external scans from December 2024; the acquirer's web application firewall in front of the webshop by 31 January 2025 as part of SW-02; the seven days for a critical weakness; the switch-off at the end of January 2026"
+    value: "the acquired webshop's platform is out of vendor support, known since due diligence, as in the enterprise architecture acquisition case; monthly external scans from December 2024; the acquirer's web application firewall in front of the webshop by 31 January 2025 as part of SW-02; the seven days for a critical weakness; the switch-off at the end of January 2026, on a one-month extension of the platform contract"
     used_in: [case, deck, gap-analysis, control-matrix, roadmap]
     why: "The security handbook names the webshop and the end of its platform contract, not its support status or its interim protection."
     status: proposed
