@@ -32,7 +32,7 @@ document_control:
 
 # Overview {#sec-overview}
 
-This full-scale exercise tests whether Quillmere can restore the central systems of its minimum viable company within the board's 24-hour objective, using only the assets in the cyber recovery vault [@vault-handbook-21-4; @vault-handbook-21-6]. It starts at 06:00 on Saturday 7 November 2026 and runs for up to 24 hours. Restores run for real, inside the vault's clean room; production is not touched, and the business decisions are played by the people who would make them.
+This full-scale exercise tests whether Quillmere can restore the central systems of its minimum viable company within the board's 24-hour objective, using only the assets in the cyber recovery vault [@vault-handbook-21-4] [@vault-handbook-21-6]. It starts at 06:00 on Saturday 7 November 2026 and runs for up to 24 hours. Restores run for real, inside the vault's clean room; production is not touched, and the business decisions are played by the people who would make them.
 
 It is the vault's second full exercise. The first, in August, stopped for about nine hours at the data step because the order database copies were encrypted under a key that was never escrowed; the team continued only by simulating access to production keys [@vault-handbook-21-6]. Since then every customer-managed key protecting in-scope data is escrowed when it is created, and a daily check compares keys in use with keys in escrow. This exercise allows no simulated access to anything in production: a step that needs it fails.
 

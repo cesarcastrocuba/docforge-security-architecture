@@ -35,7 +35,7 @@ document_control:
 
 # Purpose and Scope {#sec-purpose}
 
-Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved 31 applications between April and October 2025, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6; @cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
+Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved 31 applications between April and October 2025, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
 
 They sit below the enterprise principles and the information security policy, and above the cloud standards that make them testable. Each one passed the same tests as the enterprise principles: a sensible team could choose the opposite, it decided at least one real question in the wave, and its costs are stated. "Migrated workloads must be secure" was rejected because it decides nothing. The wording is the security architecture team's own; the handbook gives the guardrails, not a principle set [@cloud-assumptions].
 

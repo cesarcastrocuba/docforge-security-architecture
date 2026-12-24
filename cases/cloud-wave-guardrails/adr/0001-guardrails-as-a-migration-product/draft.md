@@ -25,7 +25,7 @@ language: "en"
 
 # Context and Problem Statement {#sec-context}
 
-The data centre exit moves 31 applications in its first wave, from April to October 2025: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6; @cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2; @cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
+The data centre exit moves 31 applications in its first wave, from April to October 2025: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
 
 How should the wave be secured so that every application moves on its date, and none arrives with the exposures that its data centre network used to hide?
 
@@ -47,7 +47,7 @@ nodes:
   - {id: image, label: "Run a root or unsigned image", parent: goal, feasibility: low, mitigations: ["Admission policy (inherited)"]}
 ```
 
-Feasibility is rated for a lift and shift into the existing accounts, before this decision; signed-image admission already runs on the container platform, so that leaf is rated low and its control is inherited [@cloud-handbook-13-6]. The accounts that predate the landing zone carry about 14 critical findings each, which is what an unguarded move produces [@cloud-handbook-12-6; @cloud-assumptions].
+Feasibility is rated for a lift and shift into the existing accounts, before this decision; signed-image admission already runs on the container platform, so that leaf is rated low and its control is inherited [@cloud-handbook-13-6]. The accounts that predate the landing zone carry about 14 critical findings each, which is what an unguarded move produces [@cloud-handbook-12-6] [@cloud-assumptions].
 
 The forces:
 
@@ -80,7 +80,7 @@ Chosen option: **3, guardrails as a migration product**, because it is the only 
 The decision has five parts:
 
 1. **A migration unit.** A new organizational unit for migrated workloads inherits the 21 preventive policies and adds three: no public IP addresses on virtual machines, no management ports reachable from outside the hub, and customer-managed keys for storage tagged as personal data [@cloud-handbook-12-6].
-2. **Detective rules.** Fifty-two rules run in the CNAPP for the unit; 18 remediate automatically, such as removing public access from storage and enabling encryption. Findings go to the owning team's backlog, not to a central queue [@cloud-handbook-12-4; @cloud-handbook-12-6].
+2. **Detective rules.** Fifty-two rules run in the CNAPP for the unit; 18 remediate automatically, such as removing public access from storage and enabling encryption. Findings go to the owning team's backlog, not to a central queue [@cloud-handbook-12-4] [@cloud-handbook-12-6].
 3. **Three patterns with templates.** A rehosted virtual machine behind the application gateway, a replatformed web application on the container platform, and a database moved to a managed service with private endpoints, each as infrastructure-as-code templates that already pass the policies [@cloud-handbook-12-6]. The patterns use workload identity, so a migrated workload holds no static secrets [@cloud-handbook-9-6].
 4. **Review by exception.** An application that fits a pattern needs no individual review. An application that does not gets an exception with an owner and an expiry. The pricing engine and the two personal-data applications receive full threat models whatever their pattern [@cloud-handbook-12-6].
 5. **A go-live check.** Before cut-over, the platform team confirms the workload is in the unit, deployed from a template or covered by an exception, and free of critical findings; the readiness review checks the unit itself before the first cut-over.
@@ -152,7 +152,7 @@ The decision is confirmed when, after the wave, posture management shows no publ
 ## Migrate first into the existing accounts, harden later
 
 - Good, because it costs nothing before the move and never blocks a cut-over.
-- Bad, because each application is exposed from the day it moves, in accounts that already average 14 critical findings [@cloud-handbook-12-6; @cloud-assumptions].
+- Bad, because each application is exposed from the day it moves, in accounts that already average 14 critical findings [@cloud-handbook-12-6] [@cloud-assumptions].
 - Bad, because hardening after the move competes with the next wave and is rarely finished.
 
 ## Guardrails as a migration product

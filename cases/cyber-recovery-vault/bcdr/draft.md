@@ -42,11 +42,11 @@ The scenario is the one ordinary disaster recovery does not cover: the attacker 
 
 # Business Impact Analysis {#sec-business_impact_analysis}
 
-In this plan the maximum tolerable period of each central row is the board's severe-scenario objective of 24 hours for the minimum viable company, not the impact tolerance the operational resilience plan sets for ordinary disruptions; the two are kept apart, and degraded operations cover the gap [@vault-handbook-21-4]. Store trading keeps its two-hour impact tolerance because it does not wait for central systems: store cells sell offline for up to four hours [@vault-handbook-21-1]. Recovery time objectives are cumulative from the declaration and follow the recovery sequence, not each system's own restore time, because nothing can be restored before identity, PKI and secrets [@vault-handbook-21-2]. The recovery point column gives the copy frequency, the best case. The real recovery point is the last copy verified clean before the compromise, which forensics chooses and which may be days old, up to the 35 days the copies are locked; orders since that point are re-entered from the payment provider's records and payroll is re-run from the bank's last confirmation [@vault-handbook-21-2; @vault-assumptions].
+In this plan the maximum tolerable period of each central row is the board's severe-scenario objective of 24 hours for the minimum viable company, not the impact tolerance the operational resilience plan sets for ordinary disruptions; the two are kept apart, and degraded operations cover the gap [@vault-handbook-21-4]. Store trading keeps its two-hour impact tolerance because it does not wait for central systems: store cells sell offline for up to four hours [@vault-handbook-21-1]. Recovery time objectives are cumulative from the declaration and follow the recovery sequence, not each system's own restore time, because nothing can be restored before identity, PKI and secrets [@vault-handbook-21-2]. The recovery point column gives the copy frequency, the best case. The real recovery point is the last copy verified clean before the compromise, which forensics chooses and which may be days old, up to the 35 days the copies are locked; orders since that point are re-entered from the payment provider's records and payroll is re-run from the bank's last confirmation [@vault-handbook-21-2] [@vault-assumptions].
 
 <!-- bcdr-bia -->
 
-The per-row objectives are the case's own; the step times come from the second exercise [@vault-handbook-21-6; @vault-assumptions].
+The per-row objectives are the case's own; the step times come from the second exercise [@vault-handbook-21-6] [@vault-assumptions].
 
 | Service | Impact tolerance (operational resilience plan) | Severe-scenario objective | Degraded operation in the gap |
 | :--- | :--- | :--- | :--- |
@@ -161,13 +161,13 @@ The board's position is not to pay a ransom except under conditions the crisis c
 
 # Exercising and Testing {#sec-exercising_and_testing}
 
-Automated restore tests run weekly on samples of central backups, a full restore of one important service runs quarterly, and the vault's full exercise runs twice a year [@vault-handbook-21-5; @vault-handbook-21-6].
+Automated restore tests run weekly on samples of central backups, a full restore of one important service runs quarterly, and the vault's full exercise runs twice a year [@vault-handbook-21-5] [@vault-handbook-21-6].
 
 <!-- bcdr-tests -->
 
 The first full exercise in August stopped for about nine hours at the data step. The order database copies were correct, but they were encrypted under a customer-managed key held only in the production key service, which the scenario treated as destroyed; the key had been created after the vault's scope was set and was never escrowed [@vault-handbook-21-6]. The team continued by simulating access to production keys, so the exercise did not prove the objective [@vault-handbook-21-6]. Automatic escrow, the daily key check and a restore of the customer data product with escrowed keys in every exercise followed [@vault-handbook-21-6].
 
-The second full exercise on 7 November restored the central systems in about 22 hours using only vault assets [@vault-handbook-21-6; @vault-assumptions]. Identity took the largest share, six of the 22 hours, as it does in most recoveries; shortening it is the aim of the next exercise in May 2027 [@vault-handbook-21-2; @vault-assumptions].
+The second full exercise on 7 November restored the central systems in about 22 hours using only vault assets [@vault-handbook-21-6] [@vault-assumptions]. Identity took the largest share, six of the 22 hours, as it does in most recoveries; shortening it is the aim of the next exercise in May 2027 [@vault-handbook-21-2] [@vault-assumptions].
 
 # Maintenance and Review {#sec-maintenance_and_review}
 
