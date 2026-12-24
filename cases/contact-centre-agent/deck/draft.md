@@ -107,14 +107,14 @@ Kicker: December 2025 to March 2026
 type: incident-timeline
 id: fig-deck-split
 title: "The split-refund weeks"
-alt: "Timeline. On 29 December emails start asking for a delayed-delivery refund in two parts because of a bank limit; the agent proposes mostly two refunds of about 15 euros on the same order and staff confirm them. The last such email arrives on 16 January. On 19 January the weekly review of agent actions finds the pattern on 37 orders. On 23 January the refund limit starts to count the order's total. In February the threat model is updated and in March the reference architecture."
+alt: "Timeline. On 29 December emails start asking for a delayed-delivery refund in two parts because of a bank limit; the agent proposes mostly two refunds of about 15 euros on the same order and staff confirm them. The last such email arrives on 16 January. On 19 January, three weeks after the first email, the third weekly review of agent actions finds the pattern on 37 orders. On 23 January the refund limit starts to count the order's total. In February the threat model is updated and in March the reference architecture."
 phases:
   - {id: exposure, label: Exposure}
   - {id: response, label: Response}
 events:
   - {id: first, time: "29 Dec", label: First split request confirmed, kind: event, phase: exposure}
   - {id: last, time: "16 Jan", label: Last split request, kind: event, phase: exposure}
-  - {id: found, time: "19 Jan", label: Weekly review finds 37 orders, kind: milestone, phase: response}
+  - {id: found, time: "19 Jan", label: Third weekly review finds 37 orders, kind: milestone, phase: response}
   - {id: rule, time: "23 Jan", label: Limit counts the order total, kind: action, phase: response}
   - {id: tm, time: "27 Feb", label: Threat model 2.0, kind: action, phase: response}
   - {id: ra, time: "20 Mar", label: Reference architecture 1.1, kind: milestone, phase: response}
@@ -147,7 +147,7 @@ Kicker: Why it happened and what changed
 Source: [@cca-assumptions]
 
 Note:
-The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern three days after the last email; nothing would have raised it sooner.
+The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern on 19 January, three days after the last email but three weeks after the first. The two reviews before it had listed refused calls, and none of these was refused. A behaviour baseline would have shown repeated refunds on one order within days, which is why we ask you to fund it.
 
 ---
 

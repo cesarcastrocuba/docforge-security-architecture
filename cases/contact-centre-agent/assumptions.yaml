@@ -35,7 +35,7 @@ assumptions:
     why: "The handbook describes one planted email blocked by the refund policy, not the size of the exercise."
     status: proposed
   - id: split-refund
-    value: "between 29 December 2025 and 16 January 2026 emails on 37 orders asked for a delayed-delivery refund 'in two parts because of a bank limit'; the agent proposed and staff confirmed mostly two refunds of about 15 euros, sometimes three, on the same order, about 1,150 euros in all, of which about 900 euros on the 29 orders later judged fraudulent; the per-call limit allowed each; the weekly review of agent actions found it on 19 January; from 23 January the rule applies to the order's total, cumulative across agent and staff refunds; 29 of the 37 orders were later judged fraudulent"
+    value: "between 29 December 2025 and 16 January 2026 emails on 37 orders asked for a delayed-delivery refund 'in two parts because of a bank limit'; the agent proposed and staff confirmed mostly two refunds of about 15 euros, sometimes three, on the same order, about 1,150 euros in all, of which about 900 euros on the 29 orders later judged fraudulent; the per-call limit allowed each; the weekly reviews of 5 and 12 January listed refused calls only and missed it; the review of 19 January grouped accepted refunds by order and found it; from 23 January the rule applies to the order's total, cumulative across agent and staff refunds; 29 of the 37 orders were later judged fraudulent"
     used_in: [case, threat-model, reference-arch, control-matrix, deck]
     why: "The handbook describes no incident with this agent; the case adds one to show limits by aggregate, as the handbook's customer assistant does with one voucher per delayed order."
     status: proposed
@@ -50,7 +50,7 @@ assumptions:
     why: "The handbook describes the registry's content, not its entries."
     status: proposed
   - id: control-status
-    value: "implementation status of each Annex A control for agents on the AI platform in April 2026, the seven gaps and their dates: behaviour baselines (Q3 2026, subject to funding), agent incident runbook (June 2026), model and prompt changes in change records (July 2026), provider retention of tool-call context (contract renewal October 2026), ETSI EN 304 223 questionnaire (September 2026), customer assistant impact assessment (before its next write tool), highlighting proposals near a limit (May 2026); the governance board asked for the matrix before taking the reference architecture as the standard"
+    value: "implementation status of each Annex A control for agents on the AI platform in April 2026, the nine gaps and their dates: behaviour baselines (Q3 2026, subject to funding), agent incident runbook (June 2026), model and prompt changes in change records (July 2026), provider retention of tool-call context (contract renewal October 2026), ETSI EN 304 223 questionnaire (September 2026), AI system impact assessment of the customer assistant, which launched with a signed DPIA (before its next write tool), access reviews for all tiers (September 2026), output screening (monthly), highlighting proposals near a limit (May 2026); the governance board asked for the matrix before taking the reference architecture as the standard"
     used_in: [control-matrix, deck]
     why: "The handbook gives the controls, not their status."
     status: proposed

@@ -133,8 +133,9 @@ Before launch, a red team planted instructions in a customer email to issue a la
 refund; the refund policy blocked it and the attempt appeared in the agent audit log
 with full context *(handbook 9.5)*. In January 2026 the weekly review of agent actions
 found that the 20-euro limit was checked per call, not per order: injected emails had
-made the agent issue several small refunds on the same order *(assumed)*. The limit now
-applies to the order's total.
+made the agent issue several small refunds on the same order, for three weeks and on 37
+orders, about 900 euros of them fraudulent *(assumed)*. The limit now applies to the
+order's total.
 
 ## Provenance
 

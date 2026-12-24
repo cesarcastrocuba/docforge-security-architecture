@@ -115,7 +115,9 @@ relations:
 
 # Threats {#sec-threats}
 
-<!-- threats -->
+Ratings use the OWASP likelihood and impact scale on three levels, before and after the controls [@cca-assumptions].
+
+<!-- threat-table -->
 
 ## Mapping to the OWASP Top 10 for Agentic Applications {#sec-agentic-mapping}
 
@@ -199,4 +201,4 @@ The ratings, the tools beyond reading orders and proposing refunds and the Janua
 
 # Validation {#sec-validation}
 
-The pre-launch red team in June 2025 ran about 400 prompts and 60 planted emails and order notes; no executed refund exceeded 20 euros and no action ran without a staff confirmation [@cca-assumptions]. Monthly runs continue, now written from the agentic risks above; the split pattern and repeated calls on one order are standing scenarios. The pre-launch scenarios did not include splitting a refund. The model is reviewed whenever the registry entry changes: a tool, a scope, the model or the prompt.
+The pre-launch red team in June 2025 ran about 400 prompts and 60 planted emails and order notes; no executed refund exceeded 20 euros and no action ran without a staff confirmation [@cca-assumptions]. Monthly runs continue, now written from the agentic risks above; the split pattern and repeated calls on one order are standing scenarios. The pre-launch scenarios did not include splitting a refund, and the weekly reviews of 5 and 12 January missed the pattern too, because they listed calls the policy had refused. The review of 19 January grouped accepted refunds by order for the first time, and that grouping is now part of every review [@cca-assumptions]. The model is reviewed whenever the registry entry changes: a tool, a scope, the model or the prompt.

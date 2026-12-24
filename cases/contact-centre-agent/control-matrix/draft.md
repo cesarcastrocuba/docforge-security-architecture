@@ -118,9 +118,9 @@ Only the two authority risks are full, and that is the design's intent: an agent
 The ten partial controls fall into four groups:
 
 - **Depending on a person.** Segregation of duties (A.5.3) rests on staff confirming what the agent proposes. The handbook warns that approval fatigue is the risk of human oversight [@cca-handbook-20-3]; the head of contact centre accepted it with sampling by team leads, and the confirmation screen shows the tool call's parameters, never the model's description [@cca-assumptions].
-- **Detection not yet built.** Event assessment (A.5.25), monitoring (A.8.16) and incident planning (A.5.24) rely on a weekly review of agent actions and a draft runbook. The review found the split refunds three days after the last one; a behaviour baseline per agent is meant to raise such a pattern within days, not weeks [@cca-assumptions].
+- **Detection not yet built.** Event assessment (A.5.25), monitoring (A.8.16) and incident planning (A.5.24) rely on a weekly review of agent actions and a draft runbook. The review found the split refunds on 19 January, three days after the last one but three weeks after the first: the reviews of 5 and 12 January had listed refused calls only, and every split refund had been accepted. A behaviour baseline per agent is meant to raise such a pattern within days [@cca-assumptions].
 - **Platform work not finished.** The tier-based access review (A.5.18), output screening that catches some but not all personal data of other customers (A.8.12) and model and prompt changes outside change management (A.8.32).
-- **Outside the platform's reach.** Provider retention of agent context (A.5.20, and the planned A.8.10), supplier assessment against ETSI EN 304 223 (A.5.19) [@cca-handbook-20-4] and the customer assistant's impact assessment (A.5.34).
+- **Outside the platform's reach.** Provider retention of agent context (A.5.20, and the planned A.8.10), supplier assessment against ETSI EN 304 223 (A.5.19) [@cca-handbook-20-4] and privacy (A.5.34). Both write agents had a signed DPIA before launch, the customer assistant's on 6 February 2026. What is missing is the wider assessment of effects on people that ISO/IEC 42005 describes: the contact-centre agent has it, the customer assistant does not yet [@cca-assumptions].
 
 # Gaps and Treatment {#sec-gaps_and_treatment}
 
@@ -131,7 +131,9 @@ The ten partial controls fall into four groups:
 | A.8.32 | Model and prompt changes not in change records | Registry version changes raise a standard change with the re-test attached | AI platform team | July 2026 |
 | A.5.20, A.8.10 | Provider may retain tool-call context beyond the prompt terms | Contract amendment limiting retention; deletion confirmation | Procurement, data protection officer | Contract renewal, October 2026 |
 | A.5.19 | Model and tool suppliers not yet assessed against ETSI EN 304 223 | Questionnaire v3 sent to the model provider and the tool servers' suppliers | Procurement | September 2026 |
-| A.5.34 | Customer assistant's impact assessment open | DPIA with ISO/IEC 42005 guidance completed before its next tool is added | Data protection officer | Before the next write tool |
+| A.5.34 | Customer assistant has a DPIA but no AI system impact assessment | Assessment with ISO/IEC 42005 guidance, and the DPIA updated with it, before its next tool is added | Data protection officer | Before the next write tool |
+| A.5.18 | Access reviews cover tier 1 agents only | Every agent reviewed with its tier: quarterly for tier 1, every six months for the others | AI platform team | September 2026 |
+| A.8.12 | Output screening misses some forms of other customers' data | Misfiled emails flagged to the case team; missed forms from the red team added to the guardrail tests | AI platform team | Each monthly red-team run |
 | A.5.3 | Confirmation fatigue | Sampling stays; proposals within 10% of a limit highlighted on the screen | Head of contact centre | May 2026 |
 
 : Gaps and treatment {#tbl-treatment}
