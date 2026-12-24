@@ -166,7 +166,7 @@ peak freeze, and the last broad rules went in June 2026 *(assumed)*. The purple-
 exercise that followed reached only the store system's sign-in page *(handbook 10.6)*.
 Its success created a new dependency that nobody owned at first: once every store asks
 one central service for its decisions, that service belongs in the
-[cyber recovery plan](../cyber-recovery-vault/case.md).
+cyber recovery plan.
 
 ## Principles the design is reviewed against
 
