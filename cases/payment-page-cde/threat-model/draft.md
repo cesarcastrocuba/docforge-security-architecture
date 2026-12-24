@@ -97,7 +97,27 @@ relations:
   - {from: monitor, to: soc, label: differences}
 ```
 
-The nine scripts the page may load are the retailer's checkout bundle, the provider's hosted-fields and 3-D Secure scripts, fraud device fingerprinting and consent management, each in one or more files [@pay-handbook-17-6]. Card details travel only from the customer to the hosted fields and on to the provider; the page and the checkout platform see only the token. The challenge frame is loaded by the payment page itself, which is why the page's frame directive decides whether a challenge can load.
+Card details travel only from the customer to the hosted fields and on to the provider; the page and the checkout platform see only the token. The challenge frame is loaded by the payment page itself, which is why the page's frame directive decides whether a challenge can load.
+
+## The nine approved scripts {#sec-inventory}
+
+The scripts are the retailer's checkout bundle, the provider's hosted-fields and 3-D Secure scripts, fraud device fingerprinting and consent management [@pay-handbook-17-6]. This is the inventory (D2) as approved by the design authority; the split into nine files, the owners and the dates are the case's [@pay-assumptions].
+
+| Script | Purpose | Owner | Approved | Integrity | Loads further files |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S-1 Checkout bundle, page logic | Basket, address and page logic | Checkout team | 2025-01-17 | SRI | No |
+| S-2 Checkout bundle, payment step | Messages with the hosted fields; submits the token | Checkout team | 2025-01-17 | SRI | No |
+| S-3 Checkout bundle, error reports | Failed payments and load errors to the checkout platform | Checkout team | 2025-01-17 | SRI | No |
+| S-4 Hosted-fields loader | Places the provider's card fields | Payments lead | 2025-01-17 | Pinned, SRI | S-5 only |
+| S-5 Hosted-fields client | Talks to the fields and returns the token | Payments lead | 2025-01-17 | Pinned, SRI | No |
+| S-6 3-D Secure device check | Data the issuer needs before a challenge | Payments lead | 2025-02-21 | Hash compared | Yes, 2 files |
+| S-7 3-D Secure challenge | Opens the issuer's challenge frame | Payments lead | 2025-02-21 | Hash compared | No |
+| S-8 Fraud fingerprinting | Device signals for the fraud score | Fraud team | 2025-02-21 | Hash compared | Yes, 3 files |
+| S-9 Consent manager | Applies the customer's cookie choices on this page | Data protection officer | 2025-01-17 | Pinned, SRI | No |
+
+: Script inventory of the payment page {#tbl-inventory}
+
+The last column matters as much as the first. Requirement 6.4.3 covers every script that runs in the customer's browser, whoever loaded it, so the inventory also names the five files that S-6 and S-8 fetch for themselves. S-6, S-7 and S-8 were approved later than the others because each needed a recorded decision to run without a pinned version.
 
 # Trust Boundaries {#sec-trust_boundaries}
 
@@ -145,7 +165,7 @@ A changed first-party bundle (T-05), a changed file of a pinned supplier and a c
 
 - **Fewer scripts (T-01, T-04, T-13).** The payment step became its own page type, with no tag manager and only the scripts payment needs, nine in total, down from 47 [@pay-handbook-17-6]. Every script that is not on the page is one less supplier whose compromise reaches card entry.
 - **Content Security Policy (T-01, T-02, T-04, T-11, T-12).** A nonce-based CSP restricts scripts, frames, connections and form targets. It ran in report-only mode for four weeks before enforcement [@pay-handbook-17-6]. @tbl-csp lists the directives and the threats each one answers.
-- **Integrity (T-03, T-05).** First-party bundles use SRI; third-party scripts are pinned to reviewed versions where the provider allows it [@pay-handbook-17-6]. Pinned means two things together: the supplier serves the file at a versioned address, and the page carries its hash in the `integrity` attribute. The provider's hosted-fields script and the consent manager are pinned. The 3-D Secure scripts and fraud fingerprinting are not, because their suppliers change the file behind a fixed address [@pay-assumptions].
+- **Integrity (T-03, T-05).** First-party bundles use SRI; third-party scripts are pinned to reviewed versions where the provider allows it [@pay-handbook-17-6]. Pinned means two things together: the supplier serves the file at a versioned address, and the page carries its hash in the `integrity` attribute. The provider's hosted-fields script and the consent manager are pinned. The 3-D Secure scripts and fraud fingerprinting (S-6 to S-8) are not, because their suppliers change the file behind a fixed address [@pay-assumptions].
 - **Inventory and approval (T-07).** Each script has an owner, a purpose and an approval; adding one is a change through the design authority [@pay-handbook-17-6].
 - **Change detection (T-02, T-05, T-08, T-09).** CSP violation reports and a synthetic browser that loads the page every 15 minutes, compares scripts and headers with the approved baseline and alerts security operations [@pay-handbook-17-6].
 - **3-D Secure (T-06).** Frame sources follow the provider's documented 3-D Secure configuration, synthetic tests run challenge flows with test cards from several issuers, and any new or tightened directive starts in report-only mode [@pay-handbook-17-6].
@@ -166,9 +186,11 @@ A changed first-party bundle (T-05), a changed file of a pinned supplier and a c
 
 The directive values are the case's design, built from the controls the handbook names [@pay-assumptions].
 
+`'strict-dynamic'` has a price. A file that an approved script loads inherits its trust: the browser runs it without a nonce or a hash, and no violation report is sent, whatever its address. The team compared it with listing the suppliers' hosts instead. A host list would report a file from a new address, but it also lets any file on a listed host run, which gives away most of what the nonce buys, and it breaks payments whenever the 3-D Secure provider moves a file to another host. The design keeps `'strict-dynamic'` and accepts that CSP reports are blind to these files. Only the synthetic browser sees them: its baseline holds the address and hash of all fourteen files the page may run, the nine scripts and the five they load, and any other file is an alert. What such a file can do with the data it reads is still limited by `connect-src`, `img-src` and `form-action`, which apply to every script on the page.
+
 ## Exposure window {#sec-exposure}
 
-Detection is not prevention, so the model states how long a missed threat could run. A changed first-party bundle or pinned supplier file fails its SRI check in the browser and never runs; the page then has to work without it, which the tests with blocked scripts cover. A changed file from one of the two unpinned suppliers does run. It runs until the synthetic browser's next load notices the new hash, at most 15 minutes, plus the time security operations takes to triage and the checkout team takes to remove the script [@pay-handbook-17-6]. With triage in hours, the honest estimate is hours, not 15 minutes. CSP reports from real customers usually arrive sooner, but only when the changed script tries something the policy forbids. A script that stays within the policy and only reads the page is visible only to the baseline comparison.
+Detection is not prevention, so the model states how long a missed threat could run. A changed first-party bundle or pinned supplier file fails its SRI check in the browser and never runs; the page then has to work without it, which the tests with blocked scripts cover. A changed file behind one of the three unpinned scripts, or a new file that one of them loads, does run. It runs until the synthetic browser's next load notices the new hash, at most 15 minutes, plus the time security operations takes to triage and the checkout team takes to remove the script [@pay-handbook-17-6]. With triage in hours, the honest estimate is hours, not 15 minutes. CSP reports from real customers usually arrive sooner, but only when the changed script tries something the policy forbids. A script that stays within the policy and only reads the page is visible only to the baseline comparison.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -178,11 +200,11 @@ Three residual risks remain medium and are accepted by the design authority, and
 
 - **An overlay drawn in the page (T-02).** CSP cannot see a fake form drawn inside the page's own origin; only the baseline comparison does, every 15 minutes. The design accepts that window because an overlay first needs a script on the page, which the inventory, the absent tag manager and SRI make hard to get.
 
-- **Unpinned supplier scripts (T-03).** Some suppliers do not allow their script to be pinned. Each such script has a recorded decision in the inventory, and the synthetic browser compares its hash every 15 minutes, but a change still reaches customers before it is noticed. The acceptance is reviewed when a supplier changes its delivery model, and pinning is a selection criterion for any new supplier.
+- **Unpinned supplier scripts (T-03).** Some suppliers do not allow their script to be pinned, and two of those scripts load further files. Each such script has a recorded decision in the inventory, and the synthetic browser compares its hash and those of the files it loads every 15 minutes, but a change still reaches customers before it is noticed. The acceptance is reviewed when a supplier changes its delivery model, and pinning is a selection criterion for any new supplier.
 - **A page changed only for customers (T-09).** A server-side change that serves customers a different page carries a valid nonce and its own integrity attributes, so neither CSP reports nor Subresource Integrity see it, and the synthetic browser sees it only if it is served the same page. What holds this risk is that the change is hard to make: the page is built only by the backend for frontend and released only through the pipeline, and the monitor runs from several networks and browser profiles so that it cannot easily be singled out. The residual risk stays medium.
 - **A fake payment page reached from an earlier checkout page (T-13).** Open until the other checkout pages adopt the same inventory and change detection; until then, tag manager changes on checkout pages need the design authority's approval.
 
-Accepted risks are re-rated when a threat-intelligence report names a technique against one of the nine scripts, and at every version of this model. If a real change to an unpinned script ever takes longer than four hours to remove, the acceptance of T-03 lapses and the script leaves the page until its supplier offers a fixed version [@pay-assumptions].
+Accepted risks are re-rated when a threat-intelligence report names a technique against one of the nine scripts or the files they load, and at every version of this model. If a real change to an unpinned script ever takes longer than four hours to remove, the acceptance of T-03 lapses and the script leaves the page until its supplier offers a fixed version [@pay-assumptions].
 
 # Assumptions {#sec-assumptions}
 

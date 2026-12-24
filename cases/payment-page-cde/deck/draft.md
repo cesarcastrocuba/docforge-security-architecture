@@ -135,7 +135,7 @@ nodes:
 Source: [@pay-handbook, Section 17.6]
 
 Note:
-The medium branches are the ones we keep watching: supplier scripts that cannot be pinned, and an overlay that stays inside the policy. Both are seen by the synthetic browser within 15 minutes, not prevented; the threat model records them as accepted residual risk.
+The medium branches are the ones we keep watching: supplier scripts that cannot be pinned, with the files they load for themselves, and an overlay that stays inside the policy. Both are seen by the synthetic browser within 15 minutes, not prevented; the threat model records them as accepted residual risk.
 
 ---
 
