@@ -35,7 +35,7 @@ assumptions:
     why: "The handbook says alerts go to the security operations centre, without a response time."
     status: proposed
   - id: failure-alert
-    value: "an alert that joins CSP frame-src violations with the payment failure rate by issuer"
+    value: "an alert that joins CSP frame-src violations with the payment failure rate by issuer; the medium residual rating of T-06 and the payments lead's fast path for a missing issuer domain"
     used_in: [threat-model]
     why: "The handbook says the correlation was made by people after two hours; the rule is this case's answer."
     status: proposed
@@ -50,7 +50,7 @@ assumptions:
     why: "The handbook gives nine scripts in five groups, not their names, owners or approvals."
     status: proposed
   - id: script-pinning
-    value: "which suppliers serve fixed versions: the hosted-fields script and the consent manager do, the 3-D Secure scripts and fraud fingerprinting do not; an unpinned script that takes more than four hours to remove after a bad change loses its acceptance"
+    value: "which suppliers serve fixed versions: the two hosted-fields scripts and the consent manager do, the 3-D Secure scripts and fraud fingerprinting do not; an unpinned script that takes more than four hours to remove after a bad change loses its acceptance"
     used_in: [threat-model, security-requirements]
     why: "The handbook says scripts are pinned where the provider allows it, without naming them."
     status: proposed
