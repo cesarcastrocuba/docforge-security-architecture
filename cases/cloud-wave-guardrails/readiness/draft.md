@@ -56,7 +56,7 @@ The review covers what every migrated workload inherits: the organizational unit
 
 # Review Method {#sec-review_method}
 
-Items are grouped by the six Well-Architected pillars. Security carries most items because the unit's purpose is to make security inherited; the lessons the retailer has already paid for are written in as items: a pipeline check that warns where admission blocks [@cloud-handbook-13-6], and certificate renewals that fail silently [@cloud-handbook-9-6]. Each item needs evidence the panel can open; two applications were migrated through the patterns in non-production as rehearsals. Statuses are `met`, `partial`, `not-met` or `n/a`; risks are `high`, `medium` or `low`.
+Items are grouped by the six Well-Architected pillars. Security carries most items because the unit's purpose is to make security inherited; the lessons the retailer has already paid for are written in as items: a pipeline check that warns where admission blocks [@cloud-handbook-13-6], and certificate renewals that fail silently [@cloud-handbook-9-6]. Each item needs evidence the panel can open; two applications were migrated in non-production as rehearsals: one rehosted on virtual machines, and one web application on the container platform with its database on the managed service, so each of the three patterns was used once. Statuses are `met`, `partial`, `not-met` or `n/a`; risks are `high`, `medium` or `low`.
 
 # Results by Pillar {#sec-results_by_pillar}
 

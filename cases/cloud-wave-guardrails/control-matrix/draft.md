@@ -49,7 +49,7 @@ This is not the retailer's Statement of Applicability, which covers the certifie
 | CNAPP rule set | The 52 detective rules, the 18 that remediate, and their owners [@cloud-handbook-12-6] |
 | Pattern templates | What each pattern deploys: identity, network, keys, logs, zones |
 | Responsibility matrix | The customer-side controls of each cloud service the patterns use [@cloud-handbook-12-2] |
-| Rehearsal migrations | Two test applications moved through each pattern in non-production |
+| Rehearsal migrations | Two test applications in non-production that cover the three patterns: one rehosted on virtual machines, one web application on the container platform with its database on the managed service |
 | Exception register | The workloads not expected to fit a pattern |
 
 : Evidence behind the statuses {#tbl-sources}

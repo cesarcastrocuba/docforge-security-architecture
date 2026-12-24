@@ -15,7 +15,7 @@ assumptions:
     why: "The handbook gives these worked examples without dates; the case places them before the wave so that the principles can draw on them."
     status: proposed
   - id: principles
-    value: "names, statements, rationales and implications of CSP-01 to CSP-08, their versions 1.0.0 to 1.2.0 and the counts of questions each principle decided in wave 1"
+    value: "names, statements, rationales and implications of CSP-01 to CSP-08, their versions 1.0.0 to 1.2.0 and the counts of questions each principle decided in wave 1; the return of all 18 remediating rules to notification mode from 25 April to 9 May 2025, the two rules changed as a result and the acceptance by the chief information security officer"
     used_in: [principles, deck]
     why: "The handbook gives the guardrails, patterns and the notification-mode rule, not a principle set."
     status: proposed
@@ -30,7 +30,7 @@ assumptions:
     why: "The handbook gives the policies, rules and patterns, not a control matrix."
     status: proposed
   - id: readiness-items
-    value: "the readiness checklist, its statuses and evidence, the two rehearsal applications, the launch steps and the June cut-over of the personal-data applications"
+    value: "the readiness checklist, its statuses and evidence, the two rehearsal applications (one rehosted on virtual machines, one on the container platform with a managed database, so that they cover the three patterns), the launch steps and the June cut-over of the personal-data applications"
     used_in: [readiness]
     why: "The handbook gives the go-live check, not a readiness review."
     status: proposed

@@ -88,11 +88,11 @@ All 31 applications migrated on schedule; 27 fitted a pattern and four needed ex
 | CSP-05 | 3 migrated repositories onboarded to the pipeline with blocking checks from their first build |
 | CSP-06 | 1 load balancer type replaced before migration |
 | CSP-07 | 4 exceptions registered; none expired unreviewed |
-| CSP-08 | 6 new remediating rules each ran two weeks in notification mode |
+| CSP-08 | 18 remediating rules sent back to two weeks in notification mode after the outage; 2 of them changed before they remediated again |
 
 : Questions decided in wave 1 (illustrative counts) {#tbl-usage}
 
-The counts are illustrative [@cloud-assumptions]. CSP-08 was added after the second week, when a remediation rule removed public read access from the bucket that served product images, and the images disappeared from the website for about 25 minutes [@cloud-handbook-12-6]. Public content then moved behind the content delivery network with origin access control, and CSP-02's implications changed with it. After the wave, posture management showed no publicly accessible storage, no exposed management ports and customer-managed keys on all personal-data storage, with under one critical finding per migrated account against 14 in the older accounts [@cloud-handbook-12-6]. Use is reviewed after each wave: a principle that decides nothing is merged or removed.
+The counts are illustrative [@cloud-assumptions]. CSP-08 was added after the second week, when a remediation rule removed public read access from the bucket that served product images, and the images disappeared from the website for about 25 minutes [@cloud-handbook-12-6]. Public content then moved behind the content delivery network with origin access control, and CSP-02's implications changed with it. The principle also applied to the rules already in use, since the other 17 had passed the same incomplete rehearsal. From 25 April all 18 only alerted for two weeks, now against production, and the platform on-call fixed by hand what they reported. The chief information security officer accepted the slower correction for those two weeks. Sixteen rules returned to remediation unchanged on 9 May; two would have removed access a migrated application needed, and returned after a change. After the wave, posture management showed no publicly accessible storage, no exposed management ports and customer-managed keys on all personal-data storage, with under one critical finding per migrated account against 14 in the older accounts [@cloud-handbook-12-6]. Use is reviewed after each wave: a principle that decides nothing is merged or removed.
 
 # Standards and Guidelines {#sec-standards}
 

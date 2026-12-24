@@ -62,5 +62,5 @@
   domain: "technology"
   statement: "A new detective rule runs in notification mode for two weeks before it may remediate automatically."
   rationale: "A remediation that removes access the business needs is an outage caused by security, as the product images showed in the second week of the wave."
-  implications: "Each remediating rule records its notification period and the alerts it would have raised; the rule's owner and the platform team approve the switch; remediation is reverted in code, not by hand."
+  implications: "The rules that already remediated when this principle was adopted go back to notification mode for the same two weeks; each remediating rule records its notification period and the alerts it would have raised; the rule's owner and the platform team approve the switch; remediation is reverted in code, not by hand."
   status: "Approved"

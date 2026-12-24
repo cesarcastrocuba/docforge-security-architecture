@@ -121,7 +121,7 @@ events:
 Source: [@cloud-handbook, Section 12.6]
 
 Note:
-The times are illustrative. The bucket was public on purpose, but nobody had tagged it so. Our readiness review had flagged the gap in March: the remediating rules had been run on two rehearsal applications, not on the wave's own designs. The rerun in non-production missed the bucket, because that copy of the website read its images from another store. Since then no bucket needs public access, a designated-public tag needs approval, and every new remediating rule runs two weeks in notification mode first: principle CSP-08.
+The times are illustrative. The bucket was public on purpose, but nobody had tagged it so. Our readiness review had flagged the gap in March: the remediating rules had been run on two rehearsal applications, not on the wave's own designs. The rerun in non-production missed the bucket, because that copy of the website read its images from another store. Since then no bucket needs public access, a designated-public tag needs approval, and every new remediating rule runs two weeks in notification mode first: principle CSP-08. The 18 rules we already had went through the same two weeks against production, and two of them had to be changed.
 
 ---
 
