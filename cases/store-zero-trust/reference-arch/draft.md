@@ -46,7 +46,7 @@ document_control:
 
 This reference architecture describes how staff in Quillmere's 180 own stores and four distribution centres reach the store system, the stock application, the order back office and store servers under zero trust. In the terms of NIST SP 800-207 it is an enclave-based deployment: a central **policy decision point** decides each new session from identity, device and context signals, and a **policy enforcement point**, an enclave gateway in each site, enforces the decision in front of the site's resources and keeps trading when the site loses its connection [@zt-nist-800-207] [@zt-handbook-10-6]. Every site project, network refresh and new store application builds within it.
 
-It covers staff on shared handhelds and back-office PCs, and store support staff who administer store systems. It does not cover:
+It covers staff on shared handhelds, back-office PCs and tills, and store support staff who administer store systems. @sec-devices says how each kind of device is identified and how its user signs in. It does not cover:
 
 - **payment terminals**, which the enterprise roadmap already segmented from every other store system [@zt-handbook-10-6]; the gateway pair filters their traffic to the payment provider and to terminal management, but takes no session decision for them;
 - **office staff**, who reach applications through zero trust network access, which replaced the office VPN in year one [@zt-handbook-10-4];
@@ -61,7 +61,7 @@ Before the programme, store devices trusted the store network: any device on it 
 
 Four facts shape the design:
 
-- **Shared devices, no personal ones.** About 1,900 handhelds are shared across shifts, next to about 900 back-office PCs; most staff have no corporate mailbox and no personal corporate device [@zt-handbook-a6] [@zt-handbook-10-6].
+- **Shared devices, no personal ones.** About 1,900 handhelds are shared across shifts, next to about 900 back-office PCs and about 1,300 tills and self-checkouts; most staff have no corporate mailbox and no personal corporate device [@zt-handbook-a6] [@zt-handbook-10-6] [@zt-assumptions].
 - **The link can fail for hours.** Store sales tolerate 2 hours with offline tills, so a design that stops when the cloud is unreachable fails the business [@zt-handbook-10-6].
 - **One identity per person.** The directory consolidation makes the cloud identity provider the only provider for interactive sign-in, with one identity per person from the human resources system [@zt-handbook-6-6].
 - **Revocation must reach the store.** A leaver, a lost badge or a reported device must lose access within a stated time, including in a store whose link is down [@zt-handbook-10-4].
@@ -76,13 +76,13 @@ Four facts shape the design:
 
 # Architecture Overview {#sec-architecture_overview}
 
-@fig-site-zt shows one store and the central services it depends on. The handheld carries a device certificate from enrolment; the member of staff signs in at the start of a shift with a badge tap and a PIN. For each new session the gateway pair asks the central decision point, enforces the answer in front of the store applications and records it in its cache. Decisions are kept in the site's local log and forwarded to security operations.
+@fig-site-zt shows one store and the central services it depends on. Every handheld, till and PC carries a device certificate from enrolment; the member of staff signs in at the start of a shift with a badge tap and a PIN. For each new session the gateway pair asks the central decision point, enforces the answer in front of the store applications and records it in its cache. Decisions are kept in the site's local log and forwarded to security operations.
 
 ```diagram
 type: c4-container
 id: fig-site-zt
 title: "Zero trust access in one store"
-alt: "Store staff sign in to a shared handheld with a badge and a PIN. The handheld opens sessions at the site gateway pair, the policy enforcement point, which asks the central policy decision point for each new session and admits the session to the store applications. The decision point takes identity and session risk from the identity provider, posture from device management and rules from the policy repository. The gateway keeps every decision in a local log and forwards it to security operations."
+alt: "Store staff sign in to a handheld, a till or a back-office PC with a badge and a PIN. The device opens sessions at the site gateway pair, the policy enforcement point, which asks the central policy decision point for each new session and admits the session to the store applications. The decision point takes identity and session risk from the identity provider, posture from device management and rules from the policy repository. The gateway keeps every decision in a local log and forwards it to security operations."
 legend: auto
 orientation: landscape
 contrast: aa
@@ -95,7 +95,7 @@ elements:
   - {id: pdp, kind: container, label: "Policy decision point", technology: "Central, two regions", description: "Decides each new session", at: [0, 1]}
   - {id: mdm, kind: container, label: "Device management", technology: "Certificates, posture", description: "Posture hourly", at: [0, 2]}
   - {id: policy, kind: container, label: "Policy repository", technology: "Policy as code", description: "140 scenario tests", at: [0, 3]}
-  - {id: handheld, kind: container, label: "Shared handheld", technology: "Device certificate", description: "Badge and PIN per shift", at: [1, 0]}
+  - {id: handheld, kind: container, label: "Handhelds, tills, PCs", technology: "Device certificate", description: "Badge and PIN per shift", at: [1, 0]}
   - {id: gateway, kind: container, label: "Site gateway pair", technology: "Policy enforcement point", description: "Decision cache and local log", at: [1, 1]}
   - {id: resources, kind: container, label: "Store applications", technology: "Store system, stock, order back office", description: "Only through the gateway", at: [1, 2]}
   - {id: soc, kind: container, label: "Security operations", technology: "Log platform", description: "Alerts, incidents", at: [1, 3]}
@@ -111,13 +111,30 @@ relations:
 
 A distribution centre has the same blocks, with a cache service shared by all the gateways of the site, because picking waves run through the night and hundreds of devices start sessions within minutes of each other [@zt-handbook-10-6].
 
+## Devices and staff sign-in {#sec-devices}
+
+The device proves itself with its certificate and the person with a badge and a PIN. What differs is what each device can still do when the link is down.
+
+| Device | Reaches | Sign-in, link up | Sign-in, link down |
+| :--- | :--- | :--- | :--- |
+| Shared handheld | Sales and stock functions | Badge tap and PIN at the start of the shift | The person already signed in unlocks with the PIN; nobody else can start |
+| Back-office PC | Order back office, refunds, price changes, stock | Badge reader and PIN; same shift session and idle lock as a handheld | As a handheld; refunds and price changes are refused |
+| Till | Sales; refunds and price overrides as their own classes | The cashier's badge and PIN open the till and its store-sales session | Cached decision for a cashier already signed in; otherwise the till's own offline mode |
+| Self-checkout | Sales, by device certificate only | No staff session for the customer; the attendant who overrides an item signs in with a badge and PIN | Offline mode, without attendant overrides |
+
+: Devices, sign-in and behaviour without a link {#tbl-devices}
+
+Tills need the last column because a queue cannot wait for a sign-in problem. **Offline mode** is a function of the till software, separate from the gateway's cache. The till sells from its last price file, accepts any cashier on the store's roster, which it receives each day as a signed list, and holds the sales until the store system answers again. It refuses refunds and price overrides. The mode is limited to the 2 hours that store sales tolerate [@zt-handbook-10-6]. The till talks to the store system only through the gateway, and passes the amount to the payment terminal without ever seeing the card, so putting tills behind the gateway leaves the terminal segment as it was [@zt-assumptions].
+
+A PIN is short, so a stolen device must not become a place to guess it. Handhelds, PCs and tills keep the offline verifier in the hardware-backed key store, from which it cannot be copied. Five wrong attempts erase it, and the device then waits for the link [@zt-assumptions].
+
 ## Resource classes, trust algorithm and failure behaviour {#sec-resource-classes}
 
 The decision point does not use one algorithm for everything. Each resource class has a trust algorithm, chosen from the three the handbook compares, and a declared behaviour when the decision point cannot be reached [@zt-handbook-10-1].
 
 | Resource class | Trust algorithm | Link down | Revocation target online | Why |
 | :--- | :--- | :--- | :--- | :--- |
-| Store sales | Criteria-based, singular | Cached decision while valid | 60 minutes | Decisions must be explainable to store managers; sales also continue on offline tills for 2 hours |
+| Store sales | Criteria-based, singular | Cached decision while valid, then the tills' offline mode for 2 hours | 60 minutes | Decisions must be explainable to store managers; a queue must keep moving |
 | Stock functions | Criteria-based, singular | Cached decision while valid | 60 minutes | Picking and replenishment must continue |
 | Order refunds | Criteria-based, singular | Refused | 5 minutes | Money leaves the business; fails closed |
 | Price changes | Criteria-based, singular | Refused | 5 minutes | Fraud and pricing errors; fails closed |
@@ -134,8 +151,8 @@ The cache is the part of the design that can go wrong quietly, so its rules are 
 - **Online, every new session goes to the decision point.** The cache is written, never read, while the decision point answers. A gateway that answers from its cache while online is a defect [@zt-handbook-10-6].
 - **An entry belongs to one person, one device and one resource class**, and is valid for 4 hours from the decision that created it.
 - **Active shift sessions are re-evaluated every hour while online.** The gateway asks the decision point again for each active session, which applies a revocation within the 60-minute target and keeps every entry less than about an hour old [@zt-assumptions].
-- **When the link fails, the cache is read.** A new session for sales or stock is admitted if a valid entry exists for that person, device and class. Because entries are at most about an hour old when the link fails, staff active before the outage keep working for at least about three hours of it; staff who had not signed in before the outage have no entry and are not admitted to the gateway's applications.
-- **Offline, the handheld unlocks only for the person signed in on it.** It checks the PIN against a verifier stored for that shift and deleted at sign-out, so the 5-minute idle lock does not end the shift. Nobody else can sign in on that handheld until the link returns [@zt-assumptions].
+- **When the link fails, the cache is read.** A new session for sales or stock is admitted if a valid entry exists for that person, device and class. Because entries are at most about an hour old when the link fails, staff active before the outage keep working for at least about three hours of it; staff who had not signed in before the outage have no entry and are not admitted to the gateway's applications. If the next shift starts during the outage, it can only work the tills' offline mode.
+- **Offline, a handheld or PC unlocks only for the person signed in on it.** It checks the PIN against the verifier stored for that shift and deleted at sign-out, so the 5-minute idle lock does not end the shift. Nobody else can sign in on that device until the link returns [@zt-assumptions].
 - **When an entry expires during an outage**, the session for that class ends. Store sales continue on offline tills within their 2-hour tolerance; stock functions stop, and the store follows its continuity procedure.
 - **Refunds, price changes and administration never use the cache.**
 
@@ -209,7 +226,7 @@ The handbook leaves products open, and so does this document: each solution buil
 | :--- | :--- | :--- |
 | ADR 0001: an enclave gateway per site with central decisions and a local cache | Store network as the trust zone with MFA at the back-office login; a central identity-aware proxy only | More components to run; cached decisions must expire safely; up to 4 hours of residual access for a person revoked during an outage [@zt-handbook-10-6] |
 | Cache read only when the decision point is unreachable; hourly re-evaluation online | Cache read for every session in a shift | One central call per session; revocation reaches the store within the online target |
-| Badge tap and PIN on shared handhelds, with the device certificate | Personal devices; password per application | Not phishing-resistant; accepted for store functions only, never for administration |
+| Badge tap and PIN on handhelds, PCs and tills, with the device certificate | Personal devices; password per application | Not phishing-resistant; accepted for store functions only, never for administration |
 | One decision point for stores and offices | A separate store policy engine | Office and store rules share one repository and one release process [@zt-handbook-10-1] |
 | Just-in-time elevation for store support against a ticket | Standing administrative rights; approval for every elevation | Depends on the privileged access platform being available [@zt-handbook-7-6] |
 
@@ -238,13 +255,13 @@ The design was tested against one attacker goal: reach the stock application or 
 type: attack-tree
 id: fig-store-attack-tree
 title: "Reach store applications from inside a store"
-alt: "Attack tree. The goal is to reach the stock application or the order back office from inside a store. Four alternatives. Ride a legitimate staff session from a compromised back-office PC, blocked by posture in each decision, endpoint detection and session end on a posture change. Use a stolen handheld, which needs both the enrolled device and a badge with its PIN. Use a revoked identity during an outage, which needs both a link failure and a revocation after the last re-evaluation; only sales and stock are reachable, for at most 4 hours. Take over the site gateway, blocked by administration only through the privileged access path and signed policy bundles."
+alt: "Attack tree. The goal is to reach the stock application or the order back office from inside a store. Four alternatives. Ride a legitimate staff session from a compromised back-office PC, blocked by posture in each decision, endpoint detection and session end on a posture change. Use a stolen handheld, which needs both the enrolled device and a badge with its PIN; the PIN cannot be guessed on the device, because five wrong attempts erase the verifier. Use a revoked identity during an outage, which needs both a link failure and a revocation after the last re-evaluation; only sales and stock are reachable, for at most 4 hours. Take over the site gateway, blocked by administration only through the privileged access path and signed policy bundles."
 nodes:
   - {id: goal, label: Reach stock or order back office from inside a store}
   - {id: ride, label: Ride a staff session from a compromised PC, parent: goal, feasibility: medium, mitigations: [Posture checked in each decision, Endpoint detection on every PC, Session ends on posture change]}
   - {id: stolen, label: Use a stolen handheld, parent: goal, gate: and}
   - {id: device, label: Hold an enrolled handheld, parent: stolen, feasibility: medium, mitigations: [Certificate revoked when reported]}
-  - {id: badge, label: Hold a badge and its PIN, parent: stolen, feasibility: low, mitigations: [Badge revoked like a password, Idle lock and 10-hour session]}
+  - {id: badge, label: Hold a badge and its PIN, parent: stolen, feasibility: low, mitigations: [Badge revoked like a password, Five attempts then verifier erased]}
   - {id: revoked, label: Use a revoked identity in an outage, parent: goal, gate: and}
   - {id: outage, label: Store link down, parent: revoked, feasibility: medium, mitigations: [Gateway pair; two links per store]}
   - {id: window, label: Revoked after last re-evaluation, parent: revoked, feasibility: low, mitigations: [Hourly re-evaluation, Money functions fail closed]}
@@ -258,6 +275,7 @@ The gateway itself is a high-value target: it holds the cache and sits in front 
 - **Distribution centre.** Adds the shared cache service; night shifts make hundreds of sessions start at once.
 - **Small store.** Still runs a gateway pair: one gateway would make a hardware fault a trading outage.
 - **Supplier support.** Suppliers that maintain point-of-sale and monitoring software use named accounts on the gateway, with approval for each session [@zt-handbook-7-6].
+- **Self-checkout.** Enrolled like a till; the customer has no identity in this design, so the device certificate alone opens the sales session.
 - **Acquired stores.** Received the gateway pair as part of the standard site template, with network access control using device certificates [@zt-handbook-11-6].
 
 # Constraints {#sec-constraints}
@@ -276,7 +294,7 @@ A site conforms when it passes every check below. The thresholds are per site; t
 | No staff access outside the gateway | Zero firewall rules granting staff devices access to store applications | Firewall rule export for the site |
 | Decisions use posture | Posture present in at least 95% of the site's decisions in the month | Decision log, by site |
 | Cache used only offline | No cached decision while the site's link and the decision point were up | Decision log against link monitoring |
-| Outage behaviour | Sales and stock continue; refunds, price changes and administration refused | Site outage test at go-live |
+| Outage behaviour | Sales and stock continue; refunds, price changes and administration refused; one till sells in offline mode to a cashier without a cached decision | Site outage test at go-live |
 | Logging | Decisions taken during the outage test reach security operations within an hour of the link returning | Security operations platform |
 | No standing store administrator | No permanent administrative rights on the site's servers and PCs | Privileged access report [@zt-handbook-7-6] |
 
@@ -292,10 +310,42 @@ Security operations receives three kinds of signal from the design:
 - **Refusals by resource class.** A sudden rise in refused stock sessions across many stores is more likely a bad rule than an attack; the first person called is the policy owner, not the incident responder.
 - **Cache use by site.** A store that runs on cached decisions for more than two hours has a link problem that the network team should already know about.
 
-The pilot showed why the second signal matters. When a rule required a posture signal fresher than the device-management service delivered, handhelds were refused stock access from opening, and by mid-morning every handheld in 30 stores was refused; the cache could not help, because the decision point was reachable and refusing, and the new rule had invalidated the entries as well [@zt-handbook-10-6]. A rule now meets the signal-freshness test and an audit stage before it can refuse anyone, and a refusal alert if it still does.
+The pilot showed why the second signal matters. When a rule required a posture signal fresher than the device-management service delivered, handhelds were refused stock access from opening, and by mid-morning every handheld in 30 stores was refused; the cache could not help, because the decision point was reachable and refusing, and the new rule had invalidated the entries as well [@zt-handbook-10-6]. The rule covered stock functions only, so the tills kept selling. A rule now meets the signal-freshness test and an audit stage before it can refuse anyone, and a refusal alert if it still does.
 
 # Governance {#sec-governance}
 
-Security architecture owns this reference architecture and the policy repository; the chief information security officer approves changes to it. Rules are proposed by pull request, reviewed by the owner of the resource class and released in stages: audit mode, one store, one region, the estate [@zt-handbook-10-1]. Each release runs the 140 access scenarios, the signal-freshness test and the revocation test, and a release on a peak trading day needs the store operations owner's approval [@zt-handbook-10-6]. The reference is reviewed every six months and after any incident in which a rule refused legitimate trading.
+Security architecture owns this reference architecture and the policy repository; the chief information security officer approves changes to it. Rules are proposed by pull request, reviewed by the owner of the resource class and released in stages: audit mode, one store, one region, the estate [@zt-handbook-10-1]. Each release runs the 140 access scenarios, the signal-freshness test and the revocation test, and a release on a peak trading day needs the store operations owner's approval [@zt-handbook-10-6].
+
+@fig-rule-release shows who can stop a rule. The pipeline refuses to skip a stage: in the pilot, one region was the smallest target it could release to, and the one-store stage existed only on paper.
+
+```diagram
+type: swimlane
+orientation: landscape
+id: fig-rule-release
+title: "The path of a rule from proposal to every store"
+alt: "Swimlane with four lanes. Security architecture proposes a rule. The owner of the resource class reviews it. The release pipeline runs the access scenarios and the freshness and revocation tests, then evaluates the rule in audit mode without refusing anyone. The resource class owner decides whether the audit shows refusals of legitimate work. If so, security architecture corrects the rule and it starts again. If not, the store operations owner approves the release when it falls on a peak trading day, and the pipeline enforces it in one store, one region and then the estate."
+lanes:
+  - {id: sec, label: Security architecture}
+  - {id: owner, label: Resource class owner}
+  - {id: pipe, label: Release pipeline}
+  - {id: ops, label: Store operations owner}
+steps:
+  - {id: propose, lane: sec, kind: task, label: "Propose the rule", at: 0}
+  - {id: review, lane: owner, kind: task, label: "Review the rule", at: 0}
+  - {id: audit, lane: pipe, kind: task, label: "Tests, then audit mode", at: 1}
+  - {id: check, lane: owner, kind: decision, label: "Blocks work?", at: 2}
+  - {id: fix, lane: sec, kind: task, label: "Correct the rule; start again", at: 2}
+  - {id: peak, lane: ops, kind: task, label: "Approve if a peak day", at: 3}
+  - {id: enforce, lane: pipe, kind: task, label: "Enforce: one store, region, estate", at: 4}
+flows:
+  - {from: propose, to: review}
+  - {from: review, to: audit}
+  - {from: audit, to: check}
+  - {from: check, to: fix, label: "yes"}
+  - {from: check, to: peak, label: "no"}
+  - {from: peak, to: enforce}
+```
+
+The reference is reviewed every six months and after any incident in which a rule refused legitimate trading.
 
 

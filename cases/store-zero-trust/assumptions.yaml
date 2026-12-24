@@ -45,14 +45,19 @@ assumptions:
     why: "The handbook describes the design and its failure, not how the fleet is operated."
     status: proposed
   - id: pilot-times
-    value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning); the rule released to the whole region at once; test devices that always carried a current posture report; the audit stage before enforcement"
+    value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning); the rule released to the whole region at once because the pipeline had no one-store stage, although the February deck had promised one; test devices that always carried a current posture report; the audit stage before enforcement"
     used_in: [migration-plan]
     why: "The handbook says by mid-morning and within 40 minutes, without clock times."
     status: proposed
   - id: cache-rules
-    value: "cache read only when the decision point is unreachable; entries per person, device and resource class; hourly re-evaluation of active sessions while online; idle lock after 5 minutes and sign-out at docking; the PIN verifier kept on the handheld for the shift, so that only the person already signed in can unlock it offline"
+    value: "cache read only when the decision point is unreachable; entries per person, device and resource class; hourly re-evaluation of active sessions while online; idle lock after 5 minutes and sign-out at docking; the PIN verifier kept in the device's hardware-backed key store for the shift and erased after five wrong attempts, so that only the person already signed in can unlock it offline"
     used_in: [reference-arch, adr, migration-plan]
     why: "The handbook gives a 4-hour cache of decisions and posture and a decision per new session; the refresh, expiry behaviour and shared-device handover are this design's refinements."
+    status: proposed
+    - id: tills
+    value: "about 1,300 tills and self-checkouts in the 180 stores, inferred from about 1,600 payment terminals over 220 stores with one terminal per till; cashiers sign in with badge and PIN; the tills reach the store system only through the gateway; an offline mode of up to 2 hours for cashiers on a signed daily roster; self-checkouts identified by device certificate only"
+    used_in: [case, reference-arch, adr, migration-plan, deck]
+    why: "The handbook names tills that trade offline with cached staff credentials (Section 18.3) and a 2-hour tolerance (10.6), without a till count or their path through the gateway."
     status: proposed
   - id: targets
     value: "programme targets set in February 2025: broad rules ten or fewer, posture in 95% or more of decisions, revocation targets per resource class, decision point availability 99.95% a month in two regions, trust algorithm per resource class"

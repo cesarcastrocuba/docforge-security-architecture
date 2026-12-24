@@ -25,6 +25,7 @@ the acquired chain is called Vantmoor Stores here, and the timing is illustrativ
 Store and warehouse staff do not work like office staff. Most have no corporate
 mailbox and no personal corporate device. They share about 1,900 handheld scanners
 across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 10)*.
+Cashiers share about 1,300 tills and self-checkouts *(assumed)*.
 
 ## 2. Business context and drivers
 
@@ -46,7 +47,7 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
 | --- | --- |
 | Directories | Three workforce directories, two identity providers, 11 trust and synchronization relationships, two of them two-way forest trusts *(handbook 6.6)* |
 | Identities | About 16,500 workforce identities for about 13,800 people *(handbook 6.6)* |
-| Store devices | Shared handhelds and back-office PCs that trust the store network *(handbook 10.6)* |
+| Store devices | Shared handhelds, back-office PCs *(handbook 10.6)* and tills *(assumed)* that trust the store network |
 | Privilege | Store managers are local administrators; 46 store support staff hold permanent administrative rights; 1,180 standing privileged role assignments *(handbook 7.6)* |
 | Store network | 46 broad store-network rules *(handbook 10.6)* |
 | Device posture | Not used in store access decisions *(handbook 10.6)* |
@@ -157,7 +158,8 @@ seconds *(handbook 10.6)*. In the first pilot region a Saturday policy release r
 a fresh posture signal that the device-management service updated only once a day;
 handhelds were refused stock access from opening, every handheld in 30 stores by
 mid-morning, and the rule was rolled back within 40 minutes of the incident
-*(handbook 10.6)*.
+*(handbook 10.6)*. The proposal had promised releases to one store first; the pipeline
+could not do it, and nobody had said so *(assumed)*.
 
 The September 2025 re-baseline cut wave 3 to the 32 stores that could finish before the
 peak freeze, and the last broad rules went in June 2026 *(assumed)*. The purple-team

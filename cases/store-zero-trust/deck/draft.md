@@ -36,7 +36,7 @@ Kicker: What the attack-path analysis found
 
 ## Devices
 - About 1,900 shared handhelds
-- About 900 back-office PCs
+- 900 back-office PCs, 1,300 tills
 
 ## Network
 - 46 broad store-network rules
@@ -91,7 +91,7 @@ Kicker: When the link fails
 Source: [@zt-handbook, Section 10.6]
 
 Note:
-Online, every new session is a fresh central decision, and active sessions are re-decided every hour, so an entry is at most about an hour old when the link fails. It expires 4 hours after its decision, which leaves staff at least about 3 hours. After that, offline tills carry sales within their 2-hour tolerance and stock functions stop. The 4 hours come from the handbook; the hourly re-decision is our own choice.
+Online, every new session is a fresh central decision, and active sessions are re-decided every hour, so an entry is at most about an hour old when the link fails. It expires 4 hours after its decision, which leaves staff at least about 3 hours. After that, and for a cashier who was not signed in, the tills' offline mode carries sales within the 2-hour tolerance; stock functions stop. The 4 hours come from the handbook; the hourly re-decision is our own choice.
 
 ---
 
@@ -159,12 +159,12 @@ Kicker: What it takes
 
 ## Store work
 - Up to 8 stores a week, overnight only
-- At most 11 handhelds and 5 PCs per store
+- Up to 11 handhelds, 5 PCs, 8 tills each
 
 Source: [@zt-assumptions]
 
 Note:
-Device counts come from the handbook's Appendix A.6. Team sizes, crews and the cutover rate are planning figures, not handbook facts. Hardware and licence costs come to the steering group with the pilot's business case; we do not quote a figure before the vendor selection for the gateway is done.
+Handheld and PC counts come from the handbook's Appendix A.6; the till count is inferred from the number of payment terminals. Team sizes, crews and the cutover rate are planning figures, not handbook facts. Hardware and licence costs come to the steering group with the pilot's business case; we do not quote a figure before the vendor selection for the gateway is done.
 
 ---
 
