@@ -35,7 +35,8 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
   *(handbook 7.6)*.
 - **Payment terminals are already segmented.** The enterprise roadmap segmented the
   terminals from every other store system; staff access is the next step
-  *(handbook 10.6)*.
+  *(handbook 10.6)*. A store firewall holds that segment until the site gateways
+  arrive *(assumed)*.
 - **Trading cannot wait.** Store sales tolerate 2 hours with offline tills, and a
   store connection can fail for hours *(handbook 10.6)*.
 
@@ -54,7 +55,7 @@ across shifts and use about 900 store back-office PCs *(handbook 10.6, Chapter 1
 
 A compromised back-office PC or a stolen handheld reaches every store system,
 because the network decides who is trusted. The chief information security
-officer's question: *how can each staff session be tied to a named person on a known
+officer asks: *how can each staff session be tied to a named person on a known
 device, decided centrally, without stopping a till queue or a picking wave when the
 store loses its connection?*
 
@@ -158,6 +159,13 @@ handhelds were refused stock access from opening, every handheld in 30 stores by
 mid-morning, and the rule was rolled back within 40 minutes of the incident
 *(handbook 10.6)*.
 
+The September 2025 re-baseline cut wave 3 to the 32 stores that could finish before the
+peak freeze, and the last broad rules went in June 2026 *(assumed)*. The purple-team
+exercise that followed reached only the store system's sign-in page *(handbook 10.6)*.
+Its success created a new dependency that nobody owned at first: once every store asks
+one central service for its decisions, that service belongs in the
+[cyber recovery plan](../cyber-recovery-vault/case.md).
+
 ## Principles the design is reviewed against
 
 - Never trust the network location; decide per session from signals.
@@ -169,5 +177,6 @@ mid-morning, and the rule was rolled back within 40 minutes of the incident
 The figures come from Sections 6.6, 7.6, 10.1, 10.4, 10.6 and 11.6 and Appendix A
 of the *Security Architecture Handbook* v1.0.0. The documents are dated in 2025, when
 the work happens in the story; the handbook they cite was published later, so its
-citations carry the release date. The architecture trilogy's enterprise is reused, not copied: see the
+citations carry the release date. The reference architecture's current version is dated
+July 2026, after the rollout, and is the only document here that reports results. The architecture trilogy's enterprise is reused, not copied: see the
 [enterprise architecture cases](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/).

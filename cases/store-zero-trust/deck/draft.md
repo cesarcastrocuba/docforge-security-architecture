@@ -63,12 +63,12 @@ Kicker: Three designs compared
 | :--- | :--- | :--- | :--- |
 | Store network as trust zone, MFA at login | No | Yes | Leaves the attack paths open |
 | Central identity-aware proxy only | Yes | No | Sales and stock stop when the link fails |
-| Enclave gateway per site with a cache {.highlight} | Yes | Yes, sales and stock for 4 hours | A gateway pair in 184 sites to run and protect |
+| Enclave gateway per site with a cache {.highlight} | Yes | Yes, sales and stock for 3 to 4 hours | A gateway pair in 184 sites to run and protect |
 
 Source: [@zt-handbook, Section 10.6]
 
 Note:
-The central proxy is what office staff use, and it works there (handbook Section 10.4). The gateway's running cost is a planning assumption of this case. In a store, a lost connection would stop sales and stock. The gateway asks the central decision point for every session while the link is up. Only when the decision point is unreachable does it fall back to cached decisions, which are valid for 4 hours. The site count is 180 stores and four distribution centres.
+The central proxy is what office staff use, and it works there (handbook Section 10.4). In a store, a lost connection would stop sales and stock. The gateway asks the central decision point for every session while the link is up. Only when the decision point is unreachable does it fall back to cached decisions, which are valid for 4 hours. The site count is 180 stores and four distribution centres.
 
 ---
 
@@ -78,7 +78,7 @@ Kicker: When the link fails
 
 ## Sales and stock
 - Cache read only when the decision point is unreachable
-- Known staff on known devices, up to 4 hours
+- Staff already signed in, for 3 to 4 hours
 
 ## Refunds, prices, administration
 - Refused while offline
@@ -91,7 +91,7 @@ Kicker: When the link fails
 Source: [@zt-handbook, Section 10.6]
 
 Note:
-Online, every new session is a fresh central decision. Offline, the gateway re-checks cached entries every hour against the posture it last saw, and entries expire 4 hours after the last central decision; the 4-hour and hourly figures are this case's assumptions. After that the store follows its continuity plan: offline tills carry sales for 2 hours more.
+Online, every new session is a fresh central decision, and active sessions are re-decided every hour, so an entry is at most about an hour old when the link fails. It expires 4 hours after its decision, which leaves staff at least about 3 hours. After that, offline tills carry sales within their 2-hour tolerance and stock functions stop. The 4 hours come from the handbook; the hourly re-decision is our own choice.
 
 ---
 
@@ -108,9 +108,7 @@ alt: "Attack tree with four alternatives to reach the stock application or the o
 nodes:
   - {id: goal, label: Reach stock or order back office from inside a store}
   - {id: ride, label: Ride a staff session from a compromised PC, parent: goal, feasibility: medium, mitigations: [Posture in each decision]}
-  - {id: stolen, label: Use a stolen handheld, parent: goal, gate: and}
-  - {id: device, label: Hold an enrolled handheld, parent: stolen, feasibility: medium, mitigations: [Certificate revoked when reported]}
-  - {id: badge, label: Hold a badge and its PIN, parent: stolen, feasibility: low, mitigations: [Idle lock and 10-hour session]}
+  - {id: stolen, label: "Steal a handheld, a badge and its PIN", parent: goal, feasibility: low, mitigations: [Certificate revoked when reported]}
   - {id: revoked, label: Use a revoked identity in an outage, parent: goal, gate: and}
   - {id: outage, label: Store link down, parent: revoked, feasibility: medium, mitigations: [Two links per store]}
   - {id: window, label: Revoked after last re-evaluation, parent: revoked, feasibility: low, mitigations: [Money functions fail closed]}
@@ -161,7 +159,7 @@ Kicker: What it takes
 
 ## Store work
 - Up to 8 stores a week, overnight only
-- About 11 handhelds and 5 PCs enrolled per store
+- At most 11 handhelds and 5 PCs per store
 
 Source: [@zt-assumptions]
 
@@ -189,7 +187,7 @@ Kicker: What we accept
 Source: [@zt-handbook, Section 10.4]
 
 Note:
-The availability target and gateway protections are this case's assumptions. A rule that wrongly refuses trading is the risk store operations care about most. Every release runs the 140 access scenarios, is staged one store, one region, then the estate, and can be rolled back within minutes by the on-call network lead with the security duty officer.
+The availability target and gateway protections are this case's assumptions. A rule that wrongly refuses trading is the risk store operations care about most. Every release runs the 140 access scenarios, is staged one store, one region, then the estate, and can be reverted from the policy repository.
 
 ---
 

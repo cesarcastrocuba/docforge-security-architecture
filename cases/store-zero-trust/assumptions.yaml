@@ -8,7 +8,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise so that books and cases can link to each other."
     status: proposed
   - id: rollout-calendar
-    value: "programme from 2025-03-03 to 2026-06-26; ADR dated 2025-02-14; five waves (pilot region of 30 stores; northern and central regions, 75 stores; southern and western regions, 75 stores; distribution centres and suppliers; store-network rules) with their decision dates"
+    value: "programme from 2025-03-03 to 2026-06-26; ADR dated 2025-02-14; five waves (pilot region of 30 stores; northern and central regions, 75 stores; southern region, 32 stores; western region, 43 stores, with distribution centres and suppliers; store-network rules) with their decision dates; purple-team exercise in July 2026; reference architecture 1.2.0 on 2026-07-31"
     used_in: [migration-plan, adr, reference-arch, deck]
     why: "The handbook gives the design, the first pilot region and the outcome, not the calendar or the regions."
     status: proposed
@@ -28,7 +28,7 @@ assumptions:
     why: "Consistent with the handbook's failure scenario, in which a rule release refused access in the pilot."
     status: proposed
   - id: peak-freeze
-    value: "no store change in the peak trading weeks (mid-November to early January)"
+    value: "no store change in the peak trading weeks (17 November 2025 to 9 January 2026)"
     used_in: [case, migration-plan, reference-arch]
     why: "The architecture cases use the same peak freeze; the security handbook does not state it for this programme."
     status: proposed
@@ -43,12 +43,12 @@ assumptions:
     why: "The handbook describes the design and its failure, not how the fleet is operated."
     status: proposed
   - id: pilot-times
-    value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning)"
+    value: "relative times in the pilot timeline (release before trading, refusals from opening, incident declared at mid-morning); the rule released to the whole region at once; test devices that always carried a current posture report; the audit stage before enforcement"
     used_in: [migration-plan]
     why: "The handbook says by mid-morning and within 40 minutes, without clock times."
     status: proposed
   - id: cache-rules
-    value: "cache read only when the decision point is unreachable; entries per person, device and resource class; hourly re-evaluation of active sessions while online; idle lock after 5 minutes and sign-out at docking"
+    value: "cache read only when the decision point is unreachable; entries per person, device and resource class; hourly re-evaluation of active sessions while online; idle lock after 5 minutes and sign-out at docking; the PIN verifier kept on the handheld for the shift, so that only the person already signed in can unlock it offline"
     used_in: [reference-arch, adr, migration-plan]
     why: "The handbook gives a 4-hour cache of decisions and posture and a decision per new session; the refresh, expiry behaviour and shared-device handover are this design's refinements."
     status: proposed
@@ -58,12 +58,17 @@ assumptions:
     why: "The handbook reports outcomes (9 rules, 97%) and gives revocation guidance (5 and 60 minutes); the targets set before the outcomes are illustrative."
     status: proposed
   - id: plan-rate
-    value: "cutover rate of up to 8 stores a week, crews, central team sizes, wave 3 cut to 40 stores and the western region after the peak freeze, regions and store counts per wave"
+    value: "cutover rate of up to 8 stores a week, crews, central team sizes, wave 3 cut to 32 stores with one reserve week and the western region after the peak freeze, last cutover before the freeze on 31 October 2025, regions and store counts per wave"
     used_in: [migration-plan]
     why: "The handbook does not give the rollout plan."
     status: proposed
+  - id: template-gateway
+    value: "until the site gateways arrive, a store firewall holds the terminal segment of the original stores; the standard site template rolled out in the acquired stores from January 2025 contains a gateway pair that filters segment traffic, and staff session enforcement is switched on there after the pilot"
+    used_in: [case, adr, reference-arch]
+    why: "The handbook describes the terminals of the original stores behind the enclave gateway and does not date the gateway decision against the card data programme."
+    status: proposed
   - id: gateway-protection
-    value: "gateway administered only through the privileged access path, signed policy bundles, gateway administration events forwarded"
+    value: "gateway administered only through the privileged access path, signed policy bundles, gateway administration events forwarded, two links per store"
     used_in: [reference-arch, adr, migration-plan]
     why: "The handbook names the gateway, not how it is protected."
     status: proposed
