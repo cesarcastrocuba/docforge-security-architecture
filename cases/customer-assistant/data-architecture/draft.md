@@ -31,14 +31,14 @@ document_control:
     - version: "1.2.0"
       date: "2026-06-26"
       author: "Data architect, customer"
-      changes: "After the goodwill-code weekend: audience label mandatory, unlabelled documents excluded from every index, discretionary codes out of the policy set, canary phrases in staff content"
+      changes: "After the goodwill-code weekend: audience label mandatory, unlabelled documents excluded from every index, discretionary codes out of the policy set, canary phrases until a second person approves a document for customers"
 ---
 
 # Scope {#sec-scope}
 
 This document describes the data of the customer assistant on Quillmere's website and app: what it reads, what it creates, who owns each part, for which purpose it is used, how long it is kept and how it is deleted. The assistant answers order questions, explains policies, starts returns and offers goodwill vouchers for late deliveries within policy [@asst-handbook-20-6]. Its access design is recorded in the decision record and its threats in the threat model; this document is the data view the data protection officer asked for as input to the DPIA, which personal data made necessary [@asst-handbook-20-6] and which was signed on 6 February 2026, before the launch [@asst-assumptions].
 
-The assistant brings no new source of customer data. It reads orders through the Orders API with a token derived from the customer's own session, and customer details through the customer data product, which already applies keyed pseudonyms, masked contact fields and purpose-based access to about 7.2 million customers [@asst-handbook-14-6]. What it does create is new: conversations, tool call records and a customer-facing index of policy content. These are the subject of most of this document.
+The assistant brings no new source of customer data. It reads orders through the tool gateway and the Orders API with a token derived from the customer's own session, and customer details through the customer data product, which already applies keyed pseudonyms, masked contact fields and purpose-based access to about 7.2 million customers [@asst-handbook-14-6]. What it does create is new: conversations, tool call records and a customer-facing index of policy content. These are the subject of most of this document.
 
 Out of scope: the customer data product's own design, the AI platform's shared components and the model provider's processing, which its contract governs.
 
@@ -68,7 +68,7 @@ Each use of the data has one stated purpose, registered in the purpose catalogue
 | :--- | :--- | :--- |
 | Serve the customer in the conversation | Orders, order notes, profile fields the customer can see | Contract |
 | Keep evidence of answers and actions | Conversations and tool call records, 90 days | Legitimate interest |
-| Investigate abuse and incidents | The same records, by security operations | Legitimate interest |
+| Investigate abuse and incidents | The same records, by security operations; the tool gateway's audit records, 13 months for returns and vouchers | Legitimate interest |
 | Improve answers | Conversations under a customer-service-analytics pseudonym, 13 months | Legitimate interest, with objection honoured |
 | Keep voucher records | Vouchers issued, with the order | Legal obligation (financial records) |
 
@@ -142,6 +142,7 @@ For this assistant, quality of the policy content is a security property: a wron
 | Dimension | Measure | Threshold | Owner |
 | :--- | :--- | :--- | :--- |
 | Validity | Policy documents with an audience label | 100%; unlabelled documents are excluded | Customer service content team |
+| Validity | Documents for customers with a second approval and no canary | 100%, checked at each build | Customer service content team |
 | Timeliness | Time from retiring a document to its removal from the index | Next nightly build | AI platform team |
 | Consistency | Index passages whose source version is current in the policy set | 100%, checked at each build | AI platform team |
 | Completeness | Answers with their sources and tool calls logged | 100% | Customer assistant team |
@@ -153,7 +154,9 @@ The thresholds are the case's own [@asst-assumptions]. A failed consistency chec
 
 # Metadata {#sec-metadata}
 
-Each entity above is registered in the data catalogue with its owner, steward, classification, purpose and retention. Policy documents carry their own business metadata in the content management system: owner, effective and expiry dates, audience and, since version 1.2, a canary phrase. The handbook's fix puts canary phrases in staff-only content [@asst-handbook-20-6]; here the content management system inserts one into every new document and removes it only when the owner sets the audience to customers, so an unlabelled or wrongly labelled document still carries one. Security operations is alerted at any hour if a canary phrase appears in a customer conversation.
+Each entity above is registered in the data catalogue with its owner, steward, classification, purpose and retention. Policy documents carry their own business metadata in the content management system: owner, effective and expiry dates, audience and, since version 1.2, a canary phrase. The handbook's fix puts canary phrases in staff-only content [@asst-handbook-20-6]; here the content management system inserts one into every new document, whatever its label. The phrase comes out only when the owner has set the audience to customers and a second person from the customer service content team has read the text and approved that audience. Documents made from a staff template or kept in a staff folder never lose it.
+
+The canary and the label catch different mistakes. An unlabelled document never enters an index, so its canary is not needed. A staff guide that its owner labels "customers" by mistake still carries the phrase, and the index pipeline refuses any document with one and tells its owner the same night. If a passage with a canary reaches a customer all the same, the output guardrail stops the answer and alerts security operations at any hour. Neither catches staff text pasted into a real customer document; the quarterly review of index sources looks for that [@asst-assumptions].
 
 # Security and Classification {#sec-security_and_classification}
 
@@ -176,15 +179,15 @@ Prompts sent to the model provider contain the signed-in customer's own data, th
 
 # Retention and Lifecycle {#sec-retention_and_lifecycle}
 
-Conversations and tool call records are kept for 90 days [@asst-handbook-20-6] and then deleted, not archived. Vouchers and returns are recorded by the systems that issue them, under financial and order retention, so their evidence does not depend on the logs. A conversation that becomes evidence in an incident, a complaint or a legal claim is copied to the case under a recorded legal hold, which an erasure request does not override while the claim lasts; the copy is deleted when the hold ends.
+Conversations and tool call records are kept for 90 days [@asst-handbook-20-6] and then deleted, not archived. Vouchers and returns are recorded by the systems that issue them, under financial and order retention, so their evidence does not depend on the logs. The tool gateway also writes each call to the audit log all acting agents share: account and order identifiers, tool, parameters, policy decision and result, without conversation text. Returns and vouchers stay there for 13 months, reads for 90 days. A conversation that becomes evidence in an incident, a complaint or a legal claim is copied to the case under a recorded legal hold, which an erasure request does not override while the claim lasts; the copy is deleted when the hold ends.
 
-Erasure requests reach the assistant through the deletion event of the privacy request service, which every new application holding personal data must support to pass architecture review [@asst-handbook-16-6]. The deletion handler removes the customer's conversations and tool call records by verified account identifier and returns a receipt as evidence; the privacy request service completes requests with a median of six days, and the assistant's handler acts within a day of the event [@asst-assumptions]. The pseudonymized analytics extract, kept for 13 months, follows the same event: the handler deletes the customer's rows under the analytics pseudonym, which the customer data product resolves for it. Backups of the log store expire after 35 days, and the deletion log is reapplied after any restore, as the privacy request service requires [@asst-handbook-16-6].
+Erasure requests reach the assistant through the deletion event of the privacy request service, which every new application holding personal data must support to pass architecture review [@asst-handbook-16-6]. The deletion handler removes the customer's conversations and tool call records by verified account identifier and returns a receipt as evidence; the privacy request service completes requests with a median of six days, and the assistant's handler acts within a day of the event [@asst-assumptions]. The pseudonymized analytics extract, kept for 13 months, follows the same event: the handler deletes the customer's rows under the analytics pseudonym, which the customer data product resolves for it. The audit records of returns and vouchers stay until their 13 months end, because they are the evidence against voucher abuse; the DPIA records that decision and the customer is told in the receipt. Backups of the log store expire after 35 days, and the deletion log is reapplied after any restore, as the privacy request service requires [@asst-handbook-16-6].
 
 Index passages have no retention of their own: they exist while their source version is current and are rebuilt, not edited.
 
 # Integration and Interoperability {#sec-integration_and_interoperability}
 
-The assistant integrates through existing contracts: the Orders API with delegated tokens, the customer data product's purpose-based views, the voucher service's policy engine and the privacy request service's deletion event. It holds no copy of customer or order data outside its 90-day logs, so it adds none of the unofficial copies the customer data product spent nine months removing [@asst-handbook-14-6].
+The assistant integrates through existing contracts: the tool gateway with delegated tokens for the Orders API and the voucher service, the customer data product's purpose-based views, the voucher service's policy engine and the privacy request service's deletion event. Outside its 90-day logs it keeps customer data in two places: the pseudonymized analytics extract, for 13 months, and the audit records of returns and vouchers, also for 13 months. Both are registered in the catalogue with an owner and a retention, so neither is one of the unofficial copies the customer data product spent nine months removing [@asst-handbook-14-6].
 
 Two alternatives were rejected. Giving the assistant a nightly extract of orders would have made answers faster to build but created a new copy of personal data with its own deletion problem. Indexing the whole policy set and filtering at query time by audience would have kept one index, but a missing filter, like a missing label, would expose staff content; separate indexes by audience make the mistake visible at build time instead.
 

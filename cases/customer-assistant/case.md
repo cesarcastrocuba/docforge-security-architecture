@@ -36,7 +36,9 @@ new application holding personal data must join *(handbook 16.6)*.
   questions; the business case rests on resolving contacts without staff
   *(handbook 20.6)*.
 - **Regulation.** The assistant is not high-risk under the AI Act, but the
-  transparency duty applies, and personal data requires a DPIA *(handbook 20.6)*.
+  transparency duty covers it, and personal data requires a DPIA *(handbook 20.6)*.
+  The duty (Article 50) applies from 2 August 2026, five months after the launch; the
+  retailer tells customers from the first day that they are talking to an AI *(assumed)*.
 - **Brand and money.** Harmful content under the retailer's brand, voucher fraud and
   floods of expensive requests on sale days are business risks, not only security ones
   *(handbook 20.6)*.
@@ -49,6 +51,7 @@ new application holding personal data must join *(handbook 16.6)*.
 | Erasure | Median completion 6 days; 97% without manual tasks *(handbook 16.6)* |
 | AI platform | Model gateway, retrieval and evaluation shared with the contact centre's assistant *(handbook 20.6)* |
 | Back-office API | The contact centre's order API, used with service accounts *(handbook 20.6)* |
+| Acting agents | One in production, the [contact-centre agent](../contact-centre-agent/case.md); its pattern is the reference architecture for every agent that acts *(assumed)* |
 
 ## 4. The problem
 
@@ -132,7 +135,9 @@ access were enforced outside the model. Three months after launch, a staff-only
 goodwill guide with discretionary codes reached the customer index because its audience
 label was missing; about 2,100 codes were redeemed over a weekend, costing about 38,000
 euros. The threat model had named the missing label in April and proposed to make it
-mandatory, without an owner or a date *(assumed)*. After six months the assistant resolved about 34% of order contacts without
+mandatory, without an owner or a date *(assumed)*. A label is now mandatory, and a
+document is opened to customers only when a second person has approved it *(assumed)*.
+After six months the assistant resolved about 34% of order contacts without
 staff *(handbook 20.6)*.
 
 ## Provenance

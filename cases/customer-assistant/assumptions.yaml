@@ -25,12 +25,12 @@ assumptions:
     why: "The handbook lists the threat categories and controls, not a rated threat list."
     status: proposed
   - id: data-design
-    value: "the entity catalogue, owners, stewards, classifications and retention values beyond the 90 days of conversation logs; purposes and legal bases recorded in the DPIA; volumes of about 60,000 conversations a month, 1.5 tool calls per conversation, about 180,000 conversations held and about 45 documents for customers in the policy set; quality thresholds; the deletion handler acting within a day of the event; the analytics extract kept 13 months under its own pseudonym; masking of card numbers by the input guardrail; legal holds; a canary phrase in every new document until its owner marks it for customers"
+    value: "the entity catalogue, owners, stewards, classifications and retention values beyond the 90 days of conversation logs; purposes and legal bases recorded in the DPIA; volumes of about 60,000 conversations a month, 1.5 tool calls per conversation, about 180,000 conversations held and about 45 documents for customers in the policy set; quality thresholds; the deletion handler acting within a day of the event; the analytics extract kept 13 months under its own pseudonym; masking of card numbers by the input guardrail; legal holds; a canary phrase in every new document until a second person approves it for customers, and always in staff templates and folders; the index pipeline refusing documents that carry one; agent audit records of returns and vouchers kept 13 months"
     used_in: [data-architecture]
     why: "The handbook gives the 90-day log retention, the deletion event rule and the customer data product's protections, not the assistant's data catalogue."
     status: proposed
   - id: action-controls
-    value: "token exchange details (audience, per-tool scopes, lifetime of minutes, actor claim, token kept out of the model's context); customer confirmation of returns and vouchers built from the tool's parameters; schema validation of the summarizer's output; delay status taken from the Orders API; text-only answers with links to the retailer's domains; the model pinned by version at the gateway; append-only logs"
+    value: "the assistant's place in the reference architecture for acting agents of October 2025 (contact-centre agent case): registry entry, tool gateway, a five-minute token for the gateway exchanged again per API, shared audit log; per-tool scopes, actor claim, token kept out of the model's context; one return per order line; customer confirmation of returns and vouchers built from the tool's parameters; schema validation of the summarizer's output; delay status taken from the Orders API; text-only answers with links to the retailer's domains; the model pinned by version at the gateway; append-only logs"
     used_in: [adr, threat-model, data-architecture]
     why: "The handbook names token exchange, four tools, the policy engine and the summarizer, not these details."
     status: proposed
@@ -45,7 +45,7 @@ assumptions:
     why: "The handbook says the codes were redeemed over a weekend before monitoring flagged the spike, not at what times."
     status: proposed
   - id: board-asks
-    value: "the AI governance board consulted on the tier in November 2025 (bounded actions keep the tier; refunds come back to the board); quarterly red-team reports to the board; redemption alerts on call at any hour; the head of customer operations accountable for audience labels; quarterly review of index sources; new tools, starting with address changes for undelivered parcels, through the board with an updated threat model"
+    value: "the AI governance board consulted on the tier in November 2025 (bounded actions keep the tier; refunds come back to the board); quarterly red-team reports to the board; redemption alerts on call at any hour; the head of customer operations accountable for audience labels; quarterly review of index sources; the statement that customers talk to an AI from the launch, before Article 50 of the AI Act applies on 2 August 2026; new tools, starting with address changes for undelivered parcels, through the board with an updated threat model"
     used_in: [adr, deck]
     why: "The handbook gives the fixes after the incident, not the governance board's decisions."
     status: proposed

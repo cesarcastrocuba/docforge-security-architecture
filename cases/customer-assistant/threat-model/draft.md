@@ -34,12 +34,12 @@ document_control:
     - version: "1.3.0"
       date: "2026-06-26"
       author: "Security architecture"
-      changes: "After the goodwill-code weekend of 5 to 8 June: audience label mandatory and enforced by the pipeline, T-07 re-rated, T-19 added for discretionary codes, content questions added to the monthly red team"
+      changes: "After the goodwill-code weekend of 5 to 8 June: audience label mandatory and enforced by the pipeline, second approval and canary phrases, T-07 re-rated, T-19 added for discretionary codes, content questions added to the monthly red team"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
 
-This model covers the customer assistant on Quillmere's website and app: the assistant's orchestrator, the model gateway with its guardrails and limits through which every model call goes, the summarizer for third-party text, the four tools and the APIs behind them, the customer policy index and the pipeline that builds it, and the conversation logs [@asst-handbook-20-6]. The AI platform's own components are modelled by the platform team; this model takes them as given. It follows the four questions of the OWASP Threat Modeling process and applies STRIDE to each element of the data-flow diagrams. Each threat is also mapped to the OWASP Top 10 for LLM Applications [@asst-owasp-llm] and to MITRE ATLAS techniques [@asst-atlas], which the red team uses to write its scenarios.
+This model covers the customer assistant on Quillmere's website and app: the assistant's orchestrator, the model gateway with its guardrails and limits through which every model call goes, the summarizer for third-party text, the tool gateway with the four tools and the APIs behind them, the customer policy index and the pipeline that builds it, and the conversation logs [@asst-handbook-20-6]. The AI platform's own components are modelled by the platform team; this model takes them as given. It follows the four questions of the OWASP Threat Modeling process and applies STRIDE to each element of the data-flow diagrams. Threats that fall under a category of the OWASP Top 10 for LLM Applications [@asst-owasp-llm] are mapped to it and, where one fits, to MITRE ATLAS techniques [@asst-atlas]; the red team uses both to write its scenarios.
 
 <!-- standards -->
 
@@ -83,7 +83,7 @@ elements:
   - {id: assistant, kind: process, label: 1. Assistant orchestrator, at: [1, 1]}
   - {id: gateway, kind: process, label: 2. Model gateway, at: [1, 2]}
   - {id: customer, kind: external, label: Customer, at: [1, 0]}
-  - {id: tools, kind: process, label: 4. Tools, at: [2, 1]}
+  - {id: tools, kind: process, label: 4. Tool gateway, at: [2, 1]}
   - {id: summarizer, kind: process, label: 3. Summarizer, at: [2, 2]}
   - {id: logs, kind: store, label: D2 Conversation logs, at: [2, 0]}
   - {id: orders, kind: external, label: Orders API and policy engine, at: [3, 1]}
@@ -101,7 +101,7 @@ relations:
   - {from: summarizer, to: assistant, label: validated summary}
   - {from: assistant, to: tools, label: tool calls}
   - {from: tools, to: assistant, label: tool results}
-  - {from: tools, to: orders, label: "customer's token, request"}
+  - {from: tools, to: orders, label: "token for one API"}
   - {from: orders, to: tools, label: "own orders, decisions"}
   - {from: orders, to: summarizer, label: "order notes, case emails"}
   - {from: assistant, to: logs, label: "conversation, sources, tool calls"}
@@ -138,8 +138,9 @@ relations:
 | Customer to orchestrator | Messages | Signed-in session; rate-limited per customer and session; screened at the gateway before any model sees it |
 | Gateway to model provider | Prompts with context | No training on prompts; EU processing; only the customer's own data and the notes on their orders; card numbers masked |
 | Orders API to summarizer | Order notes, case emails | Text is data; the summarizer has no tools; its output is validated against a schema |
-| Tools to Orders API and policy engine | Tool calls | The customer's delegated token; decisions by the engine from the API's own data, not the model's |
-| Policy set to customer index | Documents | Only current documents that their owner has labelled for customers; no label, no index |
+| Orchestrator to tool gateway | Tool calls | A token naming the customer and the assistant, with the gateway as audience; only the four tools of the registry entry |
+| Tool gateway to Orders API and policy engine | Authorized calls | A second token for that one API, same customer and assistant; decisions by the engine from the API's own data, not the model's |
+| Policy set to customer index | Documents | Only current documents labelled for customers and approved as such by a second person; no label, or a canary still in the text, no index |
 
 : Trust boundaries {#tbl-boundaries}
 
@@ -166,7 +167,7 @@ Ratings use the OWASP likelihood and impact scale on three levels, before and af
 
 : Threats by OWASP LLM risk and ATLAS technique {#tbl-llm-mapping}
 
-The categories come from the OWASP list [@asst-owasp-llm] and the technique ids from ATLAS [@asst-atlas]. The mapping keeps the red team's scenarios tied to the threats they test.
+The categories come from the OWASP list [@asst-owasp-llm] and the technique ids from ATLAS [@asst-atlas]. No ATLAS technique is given for T-07: nobody attacks the index in it, the content arrives by a mistake. T-10 (a disputed action), T-13 (a stolen customer session) and T-17 (altered logs) are threats to any web application and have no LLM category.
 
 ## How an attacker would abuse the assistant {#sec-attack-tree}
 
@@ -176,7 +177,7 @@ The categories come from the OWASP list [@asst-owasp-llm] and the technique ids 
 type: attack-tree
 id: fig-attack-tree
 title: "Abuse the customer assistant"
-alt: "Attack tree. An attacker abuses the assistant to get money, by asking for vouchers beyond policy, answered by the policy engine, or by planting an instruction in an order note to trigger an action, answered by customer confirmation; to get data, by asking for another customer's order, answered by the delegated token, or by drawing internal content out of the index, answered by indexing only documents labelled for customers; or to deny service by flooding it on a sale day, answered by rate limits and a budget."
+alt: "Attack tree. An attacker abuses the assistant to get money, by asking for vouchers beyond policy, answered by the policy engine, or by planting an instruction in an order note to trigger an action, answered by customer confirmation; to get data, by asking for another customer's order, answered by the delegated token, or by drawing internal content out of the index, answered by indexing only documents labelled for customers and approved by a second person; or to deny service by flooding it on a sale day, answered by rate limits and a budget."
 nodes:
   - {id: goal, label: "Abuse the customer assistant"}
   - {id: money, label: "Get money", parent: goal}
@@ -184,18 +185,18 @@ nodes:
   - {id: voucher, label: "Ask for vouchers beyond policy", parent: money, feasibility: high, mitigations: ["Policy engine"]}
   - {id: note, label: "Plant an instruction in a note", parent: money, feasibility: medium, mitigations: ["Customer confirmation"]}
   - {id: other, label: "Ask for another customer's order", parent: data, feasibility: medium, mitigations: ["Delegated token"]}
-  - {id: internal, label: "Draw internal content from the index", parent: data, feasibility: medium, mitigations: ["Label mandatory"]}
+  - {id: internal, label: "Draw internal content from the index", parent: data, feasibility: medium, mitigations: ["Label and second approval"]}
   - {id: flood, label: "Flood it on a sale day", parent: goal, feasibility: medium, mitigations: ["Rate limits and budget"]}
 ```
 
-Feasibility is rated against a model with no controls. Most leaves rest on identity and code; the index leaf rests on people deciding which documents are for customers, which is why T-07 keeps a medium residual even with the label enforced.
+Feasibility is rated against a model with no controls. Most leaves rest on identity and code; the index leaf rests on people deciding which documents are for customers, which is why T-07 keeps a medium residual even with the label and the second approval.
 
 # Mitigations {#sec-mitigations}
 
 | Control | Threats | Where it is enforced |
 | :--- | :--- | :--- |
-| Delegated token by token exchange, scoped per tool | T-01, T-03, T-10, T-13 | Identity provider and Orders API |
-| Four tools, no refund or address change | T-01, T-04 | Tool layer |
+| Delegated token by token exchange, then one token per API | T-01, T-03, T-10, T-13 | Customer identity provider, tool gateway and Orders API |
+| Four tools in the registry entry, no refund or address change | T-01, T-04 | Tool gateway |
 | Customer confirmation before a return or voucher | T-18 | Website, from the tool's parameters |
 | Policy engine on vouchers, with the API's delay status | T-02, T-04 | Voucher service |
 | Summarizer without tools, schema-validated output | T-02 | Separate component |
@@ -204,15 +205,16 @@ Feasibility is rated against a model with no controls. Most leaves rest on ident
 | Model pinned by version, evaluation before change | T-16 | Gateway |
 | Customer index from current documents of the policy set | T-07, T-08 | Index pipeline |
 | Mandatory audience label; unlabelled documents in no index | T-07 | Content management system and index pipeline, each on its own |
-| Canary phrase in every document not marked for customers | T-07, T-19 | Output guardrail; alert at any hour |
+| Second person approves the audience "customers" | T-07, T-19 | Content management system |
+| Canary phrase in every document until that approval, and always in staff templates and folders | T-07, T-19 | Index pipeline refuses the document; output guardrail alerts at any hour |
 | Discretionary codes kept in the staff tool, with redemption alerts | T-19 | Staff tool and voucher service |
 | Rate limits, budget, bot signals | T-05 | Gateway and edge |
-| Append-only logs with sources and tool calls | T-09, T-10, T-17 | Log store |
+| Append-only logs with sources and tool calls | T-09, T-10, T-17 | Log store; the tool gateway's audit log |
 | Monthly red team | T-01, T-02, T-07, T-12, T-15 | Security architecture |
 
 : Controls and the threats they answer {#tbl-controls}
 
-The guardrails are the only controls inside the model's path, and they stop about 88% of attempts in testing [@asst-handbook-20-6]; every control that keeps an unblocked injection harmless is outside the model. That is the design's main claim, and the red team tests it every month.
+The guardrails are the only controls inside the model's path, and they stop about 88% of attempts in testing [@asst-handbook-20-6]; every control that stops an unblocked injection from acting is outside the model. That is the design's main claim, and the red team tests it every month.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -220,12 +222,12 @@ The guardrails are the only controls inside the model's path, and they stop abou
 | :--- | :--- | :--- | :--- | :--- |
 | T-02 | Medium | Validation limits the summary's fields, but an attacker can still choose plausible values within them | Customer assistant team | Allow-lists reviewed with each red-team run |
 | T-05 | Medium | Limits protect the budget but a flood still pushes customers to staff | AI platform team | Load test before the November sales |
-| T-07 | Medium | The label is now mandatory, but a wrong label passes every check until an answer shows the canary or a customer notices | Head of customer operations | Index sources reviewed every quarter, first in September 2026 |
+| T-07 | Medium | A document wrongly marked for customers by one person keeps its canary and the pipeline refuses it. Two people can still agree on a wrong audience, and staff text copied into a customer document brings no canary with it | Head of customer operations | Index sources reviewed every quarter, first in September 2026; the reviewer reads the text, not the label |
 | T-12 | Medium, accepted | Guardrails miss some jailbreaks; off-topic answers are possible though bounded | Head of customer operations | Acceptance reviewed in December 2026 |
 
 : Residual risk {#tbl-residual}
 
-The head of customer operations, who owns the brand risk of what the assistant says, accepted T-12 with monthly red-team runs, on the design authority's advice. T-07 stays medium because the control still depends on content decisions made outside the assistant team. T-19 is low: codes no longer sit in any document, and a redemption spike raises an alert at any hour instead of waiting for Monday.
+The head of customer operations, who owns the brand risk of what the assistant says, accepted T-12 with monthly red-team runs, on the design authority's advice. T-07 stays medium because the control still depends on content decisions made outside the assistant team. The two controls answer different mistakes: the mandatory label catches the document nobody labelled, as in June, and the canary with its second approval catches the one somebody labelled wrongly. T-19 is low: codes no longer sit in any document, and a redemption spike raises an alert at any hour instead of waiting for Monday.
 
 # Assumptions {#sec-assumptions}
 

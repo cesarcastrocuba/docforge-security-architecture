@@ -52,7 +52,7 @@ Kicker: Where each rule is enforced
 - Orders API returns their orders only
 
 ## Actions
-- Four tools, no refunds
+- Tool gateway: four tools, no refunds
 - Voucher amounts set by the policy engine
 
 ## Content
@@ -141,13 +141,13 @@ Kicker: Why it happened and what changed
 
 ## Codes and detection
 - Discretionary codes in a staff tool
-- Canary in every new document
+- Two people open a document to customers
 - Redemption alerts at any hour
 
 Source: [@asst-handbook-20-6]
 
 Note:
-The handbook's fix puts canary phrases in staff-only content. We insert one in every new document and remove it only when the owner marks it for customers, so a missing label, the June failure, still carries one. Redemption monitoring took until Monday to flag the spike; it now alerts on call at any hour when redemptions pass a threshold.
+The handbook's fix puts canary phrases in staff-only content. A missing label, the June failure, now keeps a document out of every index. A wrong label is the next failure to expect, so every new document carries a canary phrase until a second person approves it for customers, and the index pipeline refuses any document that still has one. Redemption monitoring took until Monday to flag the spike; it now alerts on call at any hour when redemptions pass a threshold.
 
 ---
 
