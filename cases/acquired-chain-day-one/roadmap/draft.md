@@ -44,7 +44,7 @@ Four drivers shape it:
 
 # Baseline Architecture {#sec-baseline_architecture}
 
-The baseline is the acquired estate on 1 December 2024, 30 days after closing. On Day 1 it received endpoint detection on all endpoints and servers, reset privileged credentials, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre [@day1-handbook-19-6]. @fig-zone shows how the two estates are joined.
+The baseline is the acquired estate on 1 December 2024, 30 days after closing. On Day 1 it received endpoint detection on all endpoints and servers, new credentials for every administrator, multi-factor authentication on remote access and email, and log forwarding to the acquirer's security operations centre [@day1-handbook-19-6]. The credentials of privileged service accounts followed as a second batch on Day 3 [@day1-assumptions]. @fig-zone shows how the two estates are joined.
 
 ```diagram
 type: c4-container
@@ -71,7 +71,7 @@ relations:
   - {from: zone, to: apps, label: "Allowed flows", technology: "HTTPS, SMTP"}
 ```
 
-The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the Day-1 reset and alerts on privileged sign-ins) [@day1-handbook-2-6].
+The connection zone keeps the estates apart: nothing crosses except the nine flows, and every flow has an owner and a check it passed. It is also one of the bridges that hold three gaps until their packages close them: the flat store networks (with endpoint detection), the separate directory (with the trust limited to three applications and its logs in the security operations centre) and standing privilege (with the first credential resets and alerts on privileged sign-ins) [@day1-handbook-2-6].
 
 # Target Architecture {#sec-target_architecture}
 
@@ -158,20 +158,20 @@ Both trusts were removed by that date. One application had not finished its move
 
 ## The Day-3 price failure {#sec-day3}
 
-The first risk is not hypothetical. On the third day after closing, the reset of privileged credentials in the acquired directory included a service account that distributed nightly price and promotion files to the 40 acquired stores. Nobody had recorded it as a dependency. @fig-day3 follows the failure from the reset to the changes it caused [@day1-handbook-19-6].
+The first risk is not hypothetical. Administrators had received new credentials on Day 1. The second batch, on the third day after closing, reset the privileged service accounts of the acquired directory, and one of them distributed nightly price and promotion files to the 40 acquired stores. Nobody had recorded it as a dependency. @fig-day3 follows the failure from the reset to the changes it caused [@day1-handbook-19-6].
 
 ```diagram
 type: incident-timeline
 id: fig-day3
 title: "Day 3: a credential reset stops the nightly price files"
-alt: "Timeline. On the evening of Day 3 the privileged credential reset includes the price distribution service account. That night the price and promotion job cannot sign in. At opening the 40 acquired stores trade with the previous day's prices and without the week's promotions. Staff apply discounts by hand at the tills. The account is restored and the files resent about four hours later. The review adds service account discovery before any reset, staged resets with named application owners and the price flow on the Day-1 runbook's critical path."
+alt: "Timeline. On the evening of Day 3 the second batch of credential resets, for service accounts, includes the price distribution account. That night the price and promotion job cannot sign in. At opening the 40 acquired stores trade with the previous day's prices and without the week's promotions. Staff apply discounts by hand at the tills. The account is restored and the files resent about four hours later. The review adds service account discovery before any reset, staged resets with named application owners and the price flow on the Day-1 runbook's critical path."
 phases:
   - {id: change, label: Change}
   - {id: detect, label: Detect}
   - {id: respond, label: Respond}
   - {id: recover, label: Recover}
 events:
-  - {id: reset, time: "Day 3 evening", label: Privileged reset includes price service account, phase: change}
+  - {id: reset, time: "Day 3 evening", label: Service account reset includes the price job, phase: change}
   - {id: job, time: "Night", label: Price and promotion job cannot sign in, phase: change}
   - {id: open, time: "Opening", label: 40 stores open with old prices, kind: milestone, phase: detect}
   - {id: manual, time: "Opening", label: Staff apply discounts by hand, kind: action, phase: respond}
@@ -191,8 +191,8 @@ The first year closed on 1 November 2025 without a security incident that crosse
 | :--- | :--- | :--- |
 | SW-01 | End of 2025 | Practice, awareness and the joint response plan in place; clauses signed as contracts renew |
 | SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6] |
-| SW-03 | Second quarter of 2026 | On course; both temporary trusts removed; directory still in use |
-| SW-04 | End of 2025 | On course to finish before the platform contract ends in December; no margin beyond that month |
+| SW-03 | Second quarter of 2026 | On course; both temporary trusts removed; directory still in use. Files are classified and labelled when their owner moves them; about half have moved (A.5.12, A.5.13) |
+| SW-04 | End of 2025 | On course to finish before the platform contract ends in December; no margin beyond that month. The webshop's tests have used masked copies since 28 March 2025, inside tranche 1, and the hosting partner confirmed in writing that the old copies are deleted (A.8.11, A.8.33) |
 | SW-05 | End of 2025 | In its last region |
 | SW-06 | End of June 2025 | Done in 40 stores. The segmentation test in August found an unmanaged signage player on a statically configured terminal port; 14 more static exceptions were removed by 26 September [@day1-handbook-11-6] |
 | SW-07 | End of 2025 | Restore tests under way |

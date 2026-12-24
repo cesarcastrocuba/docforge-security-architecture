@@ -55,7 +55,7 @@ The target is the acquirer's own security architecture at the end of the third t
 
 | Standard | Result | Building blocks |
 | :--- | :--- | :--- |
-| S-01 Endpoint detection on every endpoint and server | Met (Day 1, 99% in three weeks) | T-04 |
+| S-01 Endpoint detection on at least 98% of endpoints and servers, every exception listed with a replacement date | Met (deployed on Day 1, 99% in three weeks) | T-04 |
 | S-02 Security logs collected centrally | Met (Day 1) | T-05 |
 | S-03 Estates joined only through filtered, owned flows | Met (connection zone) | — |
 | S-04 One workforce identity per person, driven by human resources | Gap, bridged | A-01, A-02 |
@@ -76,7 +76,7 @@ The target is the acquirer's own security architecture at the end of the third t
 
 : Result of the 30-day assessment against the 18 critical standards {#tbl-standards}
 
-Eight standards were met and ten were not. The ten unmet standards break down into the 11 gaps of the building blocks below: S-04 and S-11 each need two blocks, while S-08 and S-09 share one [@day1-handbook-2-6]. Three gaps were bridged on Day 1 [@day1-handbook-2-6]: the separate directory (A-01) by a trust limited to three acquirer applications and the directory's logs in the acquirer's security operations centre, standing privilege (A-03) by the Day-1 reset of privileged credentials and alerts on privileged sign-ins, and the flat store networks (T-01) by endpoint detection and the connection zone, which keeps the stores out of the acquirer's networks. Six of the eight met standards were met only because of work done for closing: the exposed services the target closed as a deal condition (S-13), and what Day 1 installed, namely detection and the inventory it yields (S-01, S-18), log collection (S-02), the connection zone (S-03) and multi-factor authentication (S-05) [@day1-handbook-19-6]. Without the Day-1 programme the acquired chain would have met two of 18.
+Eight standards were met and ten were not. The ten unmet standards break down into the 11 gaps of the building blocks below: S-04 and S-11 each need two blocks, while S-08 and S-09 share one [@day1-handbook-2-6]. Three gaps were bridged on Day 1 [@day1-handbook-2-6]: the separate directory (A-01) by a trust limited to three acquirer applications and the directory's logs in the acquirer's security operations centre, standing privilege (A-03) by the reset of privileged credentials in the first three days and alerts on privileged sign-ins, and the flat store networks (T-01) by endpoint detection and the connection zone, which keeps the stores out of the acquirer's networks. Six of the eight met standards were met only because of work done for closing: the exposed services the target closed as a deal condition (S-13), and what Day 1 installed, namely detection and the inventory it yields (S-01, S-18), log collection (S-02), the connection zone (S-03) and multi-factor authentication (S-05) [@day1-handbook-19-6]. Without the Day-1 programme the acquired chain would have met two of 18.
 
 # Gap Matrices {#sec-gap_matrix}
 

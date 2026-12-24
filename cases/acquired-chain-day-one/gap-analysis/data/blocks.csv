@@ -7,7 +7,7 @@ D-02,Customer identity platform of the acquirer,data,yes,yes,,,,,
 D-03,Card data readable on acquired store networks,data,yes,no,eliminate,information,Validated point-to-point encryption terminals,T-03,SW-06
 A-01,Acquired workforce directory,application,yes,no,eliminate,,Consolidation into one cloud identity provider; bridged by a trust limited to three applications and directory logs in the SOC,A-02,SW-03
 A-02,One workforce identity provider,application,no,yes,develop,tools,Human resources drives one identity per person,,SW-03
-A-03,Standing privilege on acquired servers and PCs,application,yes,no,eliminate,process,Tiering and just-in-time elevation; bridged by the Day-1 credential reset and alerts on privileged sign-ins,,SW-05
+A-03,Standing privilege on acquired servers and PCs,application,yes,no,eliminate,process,Tiering and just-in-time elevation; bridged by the first credential resets and alerts on privileged sign-ins,,SW-05
 A-04,Unmanaged supplier remote access,application,yes,no,eliminate,tools,Suppliers on named accounts with per-session approval; the dormant tool found in week one removed,,SW-05
 A-05,End-of-life acquired webshop,application,yes,no,eliminate,,Retired once its customers have moved,D-01,SW-08
 T-01,Flat store networks in 40 stores,technology,yes,no,eliminate,facilities,Standard site template with enclave gateways and network access control; bridged by endpoint detection and the connection zone,,SW-06
