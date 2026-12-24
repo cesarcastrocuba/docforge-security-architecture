@@ -124,7 +124,7 @@ relations:
 - Good, because the controls are code: the same unit and templates serve waves 2 and 3.
 - Good, because public IP addresses, management ports and tagged personal data without a customer-managed key are denied before deployment, so those three targets hold from the first cut-over.
 - Neutral, because public storage is found after deployment. A bucket opened by mistake stays readable until the rule acts, within about five minutes [@cloud-assumptions]. The chief information security officer accepts that window until public content no longer needs a public bucket; the rule can then become a denial.
-- Bad, because the key policy depends on a tag. Personal data in a store nobody tagged is not denied; a detective rule looks for it and the owner corrects it.
+- Bad, because the key policy trusts a tag. The tag policy refuses storage without a data class, but it cannot tell whether the class is right: personal data in a store tagged as something else is not denied. A detective rule looks for it and the owner corrects the tag and the key.
 - Bad, because the 120 days come before any application has moved, while the migration teams wait for the templates.
 - Bad, because some legacy designs will be blocked and need either a change before migration or an exception, which the programme sees as delay.
 - Bad, because automatic remediation can remove access a migrated application still relies on; the rules alert the owning team when they act, so a person can restore what the business needs. The readiness review has to show that the rules were tried on the wave's own designs, not only on test resources.

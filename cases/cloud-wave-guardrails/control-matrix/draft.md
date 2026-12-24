@@ -54,7 +54,7 @@ This is not the retailer's Statement of Applicability, which covers the certifie
 
 : Evidence behind the statuses {#tbl-sources}
 
-Statuses follow one rule: a control is **implemented** when the unit provides it to every workload that fits a pattern and the evidence is in the platform's own tools; **partial** when the unit provides it for some patterns or some of the control, and the application owner or another team provides the rest; **planned** when nobody provides it yet and the work is scheduled; **not-implemented** when nobody provides it and nothing is scheduled. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory.
+Statuses follow one rule: a control is **implemented** when the unit provides it to every workload that fits a pattern and the evidence is in the platform's own tools; **partial** when the unit provides it for some patterns or some of the control, and the application owner or another team provides the rest; **planned** when nobody provides it yet and the work is scheduled; **not-implemented** when nobody provides it and nothing is scheduled. Where the retailer reports against NIST CSF 2.0, the matrix names the subcategory. The data file behind the matrix gives, for each control, the reason it is included and what the unit does for it so far.
 
 The statuses, owners and evidence are the case's own; the handbook gives the guardrails and their counts, not the matrix [@cloud-assumptions].
 

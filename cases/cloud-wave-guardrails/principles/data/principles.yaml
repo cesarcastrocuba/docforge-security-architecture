@@ -22,7 +22,7 @@
   domain: "data"
   statement: "Storage tagged as holding personal data is encrypted with customer-managed keys in EU regions."
   rationale: "Two applications of the wave hold personal data at scale; key control and location are the evidence regulators and customers ask for."
-  implications: "A preventive policy refuses personal-data storage without a customer-managed key; key administration is separate from data administration; untagged storage that holds personal data is a finding."
+  implications: "A preventive policy refuses personal-data storage without a customer-managed key; key administration is separate from data administration; storage without a data-class tag is refused, and storage that holds personal data under another class is a finding."
   status: "Approved"
 
 - id: "CSP-04"
