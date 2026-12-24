@@ -71,16 +71,18 @@ Two controls are excluded because the acquired estate holds no source code and d
 
 # Implementation Status {#sec-implementation_status}
 
-The implemented controls are almost all the Day-1 baseline: logging and monitoring, assessment of and response to events through the acquirer's security operations centre and the retainer, evidence collection, credential resets and remote working [@day1-handbook-19-6]. They are the controls that protect the acquirer, which is what Day 1 was for. Detection itself is partial by the matrix's own rule: 99% of devices is not every device.
+Eight controls are implemented, and almost all of them come from the Day-1 baseline: logging, monitoring and synchronized clocks (A.8.15 to A.8.17), assessment of and response to events through the acquirer's security operations centre and the retainer (A.5.25, A.5.26), evidence collection (A.5.28) and remote working with multi-factor authentication (A.6.7) [@day1-handbook-19-6]. The eighth, protection during audit testing (A.8.34), came with the acquirer's audit accounts. Two parts of the Day-1 baseline are partial by the matrix's own rule: detection covers 99% of devices, not all of them (A.8.7), and the credential reset covered privileged workforce accounts, not customer passwords (A.5.17).
 
 <!-- control-coverage -->
 
-Most of the rest are partial, and for three different reasons that call for different treatment:
+Of the other 83 applicable controls, 71 are partial, for four different reasons that call for different treatment:
 
 - **Run by the acquired organization's procedure.** Organizational and people controls such as policies, screening, terms of employment and leavers exist but follow the acquired chain's procedures. They become implemented when the acquirer's procedure replaces them, mostly at the tranche 1 gate.
-- **Met for part of the estate.** Endpoint controls are met on the 99% of devices with detection, web filtering only at head office, and cryptography of card data only where terminals already encrypt. They become implemented with the work package that reaches the rest.
-- **Waiting for an elimination.** File-share access and network controls (A.8.3, A.8.20, A.8.22) are partial because the shares and the flat store networks they depend on are to be removed, not fixed, within the second tranche; the connection zone and detection are the bridge until then [@day1-handbook-2-6]. Privilege (A.8.2) is the exception: the acquired directory lives about 19 months [@day1-handbook-6-6], too long to leave standing administrator rights in place, so standing privilege is removed there in the second tranche even though the directory goes later [@day1-handbook-7-6].
-- **Bridged by a trust.** Access control (A.5.15) relies on a trust from the acquirer to the acquired directory. Anyone who controls that directory can reach the three trusted applications, which is why the trust uses selective authentication and SID filtering, sign-ins through it are monitored, and it is the first thing to widen only with the chief information security officer's approval.
+- **Met for part of the estate.** Endpoint controls are met on the 99% of devices with detection, and web filtering only at head office. They become implemented with the work package that reaches the rest.
+- **Waiting for an elimination.** File-share access (A.8.3) and network security (A.8.20) are partial because the shares and the flat store networks they depend on are to be removed, not fixed; the connection zone and detection are the bridge until then [@day1-handbook-2-6]. Privilege (A.8.2) is the exception: the acquired directory lives about 19 months [@day1-handbook-6-6], too long to leave standing administrator rights in place, so standing privilege is removed there in the second tranche even though the directory goes later [@day1-handbook-7-6].
+- **Bridged by a trust.** Access control (A.5.15) relies on a trust from the acquirer to the acquired directory. Anyone who controls that directory can reach the three trusted applications, which is why the trust uses selective authentication and SID filtering, sign-ins through it are monitored, and no widening of it happens without the chief information security officer's approval.
+
+Eight controls are planned: nothing is in place, and a work package will build them. Three depend on the site template: segregated store networks (A.8.22), configuration baselines (A.8.9) and encryption of card data from the terminal, which no acquired terminal does today (A.8.24). The other five are supplier clauses and the ICT supply chain (A.5.20, A.5.21), continuity of the acquired applications (A.5.30), awareness (A.6.3) and data leakage prevention, which waits until files and mailboxes are under one directory (A.8.12).
 
 The four not-implemented controls concern information handling: the acquired chain classifies and labels no information (A.5.12, A.5.13), and the webshop's test environment uses live customer data (A.8.11, A.8.33). The webshop is retired once its customers have moved, about 14 months after closing [@day1-handbook-8-6], but 1.4 million customer accounts are too many to leave in a test environment that long; masked test data is required from tranche 1.
 
@@ -94,6 +96,7 @@ The four not-implemented controls concern information handling: the acquired cha
 | A.5.17, A.8.5, A.8.24, A.5.34 | Customer accounts with fast password hashes and unverified email | Wrapped hashes and merge after proof of control [@day1-handbook-8-6] | SW-04 |
 | A.5.20, A.5.21, A.5.22 | Supplier contracts without security clauses | Clauses at renewal; critical suppliers monitored now | SW-01 |
 | A.5.30, A.8.13, A.8.14 | ICT continuity of acquired applications untested | Restore and failover tests in tranche 2 | SW-07 |
+| A.8.12, A.8.3 | No data leakage prevention; broad access to file shares | Shares move to the acquirer's platform with their owners; its leakage rules then apply | SW-03 |
 | A.6.3 | Acquired staff outside the awareness programme | Join the acquirer programme in tranche 1 | SW-01 |
 | A.8.11, A.8.33 | Live customer data in webshop tests | Masked test data from tranche 1 | Not yet assigned |
 | A.5.12, A.5.13 | No classification or labelling | The acquirer scheme with each data migration | Not yet assigned |

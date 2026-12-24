@@ -20,7 +20,7 @@ assumptions:
     why: "The handbook gives 18 standards, 11 gaps and 3 bridging controls without listing them."
     status: proposed
   - id: work-package-dates
-    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria"
+    value: "security work packages SW-01 to SW-08, their quarters, the tranche months and gate criteria; store work from December 2024 to June 2025, as in the payment page case; the state of each package on 2025-11-14 where the handbook gives none"
     used_in: [roadmap]
     why: "The handbook gives durations of the related programmes, not one security roadmap."
     status: proposed
@@ -30,7 +30,12 @@ assumptions:
     why: "The handbook gives the Day-3 failure and its four hours of manual discounts, not the hour-by-hour sequence."
     status: proposed
   - id: document-dates
-    value: "deck 2024-07-05, gap analysis and control matrix 2024-12-06, roadmap 2024-12-13, baseline 2024-12-01, tranche months mapped to November 2024 to October 2026, the trust's selective authentication and SID filtering, and the alert on failed price jobs"
+    value: "deck 2024-07-05, gap analysis and control matrix 2024-12-06, roadmap 2024-12-13 with a first-year review on 2025-11-14, baseline 2024-12-01, tranche months mapped to November 2024 to October 2026, the trust's selective authentication and SID filtering, and the alert on failed price jobs"
     used_in: [deck, gap-analysis, control-matrix, roadmap]
     why: "The handbook gives durations and the one-way trust, not dates or the trust's configuration."
+    status: proposed
+  - id: temporary-trusts
+    value: "the request and approval of the two two-way trusts in January 2025, the options compared, the conditions (selective authentication, SID filtering, no ticket delegation, named groups, no privileged accounts, two extra flows in the zone), the end date of 2025-07-31 and the one application that moved two weeks later"
+    used_in: [roadmap]
+    why: "The handbook says that two two-way trusts eased the first tranche and were gone by month 9, without the decision behind them."
     status: proposed

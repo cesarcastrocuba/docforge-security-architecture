@@ -120,7 +120,12 @@ Endpoint detection reached 99% in three weeks, exposed services fell to none, an
 incident crossed between the estates in the first year; detection found a dormant
 remote access tool left by a former supplier *(handbook 19.6)*. On the third day, a
 credential reset broke the service account that sent nightly prices to the 40
-stores, which opened with the previous day's prices *(handbook 19.6)*.
+stores, which opened with the previous day's prices *(handbook 19.6)*. All 40 stores were on the
+site template by the end of June 2025 *(date assumed)*, before the PCI DSS assessment. To
+ease the first application moves the integration used two two-way directory trusts, which
+it had refused for closing day; they were removed by month 9, and the acquired directory
+was switched off in month 19 *(handbook 6.6)*. The roadmap was reviewed after one year
+and records both.
 
 ## Principles the design is reviewed against
 

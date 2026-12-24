@@ -69,7 +69,7 @@ A.8.8,Management of technical vulnerabilities,yes,Internet-exposed services clos
 A.8.9,Configuration management,yes,Configuration baselines applied with the site template,planned,Network team,,
 A.8.10,Information deletion,yes,Customer data deletion requests handled by hand in the webshop; automated in the merged customer platform,partial,Data protection officer,Deletion request log,PR.DS-01
 A.8.11,Data masking,yes,Webshop test environment uses copies of live customer data; masked copies required from tranche 1,not-implemented,Commerce domain,Partner environment description,PR.DS-01
-A.8.12,Data leakage prevention,yes,Data leakage prevention after the directory consolidation,planned,Security architecture,,
+A.8.12,Data leakage prevention,yes,None today; the leakage rules of the acquirer apply when shares and mailboxes move with the directory consolidation,planned,Security architecture,,
 A.8.13,Information backup,yes,Backups exist; restore tests of acquired applications in tranche 2,partial,Infrastructure,Backup reports,
 A.8.14,Redundancy of facilities,yes,The webshop runs in one data centre of the hosting partner; no failover,partial,IT operations,Hosting contract,PR.IR-03
 A.8.15,Logging,yes,Logs of the acquired estate flow to the acquirer SOC through a log collector,implemented,Security operations,Log collector ingestion report,PR.PS-04
