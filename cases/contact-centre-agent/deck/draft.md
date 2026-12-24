@@ -139,6 +139,7 @@ Kicker: Why it happened and what changed
 ## Fix
 - Limit on the order's total
 - Delay checked against the order
+- June: email read apart from refund step
 
 ## For every agent
 - Aggregate limits in the reference architecture
@@ -147,7 +148,7 @@ Kicker: Why it happened and what changed
 Source: [@cca-assumptions]
 
 Note:
-The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern on 19 January, three days after the last email but three weeks after the first. The two reviews before it had listed refused calls, and none of these was refused. Two rules changed. The limit counts all refunds on the order, by agent and staff together. And a refund for a delay needs a late delivery in the order system: 29 of the 37 orders had arrived on time, and nothing had looked. A claim of damage cannot be checked that way, so it still rests on the staff member and on sampling. A behaviour baseline would have shown repeated refunds on one order within days, which is why we ask you to fund it.
+The handbook's own customer assistant has the same idea for customers: one voucher per delayed order. Our rule had been written for a staff screen, where one person issues one refund per contact. The weekly review found the pattern on 19 January, three days after the last email but three weeks after the first. The two reviews before it had listed refused calls, and none of these was refused. Two rules changed. The limit counts all refunds on the order, by agent and staff together. And a refund for a delay needs a late delivery in the order system: 29 of the 37 orders had arrived on time, and nothing had looked. A claim of damage cannot be checked that way, so it still rests on the staff member and on sampling. With the June release a separate step reads the email and hands over only an order number and a reason code, so the step that proposes a refund no longer sees the customer's text. A behaviour baseline would have shown repeated refunds on one order within days, which is why we ask you to fund it.
 
 ---
 
