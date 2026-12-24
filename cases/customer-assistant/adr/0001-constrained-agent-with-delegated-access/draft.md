@@ -114,7 +114,7 @@ relations:
 | When | Then |
 | :--- | :--- |
 | Token exchange or the tool gateway fails | The assistant answers from policies only and offers a person; it never falls back to a service account |
-| The policy engine is unavailable | The voucher tool refuses; the assistant offers a person |
+| The policy engine is unavailable | Both writing tools refuse, so no return starts and no voucher is issued; the assistant still reads orders and offers a person |
 | A guardrail blocks an input | The customer is told the assistant cannot help with that request and is offered a person |
 | The daily budget is reached | The assistant hands new conversations to staff until the next day |
 

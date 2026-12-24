@@ -188,12 +188,12 @@ Kicker: What we ask the board to approve
 
 ## New tools
 - Each new tool through this board
-- With its threat model updated first
+- Threat model, impact assessment and DPIA first
 
 Source: [@asst-assumptions]
 
 Note:
-The next tool the business wants is address changes for undelivered parcels. It would be the first tool that changes data a fraudster values, so we ask that it comes here with its threat model before it is built.
+The next tool the business wants is address changes for undelivered parcels. It would be the first tool that changes data a fraudster values, so we ask that it comes here before it is built, with its threat model, the AI system impact assessment that the assistant still lacks and the DPIA updated with both. The platform's control matrix sets the last two as a condition for any new write tool.
 
 ---
 

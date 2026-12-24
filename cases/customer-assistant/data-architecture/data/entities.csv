@@ -3,6 +3,7 @@ Conversation,Customer service,Head of customer operations,Customer assistant tea
 Tool call record,Customer service,Head of customer operations,Customer assistant team,restricted,Conversation log store,90 days with its conversation,Completeness; Accuracy
 Agent audit record,Security,Security operations lead,AI platform team,restricted,Agent audit log,13 months for returns and vouchers; 90 days for reads,Completeness; Accuracy
 Order and order notes,Commerce,Head of e-commerce,Order platform team,confidential,Orders API,Order retention rules then personal fields anonymized,Accuracy; Completeness
+Case email,Customer service,Head of customer operations,Contact centre operations,restricted,Customer service case system (read through the Orders API),Case retention rules then deleted with the case,Completeness; Timeliness
 Policy document,Customer service,Head of customer operations,Customer service content team,internal,Content management system,Until replaced; versions 2 years,Validity; Completeness
 Customer index passage,Customer service,Head of customer operations,AI platform team,internal,Customer policy index,Rebuilt from approved documents,Consistency; Timeliness
 Goodwill voucher,Commerce,Head of customer operations,Voucher service team,confidential,Voucher service,As financial records (legal obligation),Accuracy; Uniqueness

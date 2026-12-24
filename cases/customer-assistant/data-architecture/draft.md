@@ -46,7 +46,7 @@ Out of scope: the customer data product's own design, the AI platform's shared c
 
 # Data Domains and Ownership {#sec-data_domains_and_ownership}
 
-Three domains own the assistant's data. **Customer service** owns conversations, tool call records, policy documents and the customer index; the head of customer operations is accountable for them, and the customer assistant team and the customer service content team are their stewards. **Customer** owns the analytics pseudonym and the erasure receipts; the data domain owner decides which purposes may read which fields of the customer data product [@asst-handbook-14-6]. **Commerce** owns orders and order notes. Goodwill vouchers sit with the voucher service, which applies the published policy; the assistant only requests them.
+Four domains own the assistant's data. **Customer service** owns conversations, tool call records, case emails, policy documents and the customer index; the head of customer operations is accountable for them, and the customer assistant team and the customer service content team are their stewards. **Customer** owns the analytics pseudonym and the erasure receipts; the data domain owner decides which purposes may read which fields of the customer data product [@asst-handbook-14-6]. **Commerce** owns orders and order notes. **Security** owns the audit log that all acting agents share, in which the tool gateway records each call; the assistant can neither read nor change it. Goodwill vouchers sit with the voucher service, which applies the published policy; the assistant only requests them.
 
 <!-- data-ownership -->
 
@@ -66,7 +66,7 @@ Each use of the data has one stated purpose, registered in the purpose catalogue
 
 | Purpose | Data | Legal basis (as recorded in the DPIA) |
 | :--- | :--- | :--- |
-| Serve the customer in the conversation | The customer's own orders with the contact details on them, order notes | Contract |
+| Serve the customer in the conversation | The customer's own orders with the contact details on them, order notes, case emails | Contract |
 | Keep evidence of answers and actions | Conversations and tool call records, 90 days | Legitimate interest |
 | Investigate abuse and incidents | The same records, by security operations; the tool gateway's audit records, 13 months for returns and vouchers | Legitimate interest |
 | Improve answers | Conversations under a customer-service-analytics pseudonym, 13 months | Legitimate interest, with objection honoured |
@@ -91,14 +91,14 @@ The purposes and their bases are the case's own, set by the data protection offi
 
 # Data Flows and Lineage {#sec-data_flows_and_lineage}
 
-@fig-assistant-data shows the flows. The customer assistant process stands for the orchestrator, the model gateway, the summarizer and the tool gateway, which the threat model separates; here they are one process because they share one store of record, the conversation log. The assistant writes to two systems of record, both through its tools and both after the customer confirms: a return request to the Orders API and a voucher request to the voucher service, which the policy engine decides.
+@fig-assistant-data shows the flows. The customer assistant process stands for the orchestrator, the model gateway, the summarizer and the tool gateway, which the threat model separates; here they are one process because they share one store of record, the conversation log. The assistant writes to two systems of record, both through its tools and both after the customer confirms: a return request to the Orders API and a voucher request to the voucher service. The policy engine decides on both before the tool gateway sends them.
 
 ```diagram
 type: dataflow
 id: fig-assistant-data
 orientation: portrait
 title: "Customer assistant data flow"
-alt: "Content authors publish policy documents to the policy set. The index pipeline reads documents whose audience includes customers and writes passages to the customer policy index, which the customer assistant reads. The customer exchanges messages with the assistant. The assistant reads the customer's own orders and their notes from the Orders API with the customer's token, sends prompts to the model provider and writes conversations and tool calls to the conversation logs. The privacy request service sends a deletion event to the deletion handler, which deletes the customer's conversations."
+alt: "Content authors publish policy documents to the policy set. The index pipeline reads documents whose audience includes customers and writes passages to the customer policy index, which the customer assistant reads. The customer exchanges messages with the assistant. The assistant reads the customer's own orders with their notes and case emails from the Orders API with the customer's token, sends prompts to the model provider and writes conversations and tool calls to the conversation logs. The privacy request service sends a deletion event to the deletion handler, which deletes the customer's conversations."
 elements:
   - {id: authors, kind: external, label: "Content authors", at: [0, 0]}
   - {id: policyset, kind: store, label: "D1 Policy set", at: [0, 1]}
@@ -118,7 +118,7 @@ relations:
   - {from: index, to: assistant, label: "passages"}
   - {from: customer, to: assistant, label: "messages"}
   - {from: assistant, to: customer, label: "answers"}
-  - {from: orders, to: assistant, label: "own orders, notes"}
+  - {from: orders, to: assistant, label: "orders, notes, emails"}
   - {from: assistant, to: orders, label: "return, voucher requests"}
   - {from: assistant, to: provider, label: "prompt and context"}
   - {from: assistant, to: logs, label: "conversation, tool calls"}
@@ -160,26 +160,26 @@ The canary and the label catch different mistakes. An unlabelled document never 
 
 # Security and Classification {#sec-security_and_classification}
 
-Conversations and tool call records are **restricted**: they can hold anything a customer types, including details of other people, and they show what the customer bought and returned. Orders and vouchers are **confidential**. Policy documents and index passages are **internal**, although customer-facing passages are published to customers in answers; staff-only documents are internal and must never be indexed for customers.
+Conversations, tool call records and case emails are **restricted**: they can hold anything a customer types, including details of other people, and they show what the customer bought and returned. Orders and vouchers are **confidential**. Policy documents and index passages are **internal**, although customer-facing passages are published to customers in answers; staff-only documents are internal and must never be indexed for customers.
 
-| Role | Conversations | Orders | Customer index | Policy set |
-| :--- | :--- | :--- | :--- | :--- |
-| The assistant, in a session | Write its own | Read the customer's own, by token | Read | — |
-| Customer assistant team | Read for support cases, audited | — | Read | — |
-| Security operations | Read for incidents, audited | — | Read | — |
-| Customer service analytics | Pseudonymized extract | — | — | — |
-| Customer service content team | — | — | — | Own |
-| AI platform team | — | — | Administer | Read |
+| Role | Conversations | Orders, notes, case emails | Customer index | Policy set | Audit log |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| The assistant, in a session | Write its own | Read the customer's own, by token | Read | — | — |
+| Customer assistant team | Read for support cases, audited | — | Read | — | — |
+| Security operations | Read for incidents, audited | — | Read | — | Read |
+| Customer service analytics | Pseudonymized extract | — | — | — | — |
+| Customer service content team | — | — | — | Own | — |
+| AI platform team | — | — | Administer | Read | Operates the store; cannot change records |
 
 : Access by role {#tbl-assistant-access}
 
 Reads of conversations are audited, as reads of restricted columns are in the customer data product [@asst-handbook-14-6]. The pseudonymized extract for analytics uses a key specific to customer service analytics, so it cannot be joined to marketing or fraud outputs without authorization [@asst-handbook-14-6]. Payment card numbers typed into a conversation are masked by the input guardrail before any model call and before logging, so they reach neither the model provider nor the logs; the assistant has no tool that returns payment data.
 
-Prompts sent to the model provider contain the signed-in customer's own data, the notes on their orders, which couriers and staff may have written and which can name them, and policy passages. The contract excludes training on prompts and requires processing in the EU; this document takes those terms as given [@asst-assumptions].
+Prompts sent to the model provider contain the signed-in customer's own data, the notes on their orders and their case emails, which couriers, staff or other people may have written and which can name them, and policy passages. The contract excludes training on prompts and requires processing in the EU; this document takes those terms as given [@asst-assumptions].
 
 # Retention and Lifecycle {#sec-retention_and_lifecycle}
 
-Conversations and tool call records are kept for 90 days [@asst-handbook-20-6] and then deleted, not archived. Vouchers and returns are recorded by the systems that issue them, under financial and order retention, so their evidence does not depend on the logs. The tool gateway also writes each call to the audit log all acting agents share: account and order identifiers, tool, parameters, policy decision and result, without conversation text. Returns and vouchers stay there for 13 months, reads for 90 days. A conversation that becomes evidence in an incident, a complaint or a legal claim is copied to the case under a recorded legal hold, which an erasure request does not override while the claim lasts; the copy is deleted when the hold ends.
+Conversations and tool call records are kept for 90 days [@asst-handbook-20-6] and then deleted, not archived. Order notes and case emails stay in their own systems under their own retention; the assistant keeps no copy, and what an answer quotes from their summary falls under the 90 days. Vouchers and returns are recorded by the systems that issue them, under financial and order retention, so their evidence does not depend on the logs. The tool gateway also writes each call to the audit log all acting agents share: account and order identifiers, tool, parameters, policy decision and result, without conversation text. Returns and vouchers stay there for 13 months, reads for 90 days. A conversation that becomes evidence in an incident, a complaint or a legal claim is copied to the case under a recorded legal hold, which an erasure request does not override while the claim lasts; the copy is deleted when the hold ends.
 
 Erasure requests reach the assistant through the deletion event of the privacy request service, which every new application holding personal data must support to pass architecture review [@asst-handbook-16-6]. The deletion handler removes the customer's conversations and tool call records by verified account identifier and returns a receipt as evidence; the privacy request service completes requests with a median of six days, and the assistant's handler acts within a day of the event [@asst-assumptions]. The pseudonymized analytics extract, kept for 13 months, follows the same event: the handler deletes the customer's rows under the analytics pseudonym, which the customer data product resolves for it. The audit records of returns and vouchers stay until their 13 months end, because they are the evidence against voucher abuse; the DPIA records that decision and the customer is told in the receipt. Backups of the log store expire after 35 days, and the deletion log is reapplied after any restore, as the privacy request service requires [@asst-handbook-16-6].
 

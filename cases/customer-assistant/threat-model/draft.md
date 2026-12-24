@@ -136,7 +136,7 @@ relations:
 | Boundary | Crossed by | What must hold |
 | :--- | :--- | :--- |
 | Customer to orchestrator | Messages | Signed-in session; rate-limited per customer and session; screened at the gateway before any model sees it |
-| Gateway to model provider | Prompts with context | No training on prompts; EU processing; only the customer's own data and the notes on their orders; card numbers masked |
+| Gateway to model provider | Prompts with context | No training on prompts; EU processing; only the customer's own data, the notes on their orders and their case emails; card numbers masked |
 | Tool gateway to summarizer | Order notes, case emails | Fetched with the customer's token, so only from the customer's own orders; the raw text never goes to the orchestrator; the summarizer has no tools or credentials; its output is validated against a schema |
 | Orchestrator to tool gateway | Tool calls | A token naming the customer and the assistant, with the gateway as audience; only the four tools of the registry entry |
 | Tool gateway to Orders API and policy engine | Authorized calls | A second token for that one API, same customer and assistant; decisions by the engine from the API's own data, not the model's |
@@ -198,7 +198,7 @@ Feasibility is rated against a model with no controls. Most leaves rest on ident
 | Delegated token by token exchange, then one token per API | T-01, T-03, T-10, T-13 | Customer identity provider, tool gateway and Orders API |
 | Four tools in the registry entry, no refund or address change | T-01, T-04 | Tool gateway |
 | Customer confirmation before a return or voucher | T-18 | Website, from the tool's parameters |
-| Policy engine on vouchers, with the API's delay status | T-02, T-04 | Voucher service |
+| Policy engine on returns and vouchers, with the delay status from the Orders API; both tools refuse when it is down | T-02, T-04 | Asked by the tool gateway before the call; runs in the voucher service |
 | Summarizer without tools or credentials, schema-validated output | T-02 | Separate component; the tool gateway sends it the free-text fields |
 | Input and output guardrails, card masking | T-01, T-06, T-11, T-12 | Gateway |
 | Text-only answers, links to own domains | T-14 | Website |
@@ -220,8 +220,8 @@ The guardrails are the only controls inside the model's path, and they stop abou
 
 | Threat | Residual | Why it remains | Owner | Next step |
 | :--- | :--- | :--- | :--- | :--- |
-| T-02 | Medium | Validation limits the summary's fields, but an attacker can still choose plausible values within them | Customer assistant team | Allow-lists reviewed with each red-team run |
-| T-05 | Medium | Limits protect the budget but a flood still pushes customers to staff | AI platform team | Load test before the November sales |
+| T-02 | Medium | Validation limits the summary's fields, but an attacker can still choose plausible values within them | Customer assistant team | Allow-lists reviewed with each monthly red-team run, next in July 2026 |
+| T-05 | Medium | Limits protect the budget but a flood still pushes customers to staff | AI platform team | Load test in October 2026, before the November sales |
 | T-07 | Medium | A document wrongly marked for customers by one person keeps its canary and the pipeline refuses it. Two people can still agree on a wrong audience, and staff text copied into a customer document brings no canary with it | Head of customer operations | Index sources reviewed every quarter, first in September 2026; the reviewer reads the text, not the label |
 | T-12 | Medium, accepted | Guardrails miss some jailbreaks; off-topic answers are possible though bounded | Head of customer operations | Acceptance reviewed in December 2026 |
 
