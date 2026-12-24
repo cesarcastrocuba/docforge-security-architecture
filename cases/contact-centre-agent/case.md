@@ -61,7 +61,7 @@ can do no more than that person may, within limits the model cannot change?*
 | --- | --- | --- |
 | Attributable actions | Agent actions logged with agent, staff member, parameters and policy decision | all *(handbook 9.5)* |
 | Bounded refunds | Refunds the agent executes above the policy limit | none *(handbook 9.5)* |
-| Injection is harmless | Red-team injections that cause an action the staff member did not confirm | none *(assumed)* |
+| Injection is contained | Red-team injections that cause an action the staff member did not confirm | none *(assumed)* |
 | One pattern for all agents | Agents with tools that follow the reference architecture | all new agents from 2026 *(assumed)* |
 
 ## 6. Scope
@@ -134,8 +134,14 @@ refund; the refund policy blocked it and the attempt appeared in the agent audit
 with full context *(handbook 9.5)*. In January 2026 the weekly review of agent actions
 found that the 20-euro limit was checked per call, not per order: injected emails had
 made the agent issue several small refunds on the same order, for three weeks and on 37
-orders, about 900 euros of them fraudulent *(assumed)*. The limit now applies to the
-order's total.
+orders, about 900 euros of them fraudulent *(assumed)*.
+
+Two checks had failed. The limit did not add up the refunds on an order, and since
+23 January it applies to the order's total. Nor had anything compared the reason given
+with the facts: 29 of the 37 deliveries had not been late, and the retailer's own order
+system said so. Since 20 February the refund policy checks a claimed delay against the
+order's delivery status *(assumed)*. A claim that no system can verify, such as a
+damaged item, still rests on the staff member who confirms it.
 
 ## Provenance
 

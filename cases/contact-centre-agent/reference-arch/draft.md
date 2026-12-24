@@ -34,7 +34,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-03-20"
       author: "Security architecture"
-      changes: "After the split-refund finding: limits in aggregate per business object; registry records code execution and calls to other agents; conformance mapped to the OWASP agentic risks"
+      changes: "After the split-refund finding: limits in aggregate per business object; the reason for a write checked against the system of record where one holds the fact; registry records code execution and calls to other agents; conformance mapped to the OWASP agentic risks"
 ---
 
 # Purpose and Scope {#sec-purpose_and_scope}
@@ -63,6 +63,7 @@ The review of the 12 AI systems with access to customer or employee data found 5
 - **Whose authority.** An agent acts either for a person, by narrow delegation, or for a system, with its own minimal identity; never a mix [@cca-handbook-9-5].
 - **Nothing that matters in the prompt.** Limits, rules and credentials live in the identity provider, the registry and the policy decision point, not in the system prompt [@cca-handbook-20-1].
 - **Limits on totals, not only on calls.** An agent can call a tool many times; a limit that a person reaches once per contact must hold in aggregate [@cca-assumptions].
+- **Facts from the system of record.** When a write depends on a fact the retailer already holds, the policy decision point reads it there and ignores what the agent or the email says about it [@cca-assumptions].
 
 # Architecture Overview {#sec-architecture_overview}
 
@@ -118,6 +119,8 @@ The lifetimes follow the retailer's token classes: 5 minutes for payment and adm
 
 Every write tool has a limit per call and a limit in aggregate, per business object and per period. The contact-centre agent executes refunds of up to 20 euros; since 23 January 2026 the limit applies to the order's total, cumulative across the agent's refunds and the staff member's own [@cca-assumptions]. The customer assistant's one voucher per delayed order is the same idea for customers.
 
+A limit bounds the amount; it does not say whether anything is owed. Of the 37 orders with split refunds in January, 29 had arrived on time, and the order service held the dates. Since 20 February 2026 the refund policy refuses a delay refund when the order was not late, as the customer assistant's voucher policy does. Some reasons have no system of record: nobody but the customer knows that a cup arrived broken. For those the limit, the person's confirmation and the sampling of confirmed refunds are the controls, and the tool's owner records that in the registry entry [@cca-assumptions].
+
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
 <!-- reference-abbs -->
@@ -138,6 +141,7 @@ Each solution building block names a kind of product that the retailer already r
 | :--- | :--- | :--- |
 | ADR 0001: agents act for a person by token exchange with the agent as actor | The person's full session; the agent's own fixed identity | Integration work on identity providers, tool gateway and APIs [@cca-handbook-9-5] |
 | One tool gateway for all agents | Each agent calls APIs directly | The gateway is a shared dependency; agents stop when it stops |
+| The reason for a write checked in the system of record | Trust the reason the agent passes on | The policy decision point depends on the order service; when it cannot read the order, the write is refused |
 | Limits in aggregate per business object | Limits per call only | Each tool owner defines the object and the period; the policy decision point keeps state |
 | The registry configures the gateway and the delegation policy | Configuration in each agent's code | Registration takes about two days; an unregistered agent cannot act [@cca-assumptions] |
 | Writes confirmed from parameters | The model describes the action | A confirmation component in each screen that hosts an agent |
@@ -174,7 +178,7 @@ nodes:
   - {id: other, label: "Call tools from another workload", parent: goal, feasibility: low, mitigations: ["mTLS, registered actor"]}
 ```
 
-Feasibility is rated against the current design, with the controls on each leaf in place. Steering stays high because no control stops a model from being steered; the design makes the steering harmless instead. Repeating small actions is medium because each tool owner must still define the right aggregate.
+Feasibility is rated against the current design, with the controls on each leaf in place. Steering stays high because no control stops a model from being steered; the design bounds the harm instead: a steered agent can still propose a small refund that is not owed, within the limits and in front of a person. Repeating small actions is medium because each tool owner must still define the right aggregate.
 
 | OWASP agentic risk (2026) | Building blocks that answer it |
 | :--- | :--- |
@@ -208,7 +212,7 @@ An acting agent conforms when:
 
 1. It is registered with an owner, purpose, tier, tools, scopes, limits, model and prompt versions, and whether it runs code, keeps memory or calls other agents.
 2. It reaches tools only through the tool gateway, with a token naming the person and the agent, and its token never enters the model's context.
-3. Each write tool has a per-call and an aggregate limit in the policy decision point, with refusal tests for repeated and split calls.
+3. Each write tool has a per-call and an aggregate limit in the policy decision point, with refusal tests for repeated and split calls. Where a system of record holds the fact that justifies the write, the policy decision point checks it there, with a refusal test for a false claim.
 4. Writes are confirmed from parameters, or the registry records why a write needs no confirmation.
 5. Every tool call is in the audit log, and the agent and each tool can be switched off without a release.
 

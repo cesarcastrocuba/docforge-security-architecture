@@ -128,3 +128,10 @@ The decision is confirmed if the pre-launch red team, including emails and order
 # More Information {#sec-more_information}
 
 The threat model of the agent lists the threats and the control that answers each. The AI governance board was consulted on the agent's tier: a staff-facing agent with one executed money action, bounded by policy and confirmed by staff. Any new tool that writes comes back to the board.
+
+## Amendment of 27 February 2026 {#sec-amendment}
+
+The decision stands; the rules behind item 5 changed after the split-refund finding of January. The policy checked each call against 20 euros and took the reason for the refund as given. Both were too weak for a caller that repeats a call as often as an email asks it to [@cca-assumptions].
+
+- **Total.** Since 23 January the 20 euros apply to all refunds on the order, the agent's and the staff member's together.
+- **Entitlement.** Since 20 February a refund for a delayed delivery is refused unless the order's planned and actual delivery dates show a delay. The policy decision point reads them from the order service, never from the tool call. Reasons that no system can verify, such as a damaged item, still rest on the staff member's confirmation.
