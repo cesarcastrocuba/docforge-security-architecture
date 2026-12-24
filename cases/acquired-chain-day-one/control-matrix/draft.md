@@ -206,25 +206,25 @@ The four not-implemented controls concern information handling: the acquired cha
 
 # Gaps and Treatment {#sec-gaps_and_treatment}
 
-Every one of the 82 unfinished controls is in one row of this table. The dates are the end of the package in the plan [@day1-assumptions].
+Every one of the 82 unfinished controls is in one row of this table; the first column gives the theme and then the numbers of its controls, so "A.8: 9, 20" means A.8.9 and A.8.20. The dates are the end of the package in the plan [@day1-assumptions].
 
 | Controls | Gap | Treatment | Work package and end |
 | :--- | :--- | :--- | :--- |
-| A.8.9, A.8.20, A.8.22, A.8.23, A.8.24 | Flat store networks without baselines or web filtering; terminals without point-to-point encryption | Site template with validated P2PE terminals, store by store, overnight [@day1-handbook-11-6] | SW-06, June 2025 |
-| A.7.1 to A.7.8, A.7.11, A.7.12, A.8.1 | Store back offices: keys, open cabinets, shared signed-in PCs, unprotected terminals, missing power and water protection, unknown cabling | Fixed during the same store visits: locked cabinets, badge readers, hardened PCs, terminal positions, cabling record | SW-06, June 2025 |
-| A.5.11, A.5.15, A.5.16, A.5.18, A.6.5 | Separate directory; rights never reviewed; slow leaver deprovisioning; unrecorded device returns | Access review in tranche 1, then one workforce identity provider driven by human resources [@day1-handbook-6-6] | SW-03, Q2 2026 |
-| A.8.3, A.8.12 | Broad access to file shares; no data leakage prevention | Shares move to the acquirer's platform with their owners; its leakage rules then apply | SW-03, Q2 2026 |
-| A.5.3, A.5.19, A.8.2, A.8.18, A.8.19 | Standing privilege, local administrators and unmanaged supplier access | Tiering and just-in-time elevation; suppliers on named accounts [@day1-handbook-7-6] | SW-05, Q4 2025 |
-| A.5.17, A.5.33, A.5.34, A.8.5, A.8.10 | Customer accounts with fast password hashes, unverified email and manual deletion | Wrapped hashes and merge after proof of control; the acquirer's consent, retention and deletion rules apply to the merged accounts [@day1-handbook-8-6] | SW-04, Q4 2025 |
-| A.5.9, A.5.14, A.7.10, A.8.8, A.8.26, A.8.32 | Day-1 baseline incomplete: information assets, supplier transfers, removable media, internal scanning, integration requirements, change process | Finished as the second half of the baseline, before the tranche 1 gate | SW-02, Q1 2025 |
-| A.5.1, A.5.2, A.5.4, A.5.5, A.5.6, A.5.7, A.5.8, A.5.10, A.5.24, A.5.27, A.5.37, A.6.3, A.6.8, A.8.27 | Policies, roles, procedures, reporting and response still partly the acquired chain's | Acquirer policy set, joint response plan, awareness programme and design authority replace them | SW-01; policy set and awareness at the tranche 1 gate, the rest Q4 2025 |
-| A.6.1, A.6.2, A.6.4, A.6.6 | Employment terms and the disciplinary process name no security duties; contractors screened late | Contract harmonization led by human resources, with the acquirer's clauses; privileged contractors re-screened first | SW-01, Q4 2025 |
-| A.5.20, A.5.21, A.5.22, A.7.13, A.8.21 | Supplier contracts without security clauses, monitoring or visit records | Clauses at renewal; critical suppliers monitored now | SW-01, Q4 2025 |
-| A.5.29, A.5.30, A.8.6, A.8.13, A.8.14 | Continuity and capacity of the acquired applications untested; webshop in one data centre | Restore and load tests in tranche 2. No second site is built for a webshop that is being retired | SW-07, Q4 2025 |
-| A.8.25, A.8.29, A.8.30, A.8.31 | The webshop partner's development, testing and environments follow its own rules | Not rebuilt. Yearly penetration test findings fixed, separate administrator accounts requested; the rest accepted until the webshop is retired | SW-08, Q4 2026 |
-| A.5.23, A.5.31, A.5.32, A.5.35, A.5.36, A.7.9, A.7.14 | Cloud settings, obligations, licences, internal audit, standards compliance, laptop tracking and disposal | No package: each control's owner in the matrix closes it as normal work and reports at the tranche gates | None; first report April 2025 |
-| A.8.11, A.8.33 | Live customer data in webshop tests | Masked test data from tranche 1 | Not yet assigned |
-| A.5.12, A.5.13 | No classification or labelling | The acquirer scheme with each data migration | Not yet assigned |
+| A.8: 9, 20, 22, 23, 24 | Flat store networks without baselines or web filtering; terminals without point-to-point encryption | Site template with validated P2PE terminals, store by store, overnight [@day1-handbook-11-6] | SW-06, June 2025 |
+| A.7: 1 to 8, 11, 12; A.8: 1 | Store back offices: keys, open cabinets, shared signed-in PCs, unprotected terminals, missing power and water protection, unknown cabling | Fixed during the same store visits: locked cabinets, badge readers, hardened PCs, terminal positions, cabling record | SW-06, June 2025 |
+| A.5: 11, 15, 16, 18; A.6: 5 | Separate directory; rights never reviewed; slow leaver deprovisioning; unrecorded device returns | Access review in tranche 1, then one workforce identity provider driven by human resources [@day1-handbook-6-6] | SW-03, Q2 2026 |
+| A.8: 3, 12 | Broad access to file shares; no data leakage prevention | Shares move to the acquirer's platform with their owners; its leakage rules then apply | SW-03, Q2 2026 |
+| A.5: 3, 19; A.8: 2, 18, 19 | Standing privilege, local administrators and unmanaged supplier access | Tiering and just-in-time elevation; suppliers on named accounts [@day1-handbook-7-6] | SW-05, Q4 2025 |
+| A.5: 17, 33, 34; A.8: 5, 10 | Customer accounts with fast password hashes, unverified email and manual deletion | Wrapped hashes and merge after proof of control; the acquirer's consent, retention and deletion rules apply to the merged accounts [@day1-handbook-8-6] | SW-04, Q4 2025 |
+| A.5: 9, 14; A.7: 10; A.8: 8, 26, 32 | Day-1 baseline incomplete: information assets, supplier transfers, removable media, internal scanning, integration requirements, change process | Finished as the second half of the baseline, before the tranche 1 gate | SW-02, Q1 2025 |
+| A.5: 1, 2, 4, 5, 6, 7, 8, 10, 24, 27, 37; A.6: 3, 8; A.8: 27 | Policies, roles, procedures, reporting and response still partly the acquired chain's | Acquirer policy set, joint response plan, awareness programme and design authority replace them | SW-01; policy set and awareness at the tranche 1 gate, the rest Q4 2025 |
+| A.6: 1, 2, 4, 6 | Employment terms and the disciplinary process name no security duties; contractors screened late | Contract harmonization led by human resources, with the acquirer's clauses; privileged contractors re-screened first | SW-01, Q4 2025 |
+| A.5: 20, 21, 22; A.7: 13; A.8: 21 | Supplier contracts without security clauses, monitoring or visit records | Clauses at renewal; critical suppliers monitored now | SW-01, Q4 2025 |
+| A.5: 29, 30; A.8: 6, 13, 14 | Continuity and capacity of the acquired applications untested; webshop in one data centre | Restore and load tests in tranche 2. No second site is built for a webshop that is being retired | SW-07, Q4 2025 |
+| A.8: 25, 29, 30, 31 | The webshop partner's development, testing and environments follow its own rules | Not rebuilt. Yearly penetration test findings fixed, separate administrator accounts requested; the rest accepted until the webshop is retired | SW-08; retirement from January 2026 |
+| A.5: 23, 31, 32, 35, 36; A.7: 9, 14 | Cloud settings, obligations, licences, internal audit, standards compliance, laptop tracking and disposal | No package: each control's owner in the matrix closes it as normal work and reports at the tranche gates | None; first report April 2025 |
+| A.8: 11, 33 | Live customer data in webshop tests | Masked test data from tranche 1 | Not yet assigned |
+| A.5: 12, 13 | No classification or labelling | The acquirer scheme with each data migration | Not yet assigned |
 
 : Gaps and treatment {#tbl-treatment}
 
