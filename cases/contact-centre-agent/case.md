@@ -148,3 +148,11 @@ damaged item, still rests on the staff member who confirms it.
 The figures come from Sections 6.3, 7.2, 9.1, 9.5, 14.6, 20.1, 20.2 and 20.3 of the
 *Security Architecture Handbook* v1.1.0. Quillmere and its contact volumes are those of
 the enterprise architecture cases.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise AI governance cases*: [The first store agents](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/first-store-agents/index.html)
+- *AI systems architecture cases*: [A limit is not a format](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/returns-agent/index.html)
+- *Detection and incident response cases*: [When the agent is the incident](https://cesarcastrocuba.github.io/docforge-detection-response/site/agent-incident/index.html)

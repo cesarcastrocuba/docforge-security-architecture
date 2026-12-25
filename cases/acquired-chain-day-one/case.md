@@ -147,3 +147,9 @@ and records both.
 The figures come from Sections 2.6, 6.6, 7.6, 8.6, 11.6 and 19.6 of the *Security
 Architecture Handbook* v1.0.0. The business integration is the enterprise
 architecture cases' acquisition integration.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise architecture cases*: [Integrating an acquired retailer](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/acquisition-integration/index.html)
