@@ -158,3 +158,10 @@ and new remediating rules now run two weeks in notification mode *(handbook 12.6
 The figures come from Sections 9.6, 12.2 to 12.6, 13.6 and 15.6 of the *Security
 Architecture Handbook* v1.0.0. The data centre exit is the enterprise architecture
 cases' programme.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Solutions architecture cases*: [Cloud-to-cloud migration of a claims service](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/cloud-migration/index.html)
+- *Enterprise architecture cases*: [Retiring the ERP and leaving the data centre](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/erp-datacentre-exit/index.html)

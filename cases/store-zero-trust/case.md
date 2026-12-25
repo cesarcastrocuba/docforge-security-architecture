@@ -182,3 +182,9 @@ the work happens in the story; the handbook they cite was published later, so it
 citations carry the release date. The reference architecture's current version is dated
 July 2026, after the rollout, and is the only document here that reports results. The architecture trilogy's enterprise is reused, not copied: see the
 [enterprise architecture cases](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/).
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Detection and incident response cases*: [Data theft at a distribution centre](https://cesarcastrocuba.github.io/docforge-detection-response/site/distribution-centre-theft/index.html)

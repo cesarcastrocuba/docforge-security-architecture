@@ -167,3 +167,11 @@ The cyber recovery vault is not the immutable backup vault of the store systems 
 enterprise architecture cases. The figures come from Sections 4.6, 10.6, 15.3 and 21.1 to 21.6 of the *Security Architecture
 Handbook* v1.0.0. The important business services and the store recovery domain are
 those of the enterprise architecture cases' operational resilience case.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise architecture cases*: [Keeping important business services within tolerance](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/operational-resilience/index.html)
+- *Detection and incident response cases*: [Restoring click and collect from the recovery vault](https://cesarcastrocuba.github.io/docforge-detection-response/site/click-and-collect-vault/index.html)
+- *Detection and incident response cases*: [Seventy-two hours of a ransomware crisis](https://cesarcastrocuba.github.io/docforge-detection-response/site/ransomware-72-hours/index.html)

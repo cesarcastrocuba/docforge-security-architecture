@@ -155,3 +155,9 @@ The network team removed 14 more static exceptions by 26 September *(date assume
 
 The figures come from Sections 5.6, 11.6 and 17.6 and Appendix A of the *Security
 Architecture Handbook* v1.0.0.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [Extracting Payment from the core](https://cesarcastrocuba.github.io/docforge-software-architecture/site/payment-extraction/index.html)

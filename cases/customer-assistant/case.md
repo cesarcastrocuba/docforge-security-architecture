@@ -145,3 +145,12 @@ staff *(handbook 20.6)*.
 The figures come from Sections 14.6, 16.6 and 20.6 of the *Security Architecture
 Handbook* v1.0.0. The AI platform, the launch date and the return-period incident of
 March 2026 are those of the enterprise architecture cases' generative AI case.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [The order-support assistant](https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-assistant/index.html)
+- *Enterprise architecture cases*: [Governing generative AI in customer service](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/generative-ai/index.html)
+- *Detection and incident response cases*: [When the agent is the incident](https://cesarcastrocuba.github.io/docforge-detection-response/site/agent-incident/index.html)
+- *AI systems architecture cases*: [A limit is not a format](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/returns-agent/index.html)
