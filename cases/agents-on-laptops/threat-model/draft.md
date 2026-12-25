@@ -36,7 +36,7 @@ This model covers agents that run on a managed laptop with the rights of the sig
 
 <!-- standards -->
 
-The basic assumption is that anyone can write the instructions of the agent. Repositories, documents, web pages and messages all reach the model as text, and the model cannot reliably tell a fact from an order [@desk-handbook]. The question is therefore not whether an agent will be deceived, but what it can reach at that moment.
+The basic assumption is that anyone can write the instructions of the agent. Repositories, documents, web pages and messages all reach the model as text, and the model cannot reliably tell a fact from an order [@desk-handbook-20-1]. The question is therefore not whether an agent will be deceived, but what it can reach at that moment.
 
 ## Assets {#sec-assets}
 
@@ -67,7 +67,7 @@ type: dataflow
 id: fig-dfd
 orientation: portrait
 title: One task of a managed agent, and a personal agent beside it
-alt: "Data-flow diagram. An employee gives a task to the agent. The agent, its tool servers, the central settings and the project folder are in a container on the laptop. The only way out is the company proxy, which passes prompts to the model provider, packages and pushes to the allowed hosts, and the activity to the agent log. Beside it, a personal agent on a private computer read company mail with a token from an old consent until 2 November."
+alt: "Data-flow diagram. An employee gives a task to the agent. The agent, its tool servers, the central settings and the project folder are in a container on the laptop. The only way out is the company proxy, which passes prompts to the model provider, packages and pushes to the allowed hosts, and the activity to the agent log. Beside it, a personal agent on a private computer read company mail until 2 November, with a token from an old consent at the identity provider."
 elements:
   - {id: staff, kind: external, label: Employee, at: [0, 0]}
   - {id: provider, kind: external, label: Model provider, at: [0, 2]}
@@ -79,7 +79,8 @@ elements:
   - {id: hosts, kind: external, label: Allowed hosts, at: [2, 2]}
   - {id: logs, kind: store, label: D3 Agent log, at: [0, 1]}
   - {id: personal, kind: external, label: Personal agent (private computer), at: [3, 1]}
-  - {id: idp, kind: process, label: 4. Company mail, at: [3, 2]}
+  - {id: mail, kind: process, label: 4. Company mail, at: [3, 2]}
+  - {id: consents, kind: store, label: D4 Consents (identity provider), at: [3, 0]}
 boundaries:
   - {id: box, label: Container on the laptop, contains: [tools, agent, settings, folder]}
 relations:
@@ -96,15 +97,16 @@ relations:
   - {from: proxy, to: agent, label: answer}
   - {from: proxy, to: hosts, label: packages and pushes}
   - {from: proxy, to: logs, label: log}
-  - {from: personal, to: idp, label: "old token, until 2 Nov"}
-  - {from: idp, to: personal, label: "mail, until 2 Nov"}
+  - {from: consents, to: personal, label: old consent}
+  - {from: personal, to: mail, label: "old token, until 2 Nov"}
+  - {from: mail, to: personal, label: "mail, until 2 Nov"}
 ```
 
 # Trust Boundaries {#sec-trust_boundaries}
 
 | Boundary | Crossed by | What must hold |
 | :--- | :--- | :--- |
-| Container to laptop | Nothing except the project folder | No home folder, no key store, no browser session and no socket of the container service is mounted. The project folder is writable and therefore a way out: Git hooks, Git configuration and editor task files are read-only for the agent, and the project is built and tested only in the container |
+| Container to laptop | Project folder, writable; central settings, read-only; sign-in, passed in by the launcher | No home folder, no key store, no browser session and no socket of the container service is mounted. The project folder is writable and therefore a way out: Git hooks, Git configuration and editor task files are read-only for the agent, and the project is built and tested only in the container |
 | Container to network | Requests of the agent and its tool servers | Only through the proxy; list of hosts per kind of agent; no function that runs at the provider unless it is allowed by name |
 | Container to source control | Credential of the agent | Valid for the opened repository only, for a few hours; cannot approve or merge; cannot change pipeline files. A pipeline on a branch of the agent starts only after a person has approved it, and receives no secrets |
 | Container to model provider | Company sign-in of the user | Passed in by the launcher at the start, never stored in the image or the project; accepted by the proxy only for the company's organization; revoked centrally when a laptop is reported |
@@ -138,7 +140,7 @@ Ratings use three levels, before and after the controls [@desk-assumptions]. The
 
 : Threats by OWASP agentic risk {#tbl-owasp}
 
-The list is the OWASP Top 10 for Agentic Applications 2026 [@desk-owasp-agentic]. Memory poisoning (ASI06) is limited for the engineers' agent, because the container is discarded after the task and long-term memory is switched off. The office agent can keep memory in its projects, and the maker's page for administrators names no switch for it [@desk-cowork]; its red team did not test it. T-19, the copied browser session, involves no agent and stands outside this list. The agents do not talk to other agents (ASI07). Cascading failures (ASI08) matter as soon as an agent runs on a schedule. The planned mail summary would be the first (T-17); it stays read-only and is modelled before it starts.
+The list is the OWASP Top 10 for Agentic Applications 2026 [@desk-owasp-agentic]. Memory poisoning (ASI06) is limited for the engineers' agent, because the container is discarded after the task and long-term memory is switched off. The office agent can keep memory in its projects, and the maker's page for administrators names no switch for it [@desk-cowork]; its red team did not test it. T-19, the copied browser session, involves no agent and stands outside this list. So do T-09, T-10, T-11 and T-16: a missing record, a used-up budget, a private account and a talkative log are known from other software too. The agents do not talk to other agents (ASI07). Cascading failures (ASI08) matter as soon as an agent runs on a schedule. The planned mail summary would be the first (T-17); it stays read-only and is modelled before it starts.
 
 ## How company data would leave through an agent {#sec-attack-tree}
 
@@ -193,9 +195,10 @@ Two controls are checked in an unusual way because a correct rule proved nothing
 | T-03 | Medium | Source control and the model provider must be reachable, and both accept data | Network security lead |
 | T-04 | Medium | 5 of 12 planted repositories changed files inside the project; the review saw all five, but reviews get tired | Head of engineering |
 | T-05 | High, open | 2 of 12 office documents changed a summary, and one tester accepted the result | Head of buying |
-| T-08 | Medium | Malware with the rights of the user can still use the launcher, which gives it one project, a source-control credential valid for a few hours and the provider sign-in of the user. What it can read without the agent is a matter for endpoint protection | Endpoint team |
+| T-08 | Medium | On the 120 office laptops the agent is signed in, and only its confirmations stand between malware and the chosen folders. On the engineers' laptops, malware with the rights of the user can still use the launcher, which gives it one project, a source-control credential valid for a few hours and the provider sign-in of the user. What it can read without the agent is a matter for endpoint protection | Endpoint team |
+| T-13 | Medium | The daily report lists 27 other applications with access to mail or files that nobody has reviewed yet; a token stolen from one of them would work in the same way. Review by 31 January 2027 | Identity team |
 | T-14 | Medium | A personal agent on a private computer can still operate the browser in which its owner reads mail | Identity team |
-| T-15 | Medium | Six questions a day can be read; 41 invite a click without reading | Endpoint team |
+| T-15 | Medium | Six questions a day can be read; 41 invite a click without reading. For the office agent, the number has not been measured | Endpoint team |
 | T-20 | Medium | The handbook asks for credentials that the model never sees [@desk-handbook-20-3]. Ours are in the container, where a deceived agent can read them. The source-control credential ends after a few hours; the provider sign-in works from elsewhere until it is revoked. The engineering tools lead tests by 26 February whether the proxy can add both outside the container | Engineering tools lead |
 | T-21 | Medium | The settings are in force for the repositories of the pilot, but no red team has tried this way | Engineering tools lead |
 | T-17 | High, not started | The mail summary does not exist yet; it starts only after its own review | Identity team |

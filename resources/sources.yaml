@@ -361,6 +361,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-25"
     url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch13-platform-and-workload-security.qmd"
+  - id: desk-handbook-20-1
+    title: "Security Architecture Handbook, Section 20.1: The AI Threat Landscape"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
   - id: desk-handbook-20-3
     title: "Security Architecture Handbook, Section 20.3: Guardrails, Isolation and Tool Use for Agents"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

@@ -127,7 +127,7 @@ Kicker: Use in the pilot
 Source: [@desk-assumptions]
 
 Note:
-41 was the median in the week of 2 November, before the container. Inside the container, routine commands need no question. Six questions a day can be read; 41 invite a click without reading. The engineers outside the pilot have had no agent since the end of October, which is why the first decision is urgent. Prompt text is not collected centrally, as agreed with the works council, so we know how often the agents are used, not for what.
+41 was the median in the week of 2 November, before the container. Inside the container, routine commands need no question. Six questions a day can be read; 41 invite a click without reading. The engineers outside the pilot have had no agent since the end of October, which is why the first decision is urgent. Prompt text is not collected centrally, as agreed with the works council, so we know how often the agents are used, not for what. The line on consents speaks of personal agents. 27 other applications also have access to mail or files, and the identity team reviews them by 31 January.
 
 ---
 
@@ -139,7 +139,7 @@ Kicker: What we ask you to decide
 - Container for all 320 engineers
 - By 26 February 2027
 - Only if the January red team finds no way out
-- Still open: files that later run elsewhere
+- Still open: files that later run elsewhere, two credentials inside the container
 
 ## Approve, after a check
 - 400 more office staff from 1 March
@@ -152,7 +152,7 @@ Kicker: What we ask you to decide
 Source: [@desk-assumptions]
 
 Note:
-The condition belongs to the head of buying. A script, not the agent, compares the old and the new price list and shows every difference beside the summary. We test it with the same planted documents and with new ones. If the test fails, the office group stays at 120. The January round also tests one way out that nobody has tried yet: a file that the agent writes in the project and that later runs on the laptop or in a pipeline. We do not ask for agents in the browser; nobody has shown us yet how to separate them from the signed-in sessions.
+The condition belongs to the head of buying. A script, not the agent, compares the old and the new price list and shows every difference beside the summary. We test it with the same planted documents and with new ones. If the test fails, the office group stays at 120. The January round also tests one way out that nobody has tried yet: a file that the agent writes in the project and that later runs on the laptop or in a pipeline. And a deceived agent can read the two credentials in its container. The handbook asks for credentials that the model never sees; by 26 February we test whether the proxy can add them outside. We do not ask for agents in the browser; nobody has shown us yet how to separate them from the signed-in sessions.
 
 ---
 

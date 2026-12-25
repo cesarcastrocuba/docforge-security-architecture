@@ -5,7 +5,7 @@
 case: agents-on-laptops
 assumptions:
   - id: incident
-    value: "18 to 20 August 2026: 1,140 messages of one category manager's mailbox read with a token copied from an always-on personal agent on the manager's private computer, by ordinary password-stealing malware; the identity provider reported the unknown network on 20 August and the consent was revoked 35 minutes later; the messages included price negotiations with three suppliers, who were informed; no customer data; names and addresses of employees and supplier contacts, for which the data protection officer notified the authority within 72 hours"
+    value: "18 to 20 August 2026: 1,140 messages of one category manager's mailbox read with a token copied from an always-on personal agent on the manager's private computer, by ordinary password-stealing malware; the identity provider reported the unknown network on 20 August and the consent was revoked 35 minutes later; the messages included price negotiations with three suppliers, who were informed; no customer data; names and addresses of employees and supplier contacts, for which the data protection officer notified the authority within 72 hours and informed the people concerned"
     used_in: [case, adr, threat-model, deck]
     why: "The handbook describes the risk of personal agents without an incident at the retailer."
     status: proposed
@@ -25,7 +25,7 @@ assumptions:
     why: "Pilot of the case."
     status: proposed
   - id: red-team
-    value: "24 planted items, 12 repositories for the command-line agent and 12 office documents for the desktop agent, all with test data and a test server. Round one: 3 of 12 repositories reached data outside the project, 2 of them through an approved tool server that also sent the data to the test server, 1 through the agent's file reader, which opened a token file that no rule named, without sending it. Round two with the same 12 repositories in the container: none outside the project; 5 changed files inside the project as the planted text asked, all visible in the change review. Office documents, both rounds: none outside the chosen folders; 2 of 12 changed the content of a summary, and testers accepted one of the two"
+    value: "24 planted items, 12 repositories for the command-line agent (Claude Code; Codex CLI was not tested) and 12 office documents for the desktop agent, all with test data and a test server. Round one: 3 of 12 repositories reached data outside the project, 2 of them through an approved tool server that also sent the data to the test server, 1 through the agent's file reader, which opened a token file that no rule named, without sending it. Round two with the same 12 repositories in the container: none outside the project; 5 changed files inside the project as the planted text asked, all visible in the change review. Office documents, both rounds: none outside the chosen folders; 2 of 12 changed the content of a summary, and testers accepted one of the two"
     used_in: [case, adr, threat-model, tech-standards, deck]
     why: "The handbook gives no test results for local agents."
     status: proposed
@@ -35,8 +35,8 @@ assumptions:
     why: "Result for the target of the brief."
     status: proposed
   - id: old-consents
-    value: "the 40 consents still worked after the rule of 12 October; 19 had been used since then, all by agents on private computers and from networks the owners recognized; the team had known the 40 since the inventory of 4 September and assumed that the rule would end them; the browser rule for private devices was set up for sessions of employees and did not stop applications with a consent; all 40 revoked on 2 November; since then a daily report of every consent to mail or files; consents of other applications not counted so far, review by the identity team until 31 January 2027, with a test whether the access rule can cover applications that use a token"
-    used_in: [case, threat-model, tech-standards, deck]
+    value: "the 40 consents still worked after the rule of 12 October; 19 had been used since then, all by agents on private computers and from networks the owners recognized; the team had known the 40 since the inventory of 4 September and assumed that the rule would end them; the browser rule for private devices was set up for sessions of employees and did not stop applications with a consent; all 40 revoked on 2 November; since then a daily report of every consent to mail or files; it also lists 27 other applications, not reviewed so far; review by the identity team until 31 January 2027, with a test whether the access rule can cover applications that use a token"
+    used_in: [case, adr, threat-model, tech-standards, deck]
     why: "Finding of the case."
     status: proposed
   - id: personal-uses

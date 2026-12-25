@@ -28,7 +28,7 @@ password-stealing malware on that computer had copied the agent's folder, with t
 token for the mailbox in it. In three days, somebody read 1,140 messages, including the
 price negotiations with three suppliers. The messages also held names and addresses of
 employees and supplier contacts, so the data protection officer notified the authority
-within 72 hours *(assumed)*.
+within 72 hours and informed the people concerned *(assumed)*.
 
 ## 2. Business context and drivers
 
@@ -101,7 +101,7 @@ team, and handhelds and back-office PCs, where no agent is allowed.
 ## 9. Constraints
 
 - An agent with the user's rights is treated as if anyone could write its
-  instructions *(handbook 13.5)*.
+  instructions *(handbook 20.1)*.
 - Consent rules, not only device rules, must cover private computers
   *(handbook 13.5)*.
 - Logs of prompts need a purpose, a period and an agreement with the works council
