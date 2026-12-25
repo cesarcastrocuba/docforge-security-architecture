@@ -26,7 +26,9 @@ manager's mailbox from an unknown network. The manager had connected an always-o
 personal agent to the company mailbox, on a private computer. Ordinary
 password-stealing malware on that computer had copied the agent's folder, with the
 token for the mailbox in it. In three days, somebody read 1,140 messages, including the
-price negotiations with three suppliers *(assumed)*.
+price negotiations with three suppliers. The messages also held names and addresses of
+employees and supplier contacts, so the data protection officer notified the authority
+within 72 hours *(assumed)*.
 
 ## 2. Business context and drivers
 

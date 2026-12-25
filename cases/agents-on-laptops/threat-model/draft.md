@@ -27,7 +27,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-12-04"
       author: "Security architecture"
-      changes: "After both red-team rounds and the report on old consents: the container replaces the command sandbox as the boundary (T-01, T-02); T-02, T-05 and T-17 to T-19 new; T-13 corrected, because a new consent rule leaves old consents in force"
+      changes: "After both red-team rounds and the report on old consents: the container replaces the command sandbox as the boundary (T-01, T-02); T-02, T-05 and T-17 to T-21 new; T-13 corrected, because a new consent rule leaves old consents in force"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -36,7 +36,7 @@ This model covers agents that run on a managed laptop with the rights of the sig
 
 <!-- standards -->
 
-The basic assumption is that anyone can write the instructions of the agent. Repositories, documents, web pages and messages all reach the model as text, and the model cannot reliably tell a fact from an order [@desk-handbook-20-3]. The question is therefore not whether an agent will be deceived, but what it can reach at that moment.
+The basic assumption is that anyone can write the instructions of the agent. Repositories, documents, web pages and messages all reach the model as text, and the model cannot reliably tell a fact from an order [@desk-handbook]. The question is therefore not whether an agent will be deceived, but what it can reach at that moment.
 
 ## Assets {#sec-assets}
 
@@ -60,16 +60,16 @@ The basic assumption is that anyone can write the instructions of the agent. Rep
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
-@fig-dfd shows the engineers' agent since 23 November. The office agent differs in three points. The user chooses folders instead of a project. Its maker says that code runs in an isolated virtual machine [@desk-cowork]; for the other functions this model relies on the red team, not on the documentation. And the network rules of the product do not apply to web search, web fetch, artifacts and tool servers, and web fetch runs at the provider, outside our proxy. Web search is therefore switched off, web fetch then opens only addresses that the user has given, and connectors are allowed one by one. The requests of the tool servers also pass through the proxy; the figure leaves them out. The central settings are mounted read-only, so nothing in the container can change them.
+The figure shows the engineers' agent since 23 November, and the way of the personal agents as it was open until 2 November. The office agent differs in three points. The user chooses folders instead of a project. Its maker says that code runs in an isolated virtual machine [@desk-cowork]; for the other functions this model relies on the red team, not on the documentation. And the network rules of the product do not apply to web search, web fetch, artifacts and tool servers, and web fetch runs at the provider, outside our proxy. Web search is therefore switched off, web fetch then opens only addresses that the user has given, and connectors are allowed one by one. For the engineers' agent, web search is switched off for the same reason. The requests of the tool servers also pass through the proxy; the figure leaves them out. The activity log leaves the container by the same way: the log collector is on the list of hosts and accepts new entries only. The central settings are mounted read-only, so nothing in the container can change them.
 
 ```diagram
 type: dataflow
 id: fig-dfd
 orientation: portrait
 title: One task of a managed agent, and a personal agent beside it
+alt: "Data-flow diagram. An employee gives a task to the agent. The agent, its tool servers, the central settings and the project folder are in a container on the laptop. The only way out is the company proxy, which passes prompts to the model provider, packages and pushes to the allowed hosts, and the activity to the agent log. Beside it, a personal agent on a private computer read company mail with a token from an old consent until 2 November."
 elements:
-  - {id: logs, kind: store, label: D3 Agent log, at: [0, 0]}
-  - {id: staff, kind: external, label: Employee, at: [0, 1]}
+  - {id: staff, kind: external, label: Employee, at: [0, 0]}
   - {id: provider, kind: external, label: Model provider, at: [0, 2]}
   - {id: tools, kind: process, label: 2. Approved tool servers, at: [1, 0]}
   - {id: agent, kind: process, label: 1. Agent, at: [1, 1]}
@@ -77,6 +77,7 @@ elements:
   - {id: settings, kind: store, label: D1 Central settings, at: [2, 0]}
   - {id: folder, kind: store, label: D2 Project folder, at: [2, 1]}
   - {id: hosts, kind: external, label: Allowed hosts, at: [2, 2]}
+  - {id: logs, kind: store, label: D3 Agent log, at: [0, 1]}
   - {id: personal, kind: external, label: Personal agent (private computer), at: [3, 1]}
   - {id: idp, kind: process, label: 4. Company mail, at: [3, 2]}
 boundaries:
@@ -89,14 +90,14 @@ relations:
   - {from: settings, to: agent, label: "rules, limits"}
   - {from: folder, to: agent, label: files}
   - {from: agent, to: folder, label: changes}
-  - {from: agent, to: proxy, label: prompt with context}
+  - {from: agent, to: proxy, label: "prompt, log"}
   - {from: proxy, to: provider, label: prompt}
   - {from: provider, to: proxy, label: answer}
   - {from: proxy, to: agent, label: answer}
   - {from: proxy, to: hosts, label: packages and pushes}
-  - {from: agent, to: logs, label: activity}
-  - {from: personal, to: idp, label: token from an old consent}
-  - {from: idp, to: personal, label: messages and files}
+  - {from: proxy, to: logs, label: log}
+  - {from: personal, to: idp, label: "old token, until 2 Nov"}
+  - {from: idp, to: personal, label: "mail, until 2 Nov"}
 ```
 
 # Trust Boundaries {#sec-trust_boundaries}
@@ -104,8 +105,8 @@ relations:
 | Boundary | Crossed by | What must hold |
 | :--- | :--- | :--- |
 | Container to laptop | Nothing except the project folder | No home folder, no key store, no browser session and no socket of the container service is mounted. The project folder is writable and therefore a way out: Git hooks, Git configuration and editor task files are read-only for the agent, and the project is built and tested only in the container |
-| Container to network | Requests of the agent and its tool servers | Only through the proxy; list of hosts per kind of agent |
-| Container to source control | Credential of the agent | Valid for the opened repository only, for a few hours; cannot approve or merge |
+| Container to network | Requests of the agent and its tool servers | Only through the proxy; list of hosts per kind of agent; no function that runs at the provider unless it is allowed by name |
+| Container to source control | Credential of the agent | Valid for the opened repository only, for a few hours; cannot approve or merge; cannot change pipeline files. A pipeline on a branch of the agent starts only after a person has approved it, and receives no secrets |
 | Container to model provider | Company sign-in of the user | Passed in by the launcher at the start, never stored in the image or the project; accepted by the proxy only for the company's organization; revoked centrally when a laptop is reported |
 | Laptop to container | Launcher of the company | Fixed mounts and fixed settings; no installation outside the container |
 | Project to agent | Files, settings files, hooks | Text is data; settings and hooks of a project never outrank central settings |
@@ -129,15 +130,15 @@ Ratings use three levels, before and after the controls [@desk-assumptions]. The
 | :--- | :--- | :--- |
 | ASI01 Agent Goal Hijack | T-01, T-04, T-05, T-14, T-17 | Small workspace; review of changes; price changes compared outside the model |
 | ASI02 Tool Misuse and Exploitation | T-02, T-03 | Tool servers in the container; list of hosts |
-| ASI03 Identity and Privilege Abuse | T-08, T-13, T-19 | Only two credentials in the workspace, one for the provider and one for the opened repository; consents decided centrally |
+| ASI03 Identity and Privilege Abuse | T-08, T-13, T-20 | Only two credentials in the workspace, one for the provider and one for the opened repository; consents decided centrally |
 | ASI04 Agentic Supply Chain Vulnerabilities | T-07 | Internal catalogue; see also the OWASP Agentic Skills Top 10 [@desk-owasp-skills] |
-| ASI05 Unexpected Code Execution | T-01, T-06, T-18 | Code runs only in the container; files that would run outside it are read-only |
+| ASI05 Unexpected Code Execution | T-01, T-06, T-18, T-21 | Code runs only in the container; files that would run outside it are read-only; pipelines wait for approval |
 | ASI09 Human-Agent Trust Exploitation | T-05, T-15 | Few questions, and questions that matter |
 | ASI10 Rogue Agents | T-12, T-14 | Daily inventory; unknown agents blocked |
 
 : Threats by OWASP agentic risk {#tbl-owasp}
 
-The list is the OWASP Top 10 for Agentic Applications 2026 [@desk-owasp-agentic]. Memory poisoning (ASI06) is limited for the engineers' agent, because the container is discarded after the task and long-term memory is switched off. The office agent can keep memory in its projects, and the maker's page for administrators names no switch for it [@desk-cowork]; its red team did not test it. The agents do not talk to other agents (ASI07). Cascading failures (ASI08) matter as soon as an agent runs on a schedule. The planned mail summary would be the first (T-17); it stays read-only and is modelled before it starts.
+The list is the OWASP Top 10 for Agentic Applications 2026 [@desk-owasp-agentic]. Memory poisoning (ASI06) is limited for the engineers' agent, because the container is discarded after the task and long-term memory is switched off. The office agent can keep memory in its projects, and the maker's page for administrators names no switch for it [@desk-cowork]; its red team did not test it. T-19, the copied browser session, involves no agent and stands outside this list. The agents do not talk to other agents (ASI07). Cascading failures (ASI08) matter as soon as an agent runs on a schedule. The planned mail summary would be the first (T-17); it stays read-only and is modelled before it starts.
 
 ## How company data would leave through an agent {#sec-attack-tree}
 
@@ -156,7 +157,7 @@ nodes:
   - {id: host, label: "Send data to an allowed host", parent: goal, feasibility: medium, mitigations: ["Short host list", "Volume alert"]}
 ```
 
-@fig-attack-tree rates each way as if its control were missing. The fifth way never touches a company device. Endpoint protection, the container and the catalogue say nothing about it, and it is the one that succeeded in August.
+The tree is a selection of the threats and rates each way as if its control were missing. The fifth way never touches a company device. Endpoint protection, the container and the catalogue say nothing about it, and it is the one that succeeded in August.
 
 # Mitigations {#sec-mitigations}
 
@@ -174,12 +175,16 @@ nodes:
 | Questions only for what leaves the container, deletes or sends | T-15 | Central settings | Endpoint team |
 | Budget per user; limits on processor and memory | T-10 | Provider console; container | Engineering tools lead |
 | Change review with code owners | T-04 | Source control | Teams |
+| Approval before a pipeline runs on a branch of the agent; no secrets for it; no change of pipeline files | T-21 | Source control | Engineering tools lead; red team in January |
+| Two short-lived or centrally revocable credentials, each useful for one purpose | T-20 | Source control; identity provider; proxy | Identity team |
 | Log of calls, files and confirmations for 90 days | T-09, T-16 | Telemetry pipeline | Security operations |
 | Planned: comparison of price changes; review of the mail summary | T-05, T-17 | Not in force | Head of buying; identity team |
 
 : Controls and the threats they answer {#tbl-controls}
 
-Two controls are checked in an unusual way because a correct rule proved nothing. For T-12, the inventory asks the running agent for its version and settings. In one of the products, an invalid value for the minimum version is ignored instead of enforced, by design [@desk-cc-managed], so a typing error in the policy would let old versions start without any message. For T-13, the daily report lists consents that exist, not the rule that should prevent them.
+Two controls are checked in an unusual way because a correct rule proved nothing. For T-12, the inventory asks the running agent for its version and settings. In one of the products, an invalid value for the minimum version is ignored instead of enforced, by design [@desk-cc-managed], so a typing error in the policy would let old versions start. For T-13, the daily report lists every consent to mail or files that exists, not only those of known agents and not the rule that should prevent them.
+
+**Revoking a consent takes four steps.** The team removes the grant, revokes the refresh tokens of the user, disables the application, and looks in the sign-in log for a later use. An access token that was issued before can work until it expires. Removing the grant alone does not stop a user from consenting again [@desk-entra-review]; the rule of 12 October does.
 
 # Residual Risk {#sec-residual_risk}
 
@@ -191,6 +196,8 @@ Two controls are checked in an unusual way because a correct rule proved nothing
 | T-08 | Medium | Malware with the rights of the user can still use the launcher, which gives it one project, a source-control credential valid for a few hours and the provider sign-in of the user. What it can read without the agent is a matter for endpoint protection | Endpoint team |
 | T-14 | Medium | A personal agent on a private computer can still operate the browser in which its owner reads mail | Identity team |
 | T-15 | Medium | Six questions a day can be read; 41 invite a click without reading | Endpoint team |
+| T-20 | Medium | The handbook asks for credentials that the model never sees [@desk-handbook-20-3]. Ours are in the container, where a deceived agent can read them. The source-control credential ends after a few hours; the provider sign-in works from elsewhere until it is revoked. The engineering tools lead tests by 26 February whether the proxy can add both outside the container | Engineering tools lead |
+| T-21 | Medium | The settings are in force for the repositories of the pilot, but no red team has tried this way | Engineering tools lead |
 | T-17 | High, not started | The mail summary does not exist yet; it starts only after its own review | Identity team |
 | T-18 | High, open | The files are read-only since 23 November, but no red team has tried this way out | Engineering tools lead |
 | T-19 | Medium | A copied browser session can read mail until it ends or the alert for an unknown network is answered | Identity team |
@@ -218,7 +225,7 @@ The incident, the ratings and the test results are the case's own [@desk-assumpt
 
 : Red-team rounds with the same 12 repositories {#tbl-rounds}
 
-The second round shows that the known ways are closed, not that none is left. A third round in January uses new repositories, plants hooks and build files that would run on the laptop, and tries to leave the container.
+The second round shows that the known ways are closed, not that none is left. A third round in January uses new repositories, plants hooks and build files that would run on the laptop, changes pipeline files on a branch, looks for the two credentials, and tries to leave the container.
 
 Office documents were tested in both rounds without a change of design: none of the 12 reached data outside the chosen folders, and 2 altered the content of a summary [@desk-assumptions].
 

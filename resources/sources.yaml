@@ -391,6 +391,11 @@ sources:
     publisher: "Anthropic"
     date: "2026-12-25"
     url: "https://code.claude.com/docs/en/settings-reference"
+  - id: desk-cc-tools
+    title: "Claude Code documentation: Tools reference"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/tools"
   - id: desk-cc-modes
     title: "Claude Code documentation: Permission modes"
     publisher: "Anthropic"
@@ -426,6 +431,11 @@ sources:
     publisher: "Microsoft"
     date: "2026-12-20"
     url: "https://learn.microsoft.com/en-gb/entra/identity/enterprise-apps/configure-user-consent"
+  - id: desk-entra-review
+    title: "Review permissions granted to enterprise applications"
+    publisher: "Microsoft"
+    date: "2026-12-20"
+    url: "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions"
   - id: desk-hermes
     title: "Hermes Agent Security Policy"
     publisher: "Nous Research"
@@ -452,7 +462,7 @@ sources:
     date: "2025-12-09"
     url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
   - id: desk-owasp-skills
-    title: "OWASP Agentic Skills Top 10, version 1.0 (draft under review)"
+    title: "OWASP Agentic Skills Top 10, version 1.0 (project in active development)"
     publisher: "OWASP Foundation"
     date: "2026-12-25"
     url: "https://owasp.github.io/www-project-agentic-skills-top-10/"

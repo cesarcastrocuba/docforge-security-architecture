@@ -58,7 +58,7 @@ Chosen option: **3, a short list of managed agents in an isolated workspace**, b
 3. **A workspace, not the profile.** The agent sees the project or the folder that the user opens. It never sees password stores, browser profiles, key folders or the rest of the home folder [@desk-handbook-13-5].
 4. **Central settings.** Files in a project cannot loosen them. Nobody can switch off all confirmations on the laptop itself.
 5. **Extensions from the catalogue.** Skills, plug-ins and tool servers are reviewed and fixed in version before anyone can install them [@desk-handbook-20-3].
-6. **Network through the company proxy,** to the model provider, the package mirror, source control and named hosts. Functions of a product that run at the provider do not pass through this proxy, so each one is switched off or allowed by name.
+6. **Network through the company proxy,** to the model provider, the package mirror, source control, the log collector and named hosts. Functions of a product that run at the provider do not pass through this proxy, so each one is switched off or allowed by name.
 7. **No agent in the signed-in browser,** and no control of the whole desktop. Both would give the agent every session of the user.
 8. **Always-on personal agents are excluded** from company laptops, and from company accounts wherever they run. From 12 October, employees can no longer give an application access to mail or files on their own; the identity team decides. Conditional access gives employees on private devices only a browser view of mail and files, without download. That rule governs the session of the employee. It is not relied on to stop an application that already holds a consent. Old mail protocols and automatic forwarding to outside addresses are blocked.
 9. **An alternative.** The 34 owners were asked what they used their agent for. Watching public prices or tenders, named by 9, is offered as a job on the AI platform. The morning summary, named by 21, is planned as a scheduled task of the managed office agent [@desk-assumptions]. It needs a connector to mail and calendar that can read but neither send nor open links, and it starts only after its own threat review.
@@ -148,4 +148,8 @@ From 23 November, the agent, its tool servers and the project therefore run toge
 
 The desktop agent for office staff keeps its enclosure. Its maker says that code runs in an isolated virtual machine [@desk-cowork], but does not say it of every function; in the red team, none of the 12 documents reached data outside the chosen folders.
 
-Item 8 needed a correction as well. The rule of 12 October did not end the consents given before it; only revoking a consent does. They were revoked on 2 November, and a daily report now lists the consents that exist.
+Item 8 needed a correction as well. The rule of 12 October did not end the consents given before it; only revoking a consent does. They were revoked on 2 November, and a daily report now lists every consent to mail or files that exists, for any application. Three things follow from it:
+
+- **A known hole is closed when it is found.** The 40 consents were of the same kind as the one abused in August. We counted them on 4 September and left them open for 59 days, because a rule was on its way. From now on, a consent of a kind that has been abused is revoked on the day on which it is found.
+- **Consents of other applications** were not part of the inventory. The identity team reviews them by 31 January 2027 [@desk-assumptions].
+- **A second barrier.** The access rule for private devices covers browser sessions. By the same date, the identity team tests whether it can also cover applications that use a token, so that a consent alone would no longer be enough.
