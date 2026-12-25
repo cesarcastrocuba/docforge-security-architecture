@@ -35,7 +35,7 @@ Kicker: Inventory of 4 September
 Source: [@desk-assumptions]
 
 Note:
-The 352 are the laptops with a command-line, editor or desktop agent. The last line is the one that hurt us. In August the agent ran on a private computer. No company device was infected, and our endpoint protection could not have seen anything. The attacker read 1,140 messages in three days, among them price negotiations with three suppliers. We informed the three suppliers.
+The 352 are the laptops with a command-line, editor or desktop agent. The last line is the one that hurt us. In August the agent ran on a private computer. No company device was infected, and our endpoint protection could not have seen anything. The attacker read 1,140 messages in three days, among them price negotiations with three suppliers. We informed the three suppliers. No customer data was in the messages, but names and addresses of employees and supplier contacts were, so the data protection officer notified the authority.
 
 ---
 
@@ -96,9 +96,9 @@ First control: the consent rule. It stopped new consents and left the old ones i
 
 <!-- layout: comparison -->
 Kicker: Red team with planted text
-# Nothing left the container in 12 tests; what the agent writes is still our problem
+# In round two no outside data was reached; what the agent writes is still our problem
 
-| Planted items with the result | Sandbox, round one | Container, round two |
+| Planted items with the result | Round one | Round two |
 | :--- | :--- | :--- |
 | Repository: data outside the project reached | 3 of 12 | 0 of 12 |
 | Repository: files inside the project changed | 5 of 12 | 5 of 12 |
@@ -108,7 +108,7 @@ Kicker: Red team with planted text
 Source: [@desk-assumptions]
 
 Note:
-Round one was 9 to 13 November, round two 30 November to 1 December. The office agent ran in its own virtual machine in both rounds, so the columns name the engineers' enclosure only. These were the same 12 repositories, so a round with new ones follows in January, with attempts to leave the container. The five changed projects were all visible in the change review. The last line has no technical barrier. A price list with a hidden sentence made the agent describe a price increase as unchanged, and one tester accepted the summary.
+Round one was 9 to 13 November, round two 30 November to 1 December. The engineers' agent ran in its command sandbox in round one and in the container in round two; the office agent ran in its own virtual machine both times. These were the same 12 repositories, so a round with new ones follows in January, with attempts to leave the container. The five changed projects were all visible in the change review. The last line has no technical barrier. A price list with a hidden sentence made the agent describe a price increase as unchanged, and one tester accepted the summary.
 
 ---
 
@@ -127,21 +127,21 @@ Kicker: Use in the pilot
 Source: [@desk-assumptions]
 
 Note:
-41 was the median in the week of 2 November, before the container. Inside the container, routine commands need no question. Six questions a day can be read; 41 invite a click without reading. The engineers outside the pilot have had no agent since the end of October, which is why the first decision is urgent. Prompt text is not collected centrally, as agreed with the works council, so we know how often the agents are used, not for what.
+41 was the median in the week of 2 November, before the container. Inside the container, routine commands need no question. Six questions a day can be read; 41 invite a click without reading. The engineers outside the pilot have had no agent since the end of October, which is why the first decision is urgent. Prompt text is not collected centrally, as agreed with the works council, so we know how often the agents are used, not for what. The line on consents speaks of personal agents. 27 other applications also have access to mail or files, and the identity team reviews them by 31 January.
 
 ---
 
 <!-- layout: cards -->
 Kicker: What we ask you to decide
-# Extend to engineers now, to office staff only with proof
+# Extend to engineers after the January test, to office staff after a price check
 
-## Approve
+## Approve, after a test
 - Container for all 320 engineers
 - By 26 February 2027
 - Only if the January red team finds no way out
-- Still open: files that later run on the laptop
+- Still open: files that later run elsewhere, two credentials inside the container
 
-## Approve with a condition
+## Approve, after a check
 - 400 more office staff from 1 March
 - Only if a script lists every price change
 
@@ -152,7 +152,7 @@ Kicker: What we ask you to decide
 Source: [@desk-assumptions]
 
 Note:
-The condition belongs to the head of buying. A script, not the agent, compares the old and the new price list and shows every difference beside the summary. We test it with the same planted documents and with new ones. If the test fails, the office group stays at 120. The January round also tests one way out that nobody has tried yet: a file that the agent writes in the project and that later runs on the laptop. We do not ask for agents in the browser; nobody has shown us yet how to separate them from the signed-in sessions.
+The condition belongs to the head of buying. A script, not the agent, compares the old and the new price list and shows every difference beside the summary. We test it with the same planted documents and with new ones. If the test fails, the office group stays at 120. The January round also tests one way out that nobody has tried yet: a file that the agent writes in the project and that later runs on the laptop or in a pipeline. And a deceived agent can read the two credentials in its container. The handbook asks for credentials that the model never sees; by 26 February we test whether the proxy can add them outside. We do not ask for agents in the browser; nobody has shown us yet how to separate them from the signed-in sessions.
 
 ---
 

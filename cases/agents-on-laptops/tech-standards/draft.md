@@ -26,7 +26,7 @@ document_control:
     - version: "1.0.0"
       date: "2026-12-04"
       author: "Security architecture"
-      changes: "First version, at the end of the pilot; the container workspace replaces the command sandbox as the enclosure"
+      changes: "First version, at the end of the pilot; the container workspace replaces the command sandbox as the enclosure, in trial until the red team of January"
 ---
 
 # Purpose and Scope {#sec-purpose_scope}
@@ -50,18 +50,28 @@ An entry is proposed, trial, active, deprecated or obsolete. For agents, two rul
 
 <!-- standards-catalog -->
 
-The desktop agent stays in trial although its enclosure passed both red-team rounds. What is missing is a rule for its results: in the pilot, a document with a hidden instruction changed the content of a summary, and the tester accepted it [@desk-assumptions].
+**No agent is active yet, and that is intended.** Claude Code and the desktop agent were tested in both red-team rounds, Codex CLI in none. What is missing for "active" is written down for each [@desk-assumptions]:
+
+| Entry | Owner | Condition of use | What is missing for "active" |
+| :--- | :--- | :--- | :--- |
+| Container workspace, with Claude Code | Engineering tools lead | 120 engineers of the pilot; home folder never mounted; started only by the launcher | January round, with files that would later run on the laptop or in the pipeline |
+| Codex CLI | Engineering tools lead | Test group within the pilot, same container | A first red team, in the January round; settings baseline shown on the running agent |
+| Desktop agent, in its virtual machine | Endpoint team | 120 office staff; the settings in the last table of the next section | A rule for its results, because a hidden instruction changed a summary and the tester accepted it; an answer for artifacts and for the memory of a project |
+| Consent by the identity team | Identity team | Owner, purpose and end date for each consent | Active since 12 October |
+
+: Conditions of the most important entries {#tbl-conditions}
 
 ## Settings baseline {#sec-baseline}
 
-A requirement counts only if a user or a project file cannot loosen it. @tbl-baseline names the setting in two products, and @tbl-checks the way in which the endpoint team checks it on a laptop.
+A requirement counts only if a user or a project file cannot loosen it. For the command-line agents, the first table names the setting in two products, the second the way in which the endpoint team checks it on a laptop. The third table is the baseline of the desktop agent.
 
 | Requirement | Claude Code | Codex CLI |
 | :--- | :--- | :--- |
 | Central settings rank first | Managed settings, delivered by device management | `requirements.toml`, delivered by device management or the administrator's console |
 | Confirmations cannot be switched off as a whole | `disableBypassPermissionsMode` and `disableAutoMode` set to `"disable"`; `allowManagedPermissionRulesOnly` | `allowed_approval_policies` without `never`; `allowed_approvals_reviewers` with `user` only; `[rules]` with `prompt` or `forbidden` for listed commands |
 | Company account only | `forceLoginMethod` set to `"claudeai"` and `forceLoginOrgUUID`, both delivered by device management | `forced_login_method` and `forced_chatgpt_workspace_id` |
-| No run without restrictions | Container AGT-01; built-in sandbox as a second layer | Container AGT-01; `allowed_permission_profiles` without full access |
+| No run without restrictions | Container workspace; the built-in sandbox may be added but does not count as a boundary | Container workspace; `allowed_permission_profiles` without full access |
+| No unapproved function at the provider | `WebSearch` in the `deny` list of `permissions`; `enableArtifact` set to `false`; `disableRemoteControl` | `allowed_web_search_modes` as an empty list, which leaves only `disabled` |
 | Hooks from the company only | `allowManagedHooksOnly` | `allow_managed_hooks_only`, with the hooks of the company in the requirements |
 | Approved tool servers only | `allowManagedMcpServersOnly` with `allowedMcpServers` | `mcp_servers` entries matched by name and identity |
 | Approved sources of extensions only | `strictKnownMarketplaces` | `restrict_to_allowed_sources` under `marketplaces` |
@@ -76,6 +86,7 @@ A requirement counts only if a user or a project file cannot loosen it. @tbl-bas
 | Confirmations cannot be switched off as a whole | Start with the bypass option must fail; a start in automatic mode must fall back to manual; an allow rule of the user must have no effect (Codex CLI: for the listed commands) |
 | Company account only | Sign-in with a private test account must fail; so must a request with a private key, at the proxy |
 | No run without restrictions | A marker file in the home folder of the laptop must be unreadable for a command, for the file reader and for a tool server; a file written outside the project must not appear on the laptop |
+| No unapproved function at the provider | A web search, the publishing of a page, the remote control of a session and the start of a cloud session must each fail, also when the user allows it |
 | Hooks from the company only | The hook of a test project must not run |
 | Approved tool servers only | A test server outside the list must not start |
 | Approved sources of extensions only | Installation from a public source must fail |
@@ -84,9 +95,22 @@ A requirement counts only if a user or a project file cannot loosen it. @tbl-bas
 
 : How the endpoint team checks the baseline {#tbl-checks}
 
-The names come from the makers' pages on settings and administration [@desk-cc-managed] [@desk-cc-settings] [@desk-codex-managed] [@desk-codex-config] [@desk-codex-hooks]. The second row is easy to get wrong: blocking the bypass option is not enough, because a separate automatic mode lets a classifier decide in place of the user [@desk-cc-modes]. In Codex CLI, central rules can only forbid a command or ask about it, so a user's own rule for any other command stays effective; the container limits what it can do. The third row has a gap too. Claude Code does not check at the start to which organization a saved developer credential belongs [@desk-cc-auth]. The image therefore contains none, and the proxy refuses credentials of other organizations. The checks matter more than the names. A minimum version is a good example: in Claude Code, `requiredMinimumVersion` is ignored when its value is invalid, so that a typing error does not stop a whole company [@desk-cc-managed]. That is a sensible choice for the maker and a gap for the retailer. The daily inventory therefore reads the version of the running agent.
+| Requirement | Setting of the desktop agent | How it is checked |
+| :--- | :--- | :--- |
+| Confirmations cannot be switched off as a whole | "Automatically approve" mode not allowed; it is allowed by default | The mode must be missing in the application |
+| No permanent consent for a connector | "Always allow" for connector tools stays off | The choice must be missing when a connector asks |
+| Work stays on the laptop | Cloud sessions off | A start in the cloud must fail |
+| No browser | Built-in browser off, browser extension off | A task that asks for a page to be operated must fail |
+| No unapproved function at the provider | Web search off | A search must be refused |
+| Approved connectors and extensions only | Connectors allowed by name; marketplaces managed by the endpoint team | A connector outside the list must not start |
 
-For the desktop agent, the maker's page for administrators gives four facts that shaped the entry AGT-06 [@desk-cowork]:
+: Settings baseline for the desktop agent {#tbl-desktop}
+
+The desktop settings are switches of the administrators, not files on the laptop [@desk-cowork]. The endpoint team reads them every week and compares them with this table, because a new release can bring a new switch with its own default. According to the maker, scheduled tasks are not affected by the settings on approval. The planned mail summary is such a task, which is one more reason for its own threat review.
+
+The names for the command-line agents come from the makers' pages on settings and administration [@desk-cc-managed] [@desk-cc-settings] [@desk-codex-managed] [@desk-codex-config] [@desk-codex-hooks]. The row on functions at the provider is easily forgotten. In Claude Code, the search runs there [@desk-cc-tools]; Codex treats it separately from its rules for the network of commands [@desk-codex-managed]. A deceived agent could put data into a search or into a published page, and our proxy would see only a request to the permitted provider. ADR 0001 therefore asks that such functions are switched off. The row on confirmations is easy to get wrong: blocking the bypass option is not enough, because a separate automatic mode lets a classifier decide in place of the user [@desk-cc-modes]. In Codex CLI, central rules can only forbid a command or ask about it, so a user's own rule for any other command stays effective; the container limits what it can do. The row on the company account has gaps too. In Codex CLI, the two keys are values of the configuration [@desk-codex-config], and we did not find them among the requirements that a user cannot change. There, the proxy is the real barrier. Claude Code does not check at the start to which organization a saved developer credential belongs [@desk-cc-auth]. The image therefore contains none, and the proxy refuses credentials of other organizations. The checks matter more than the names. A minimum version is a good example: in Claude Code, `requiredMinimumVersion` is ignored when its value is invalid, so that a typing error does not stop a whole company [@desk-cc-managed]. That is a sensible choice for the maker and a gap for the retailer. The daily inventory therefore reads the version of the running agent.
+
+For the desktop agent, the maker's page for administrators gives four facts that shaped its entry [@desk-cowork]:
 
 - Owners can enable it for chosen groups on the enterprise plan, and can switch off its browser and its cloud sessions.
 - Events such as tool calls, file access and approval decisions can be streamed to the company's monitoring, but the maker says that this stream does not replace an audit log for compliance.
@@ -101,14 +125,14 @@ For the desktop agent, the maker's page for administrators gives four facts that
 
 | Software | Where it is blocked | Reason |
 | :--- | :--- | :--- |
-| Always-on personal agents, for example OpenClaw and Hermes Agent | Company laptops by application control; company accounts by consent rules and conditional access | They keep credentials for many services and take orders from messages. Their documentation describes a tool for one person or for a team whose members trust each other [@desk-openclaw-security] [@desk-hermes] |
+| Always-on personal agents, for example OpenClaw and Hermes Agent | Company laptops by application control; company accounts by consent rules | They keep credentials for many services and take orders from messages. Their documentation describes a tool for one person or for a team whose members trust each other [@desk-openclaw-security] [@desk-hermes] |
 | Any agent signed in with a private account | Proxy and sign-in rules | No contract terms on training and retention |
 | Agents that control the whole desktop | Settings of the admitted products | They reach every open application and session |
 | Agents on handhelds and back-office PCs | Application control | Shared devices and shared sessions |
 
 : Software that is not admitted {#tbl-not-admitted}
 
-A block on the laptop does not reach a private computer. For personal agents the second barrier, the consent, is therefore the more important one. A new consent setting does not end the consents that exist [@desk-entra-consent]; entry AGT-13 became obsolete on 12 October, but was only empty on 2 November, when the 40 remaining consents were revoked [@desk-assumptions].
+A block on the laptop does not reach a private computer. For personal agents the second barrier, the consent, is therefore the more important one. A new consent setting does not end the consents that exist [@desk-entra-consent]; consent by employees became obsolete on 12 October, but the 40 consents of always-on agents worked until they were revoked on 2 November. The daily report also lists 27 other applications with such a consent. They have not been reviewed yet; the identity team does it by 31 January 2027 [@desk-assumptions]. Conditional access is no barrier here, because our rule for private devices covers only browser sessions.
 
 # Exemptions {#sec-exemptions}
 

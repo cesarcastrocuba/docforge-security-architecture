@@ -3,7 +3,7 @@ title: "Allow managed agents in an isolated workspace, and keep always-on person
 doc_type: "adr"
 adr_id: 1
 status: "accepted"
-date: "2026-09-25"
+date: "2026-11-20"
 decision_makers:
   - "Chief information security officer"
   - "Design authority"
@@ -51,16 +51,16 @@ Which agents may work with company data, in what kind of enclosure, and how does
 
 # Decision Outcome {#sec-decision_outcome}
 
-Chosen option: **3, a short list of managed agents in an isolated workspace**, because it is the only option that limits what a deceived agent can reach and still offers an alternative to the private tools.
+Decided on 25 September 2026 and amended on 20 November. Chosen option: **3, a short list of managed agents in an isolated workspace**, because it is the only option that limits what a deceived agent can reach and still offers an alternative to the private tools.
 
 1. **Two kinds of agent, one catalogue.** Engineers get a command-line agent, office staff a desktop agent. Products and versions stand in the technology standards, not in this record. Other agents are removed from company laptops by 30 October.
 2. **Company accounts only.** The agent signs in with the company account, so that the contract terms on training and retention apply.
 3. **A workspace, not the profile.** The agent sees the project or the folder that the user opens. It never sees password stores, browser profiles, key folders or the rest of the home folder [@desk-handbook-13-5].
 4. **Central settings.** Files in a project cannot loosen them. Nobody can switch off all confirmations on the laptop itself.
 5. **Extensions from the catalogue.** Skills, plug-ins and tool servers are reviewed and fixed in version before anyone can install them [@desk-handbook-20-3].
-6. **Network through the company proxy,** to the model provider, the package mirror, source control and named hosts. Functions of a product that run at the provider do not pass through this proxy, so each one is switched off or allowed by name.
+6. **Network through the company proxy,** to the model provider, the package mirror, source control, the log collector and named hosts. Functions of a product that run at the provider do not pass through this proxy, so each one is switched off or allowed by name.
 7. **No agent in the signed-in browser,** and no control of the whole desktop. Both would give the agent every session of the user.
-8. **Always-on personal agents are excluded** from company laptops, and from company accounts wherever they run. From 12 October, employees can no longer give an application access to mail or files on their own; the identity team decides. Conditional access gives employees on private devices only a browser view of mail and files, without download. That rule governs the session of the employee. It is not relied on to stop an application that already holds a consent. Old mail protocols and automatic forwarding to outside addresses are blocked.
+8. **Always-on personal agents are excluded** from company laptops, and from company accounts wherever they run. From 12 October, employees can no longer give an application access to mail or files on their own; the identity team decides. Conditional access gives employees on private devices only a browser view of mail and files, without download. *(Corrected by the amendment: this rule and the one on consents did not reach applications that already held a consent.)* Old mail protocols and automatic forwarding to outside addresses are blocked.
 9. **An alternative.** The 34 owners were asked what they used their agent for. Watching public prices or tenders, named by 9, is offered as a job on the AI platform. The morning summary, named by 21, is planned as a scheduled task of the managed office agent [@desk-assumptions]. It needs a connector to mail and calendar that can read but neither send nor open links, and it starts only after its own threat review.
 
 The diagram shows the engineers' workspace as changed by the amendment of 20 November, in use from 23 November.
@@ -70,17 +70,17 @@ type: c4-container
 id: fig-workspace
 orientation: landscape
 title: "The workspace of an engineer's agent"
-alt: "The engineer gives a task to the agent. The agent, its approved tool servers and the project folder are together in a container on the laptop. The agent and the tool servers reach the outside only through the company proxy, which allows the model provider, the package mirror and source control. Key folders, browser profile and mail are on the same laptop, outside the container, and nothing in the container is connected to them."
+alt: "The engineer gives a task to the agent. The agent, its approved tool servers and the project folder are together in a container on the laptop. The agent and the tool servers reach the outside only through the company proxy, which allows the model provider, the package mirror, source control and the log collector. Key folders, browser profile and mail are on the same laptop, outside the container, and nothing in the container is connected to them."
 boundaries:
   - {id: box, label: "Container on the laptop", contains: [agent, tools, project]}
 elements:
   - {id: engineer, kind: person, label: "Engineer", description: "Task, answers, review", at: [0, 0]}
   - {id: agent, kind: container, label: "Agent", technology: "Command line", description: "Company account, central settings", at: [0, 1]}
   - {id: tools, kind: container, label: "Tool servers", technology: "From the catalogue", description: "Fixed versions", at: [1, 2]}
-  - {id: project, kind: database, label: "Project folder", technology: "Only mounted folder", description: "Code and tests", at: [1, 1]}
+  - {id: project, kind: database, label: "Project folder", technology: "Only folder of the user", description: "Code and tests", at: [1, 1]}
   - {id: rest, kind: database, label: "Rest of the laptop", technology: "Not mounted", description: "Keys, browser, mail", at: [1, 0]}
   - {id: proxy, kind: container, label: "Company proxy", technology: "List of hosts", description: "The only way out", at: [0, 3]}
-  - {id: hosts, kind: system, label: "Allowed hosts", description: "Model provider, package mirror, source control", at: [1, 3]}
+  - {id: hosts, kind: system, label: "Allowed hosts", description: "Model provider, package mirror, source control, log collector", at: [1, 3]}
 relations:
   - {from: engineer, to: agent, label: "Gives task"}
   - {from: agent, to: tools, label: "Calls function", technology: "Tool protocol"}
@@ -148,4 +148,8 @@ From 23 November, the agent, its tool servers and the project therefore run toge
 
 The desktop agent for office staff keeps its enclosure. Its maker says that code runs in an isolated virtual machine [@desk-cowork], but does not say it of every function; in the red team, none of the 12 documents reached data outside the chosen folders.
 
-Item 8 needed a correction as well. The rule of 12 October did not end the consents given before it; only revoking a consent does. They were revoked on 2 November, and a daily report now lists the consents that exist.
+Item 8 needed a correction as well. The rule of 12 October did not end the consents given before it; only revoking a consent does. They were revoked on 2 November, and a daily report now lists every consent to mail or files that exists, for any application. Three things follow from it:
+
+- **A known hole is closed when it is found.** The 40 consents were of the same kind as the one abused in August. We counted them on 4 September and left them open for 59 days, because a rule was on its way. From now on, a consent of a kind that has been abused is revoked on the day on which it is found.
+- **Consents of other applications** were not part of the inventory. The daily report lists 27 such applications; the identity team reviews them by 31 January 2027 [@desk-assumptions].
+- **A second barrier.** The access rule for private devices covers browser sessions. By the same date, the identity team tests whether it can also cover applications that use a token, so that a consent alone would no longer be enough.
