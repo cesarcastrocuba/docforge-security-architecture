@@ -1,0 +1,5 @@
+summary: "The catalogue entries for agent software on laptops, with a settings baseline mapped to two products and the list of what is not admitted."
+section: "13.5, 20.3"
+shows:
+  - "Agent products as catalogue entries with state, owner and review date"
+  - "Each required setting with its name in two products, and how it is checked"

@@ -1,0 +1,5 @@
+summary: "Why the retailer allows two kinds of managed agent in an isolated workspace, excludes always-on personal agents, and later replaced a command sandbox with a container."
+section: "13.5, 20.3"
+shows:
+  - "Four options for agents on laptops, from a ban to free choice"
+  - "An amendment after a red team showed that the first enclosure was too small"

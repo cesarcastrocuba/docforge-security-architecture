@@ -351,3 +351,108 @@ sources:
     publisher: "IETF"
     date: "2020-01-01"
     url: "https://www.rfc-editor.org/rfc/rfc8693"
+  - id: desk-handbook
+    title: "Security Architecture Handbook, release v1.11.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/tag/v1.11.0"
+  - id: desk-handbook-13-5
+    title: "Security Architecture Handbook, Section 13.5: End-User Devices, Media and Physical Security"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch13-platform-and-workload-security.qmd"
+  - id: desk-handbook-20-3
+    title: "Security Architecture Handbook, Section 20.3: Guardrails, Isolation and Tool Use for Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.11.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd"
+  - id: desk-assumptions
+    title: "Agents on laptops case: illustrative assumptions"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-25"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/agents-on-laptops/assumptions.yaml"
+  - id: desk-cc-managed
+    title: "Claude Code documentation: Deploy managed settings"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/managed-settings"
+  - id: desk-cc-sandbox
+    title: "Claude Code documentation: Bash sandboxing overview"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/sandboxing"
+  - id: desk-cc-auth
+    title: "Claude Code documentation: Authentication"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/authentication"
+  - id: desk-cc-settings
+    title: "Claude Code documentation: Settings reference"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/settings-reference"
+  - id: desk-cc-modes
+    title: "Claude Code documentation: Permission modes"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - id: desk-cc-environments
+    title: "Claude Code documentation: Choose a sandbox environment"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://code.claude.com/docs/en/sandbox-environments"
+  - id: desk-codex-config
+    title: "Codex documentation: Configuration reference"
+    publisher: "OpenAI"
+    date: "2026-12-25"
+    url: "https://learn.chatgpt.com/docs/config-file/config-reference"
+  - id: desk-codex-hooks
+    title: "Codex documentation: Hooks"
+    publisher: "OpenAI"
+    date: "2026-12-25"
+    url: "https://learn.chatgpt.com/docs/hooks"
+  - id: desk-codex-managed
+    title: "Codex documentation: Managed configuration"
+    publisher: "OpenAI"
+    date: "2026-12-25"
+    url: "https://learn.chatgpt.com/docs/enterprise/managed-configuration"
+  - id: desk-cowork
+    title: "Use Claude Cowork on Team and Enterprise plans"
+    publisher: "Anthropic"
+    date: "2026-12-25"
+    url: "https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans"
+  - id: desk-entra-consent
+    title: "Configure how users consent to applications"
+    publisher: "Microsoft"
+    date: "2026-12-20"
+    url: "https://learn.microsoft.com/en-gb/entra/identity/enterprise-apps/configure-user-consent"
+  - id: desk-hermes
+    title: "Hermes Agent Security Policy"
+    publisher: "Nous Research"
+    date: "2026-12-19"
+    url: "https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md"
+  - id: desk-infostealer
+    title: "Infostealer Steals OpenClaw AI Agent Configuration Files and Gateway Tokens"
+    publisher: "The Hacker News"
+    date: "2026-02-16"
+    url: "https://thehackernews.com/2026/02/infostealer-steals-openclaw-ai-agent.html"
+  - id: desk-ms-openclaw
+    title: "Running OpenClaw safely: identity, isolation, and runtime risk"
+    publisher: "Microsoft Security Blog"
+    date: "2026-02-19"
+    url: "https://www.microsoft.com/en-us/security/blog/2026/02/19/running-openclaw-safely-identity-isolation-runtime-risk"
+  - id: desk-openclaw-security
+    title: "OpenClaw documentation: Gateway security"
+    publisher: "OpenClaw"
+    date: "2026-12-24"
+    url: "https://docs.openclaw.ai/gateway/security"
+  - id: desk-owasp-agentic
+    title: "OWASP Top 10 for Agentic Applications 2026"
+    publisher: "OWASP GenAI Security Project"
+    date: "2025-12-09"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - id: desk-owasp-skills
+    title: "OWASP Agentic Skills Top 10, version 1.0 (draft under review)"
+    publisher: "OWASP Foundation"
+    date: "2026-12-25"
+    url: "https://owasp.github.io/www-project-agentic-skills-top-10/"
