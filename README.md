@@ -19,7 +19,7 @@ The [library](https://cesarcastrocuba.github.io/handbooks-hub/) lists the handbo
 
 ## Cases
 
-Seven cases follow the same retailer from July 2024 to December 2026, and a decision in one can become a problem in another: the store gateways of the first case, for example, leave a gap in the recovery plan of the fifth.
+Eight cases follow the same retailer from July 2024 to December 2026, and a decision in one can become a problem in another: the store gateways of the first case, for example, leave a gap in the recovery plan of the fifth.
 
 | Case | The question | Documents |
 | --- | --- | --- |
@@ -30,3 +30,4 @@ Seven cases follow the same retailer from July 2024 to December 2026, and a deci
 | [Cyber recovery vault for important business services](cases/cyber-recovery-vault/case.md) | How can central systems recover within 24 hours when production identity, the cloud organization and the keys may all be lost? | Business case, cyber recovery plan, exercise plan, presentation |
 | [Security of the customer service assistant](cases/customer-assistant/case.md) | How can an assistant act on a customer's orders and vouchers when any text it reads may be an instruction to do something else? | ADR, threat model, data architecture, presentation |
 | [Delegated authority for the contact-centre agent](cases/contact-centre-agent/case.md) | Under whose authority should an agent act for a person, so that whatever the content it reads tells it, it can do no more than that person within limits the model cannot change? | ADR, threat model, reference architecture, control matrix, presentation |
+| [AI agents on employee laptops](cases/agents-on-laptops/case.md) | How can employees use agents that work with their files, when any document may contain an instruction and personal agents already hold keys to company accounts? | ADR, threat model, technology standards, presentation |

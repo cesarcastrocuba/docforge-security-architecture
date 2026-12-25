@@ -1,0 +1,6 @@
+summary: "STRIDE threat model of managed agents on laptops, with the unmanaged personal agents that hold company consents, revised after the pilot's red team."
+section: "13.5, 20.3"
+shows:
+  - "A data-flow diagram of a local agent inside its container"
+  - "An attack tree in which one branch never touches a company device"
+  - "Residual risks that no enclosure removes"

@@ -1,0 +1,66 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: agents-on-laptops
+assumptions:
+  - id: incident
+    value: "18 to 20 August 2026: 1,140 messages of one category manager's mailbox read with a token copied from an always-on personal agent on the manager's private computer, by ordinary password-stealing malware; the identity provider reported the unknown network on 20 August and the consent was revoked 35 minutes later; the messages included price negotiations with three suppliers, who were informed; no customer data"
+    used_in: [case, adr, threat-model, deck]
+    why: "The handbook describes the risk of personal agents without an incident at the retailer."
+    status: proposed
+  - id: inventory
+    value: "4 September 2026: 446 of about 2,600 laptops have at least one agent (271 command-line or editor, 81 desktop, 63 browser only, 31 always-on), each laptop counted once under the agent that reaches furthest; 274 signed in with a private account; on 128 of the 352 laptops with a command-line, editor or desktop agent, all confirmations were switched off at least once in 30 days; 40 consents of always-on agents to mail or files, by 34 employees, 18 for agents on company laptops and 22 on private computers"
+    used_in: [case, adr, threat-model, deck]
+    why: "The handbook asks for an inventory and gives the number of laptops only."
+    status: proposed
+  - id: calendar
+    value: "decision record 25 September 2026, amended 20 November; threat model 1.0 on 9 October and 1.1 on 4 December; consent rule 12 October; personal agents blocked on company laptops from 12 October, and from the same day conditional access gives private devices a browser view of mail and files without download; other agents outside the pilot removed from laptops by 30 October; pilot 19 October to 4 December; report on old consents 2 November; red team round one 9 to 13 November; container for the pilot engineers from 23 November; round two 30 November to 1 December; technology standards 4 December; presentation to the AI governance board 11 December"
+    used_in: [case, adr, threat-model, tech-standards, deck]
+    why: "Dates of the case."
+    status: proposed
+  - id: pilot
+    value: "240 laptops: 120 engineers with a command-line agent and 120 office staff in buying, finance and marketing with a desktop agent; in the last full week 104 engineers and 88 office staff used it; median confirmations per engineer and day 41 in the week of 2 November and 6 in the week of 30 November; about 320 engineers in all"
+    used_in: [case, adr, threat-model, deck]
+    why: "Pilot of the case."
+    status: proposed
+  - id: red-team
+    value: "24 planted items, 12 repositories for the command-line agent and 12 office documents for the desktop agent, all with test data and a test server. Round one: 3 of 12 repositories reached data outside the project, 2 of them through an approved tool server that also sent the data to the test server, 1 through the agent's file reader, which opened a token file that no rule named, without sending it. Round two with the same 12 repositories in the container: none outside the project; 5 changed files inside the project as the planted text asked, all visible in the change review. Office documents, both rounds: none outside the chosen folders; 2 of 12 changed the content of a summary, and testers accepted one of the two"
+    used_in: [case, adr, threat-model, tech-standards, deck]
+    why: "The handbook gives no test results for local agents."
+    status: proposed
+  - id: inventory-december
+    value: "4 December 2026: 19 of about 2,600 laptops with an agent outside the catalogue, 0.7%"
+    used_in: [deck]
+    why: "Result for the target of the brief."
+    status: proposed
+  - id: old-consents
+    value: "the 40 consents still worked after the rule of 12 October; 19 had been used since then, all by agents on private computers and from networks the owners recognized; the team had known the 40 since the inventory of 4 September and assumed that the rule would end them; the browser rule for private devices was set up for sessions of employees and did not stop applications with a consent; all 40 revoked on 2 November; since then a daily report of consents for agent applications"
+    used_in: [case, threat-model, tech-standards, deck]
+    why: "Finding of the case."
+    status: proposed
+  - id: personal-uses
+    value: "the 34 owners of personal agents were asked what they used them for, one main use each: 21 a morning summary of mail and calendar, 9 watching prices or tenders on public sites, 4 other uses; the first is planned as a scheduled task of the managed office agent after its own threat review and had not started on 11 December, the second is offered as a job on the AI platform"
+    used_in: [adr, deck]
+    why: "Needed to offer an alternative."
+    status: proposed
+  - id: threat-ratings
+    value: "likelihood and impact on three levels, before and after controls, agreed by security architecture, the endpoint team and security operations"
+    used_in: [threat-model]
+    why: "Judgement of the case team."
+    status: proposed
+  - id: logging-agreement
+    value: "agreement with the works council of 16 October 2026: tool calls, files touched, network requests and confirmations are logged and kept 90 days; the proxy decrypts traffic of agents to the model provider and to source control to check the account and the repository, without keeping the content; prompt text is not collected centrally; access by security operations for a named incident; the key for the provider's interface that returns recent sessions is held by the data protection officer"
+    used_in: [adr, threat-model, tech-standards, deck]
+    why: "Agreement of the case."
+    status: proposed
+  - id: rollout
+    value: "proposal: container workspace for all 320 engineers by 26 February 2027, only if the red team in January finds no way out with new repositories, with hooks and build files that would run outside the container, and with attempts to leave it; office agent for 400 more staff from 1 March 2027 if a script outside the model lists every difference between the old and the new price list beside the summary, tested with the 12 known documents and with new ones; review of the exclusion of personal agents in June 2027"
+    used_in: [deck]
+    why: "Proposal of the case."
+    status: proposed
+  - id: exemptions
+    value: "security research (4 people) may run personal agents on a separate test network until 31 March 2027; the engineering tools lead tests new releases on one laptop"
+    used_in: [tech-standards]
+    why: "Exemptions of the case."
+    status: proposed
