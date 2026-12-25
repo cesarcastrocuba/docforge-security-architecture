@@ -172,3 +172,4 @@ These cases of other handbooks take up a related subject.
 
 - *Secure software delivery cases*: [A coding agent that opens pull requests](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/coding-agent/index.html)
 - *Detection and incident response cases*: [When the agent is the incident](https://cesarcastrocuba.github.io/docforge-detection-response/site/agent-incident/index.html)
+- *Secure software delivery cases*: [19 of 19: an emergency patch that was not running](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/emergency-patch/index.html)

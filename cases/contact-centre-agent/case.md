@@ -156,3 +156,4 @@ These cases of other handbooks take up a related subject.
 - *Enterprise AI governance cases*: [The first store agents](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/first-store-agents/index.html)
 - *AI systems architecture cases*: [A limit is not a format](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/returns-agent/index.html)
 - *Detection and incident response cases*: [When the agent is the incident](https://cesarcastrocuba.github.io/docforge-detection-response/site/agent-incident/index.html)
+- *Enterprise AI governance cases*: [Flows that nobody had ordered](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/flows-built-by-employees/index.html)
