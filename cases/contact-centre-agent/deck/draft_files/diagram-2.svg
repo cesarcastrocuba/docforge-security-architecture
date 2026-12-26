@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576.0 208.0" width="576.0pt" height="208.0pt" role="img">
+<title>Diagram</title>
+<desc>Coverage matrix. Tool misuse and identity and privilege abuse are fully answered. Goal hijack, memory and context poisoning, code execution, supply chain, human-agent trust and rogue agents are partly answered; cascading failures, also partly answered, is left out of the figure. Inter-agent communication does not apply because no registered agent calls another.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="84.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Authority</text>
+<rect x="20.0" y="66.0" width="128.0" height="38.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="84.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI02 Tool misuse</text>
+<text x="84.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Full</text>
+<rect x="20.0" y="108.0" width="128.0" height="38.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="84.0" y="125.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI03 Identity abuse</text>
+<text x="84.0" y="135.1" font-size="7.5" text-anchor="middle" fill="#475467">Full</text>
+<rect x="156.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="220.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Inputs</text>
+<rect x="156.0" y="66.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="220.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI01 Goal hijack</text>
+<text x="220.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="156.0" y="108.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="220.0" y="125.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI06 Context poisoning</text>
+<text x="220.0" y="135.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="292.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="356.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Execution and supply</text>
+<rect x="292.0" y="66.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="356.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI05 Code execution</text>
+<text x="356.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="292.0" y="108.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="356.0" y="125.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI04 Supply chain</text>
+<text x="356.0" y="135.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="428.0" y="20.0" width="128.0" height="40.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="492.0" y="43.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Operations</text>
+<rect x="428.0" y="66.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="492.0" y="83.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI09 Human-agent trust</text>
+<text x="492.0" y="93.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="428.0" y="108.0" width="128.0" height="38.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="492.0" y="125.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI10 Rogue agents</text>
+<text x="492.0" y="135.1" font-size="7.5" text-anchor="middle" fill="#475467">Partial</text>
+<rect x="428.0" y="150.0" width="128.0" height="38.0" fill="#F2F4F7" stroke="#667085" stroke-width="1"/>
+<text x="492.0" y="167.5" font-size="8.5" text-anchor="middle" fill="#1A202C">ASI07 Inter-agent</text>
+<text x="492.0" y="177.1" font-size="7.5" text-anchor="middle" fill="#475467">Not applicable</text>
+</g>
+</svg>

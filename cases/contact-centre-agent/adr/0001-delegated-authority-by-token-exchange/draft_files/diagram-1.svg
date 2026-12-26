@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 338.0" width="890.0pt" height="338.0pt" role="img">
+<title>Diagram</title>
+<desc>The staff member opens the agent on a case. The orchestrator exchanges the staff member's session token at the identity provider and receives a five-minute token with the staff member as subject and the agent as actor. The orchestrator calls the refund tool through the tool gateway with that token. The gateway asks the refund policy decision point, which decides from the order's data and the amount; the gateway then executes or records a proposal and logs the call.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="80.0" x2="100.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="790.0" y1="80.0" x2="790.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="114.0" x2="330.0" y2="114.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,114.0 322.0,118.0 322.0,110.0" fill="#707070"/>
+<line x1="330.0" y1="148.0" x2="560.0" y2="148.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,148.0 552.0,152.0 552.0,144.0" fill="#707070"/>
+<line x1="560.0" y1="182.0" x2="330.0" y2="182.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="338.0,178.0 330.0,182.0 338.0,186.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="100.0" y1="216.0" x2="330.0" y2="216.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,216.0 322.0,220.0 322.0,212.0" fill="#707070"/>
+<line x1="330.0" y1="250.0" x2="790.0" y2="250.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,250.0 782.0,254.0 782.0,246.0" fill="#707070"/>
+<line x1="790.0" y1="284.0" x2="330.0" y2="284.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="338.0,280.0 330.0,284.0 338.0,288.0" fill="none" stroke="#707070" stroke-width="1"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Staff member</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Agent orchestrator</text>
+<text x="330.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="480.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="560.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Identity provider</text>
+<text x="560.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<rect x="710.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Tool gateway and policy</text>
+<text x="790.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="173.4" y="95.0" width="83.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="104.0" font-size="8.0" text-anchor="middle" fill="#444444">Open agent on case</text>
+<rect x="394.6" y="129.0" width="100.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Exchange session token</text>
+<rect x="370.4" y="163.0" width="149.2" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">Token: staff subject, agent actor</text>
+<rect x="147.0" y="197.0" width="136.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">Confirm refund from parameters</text>
+<rect x="394.6" y="231.0" width="100.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">Refund call with token</text>
+<rect x="576.2" y="265.0" width="197.6" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="274.0" font-size="8.0" text-anchor="middle" fill="#444444">Policy decided, logged: executed or proposed</text>
+</g>
+</svg>

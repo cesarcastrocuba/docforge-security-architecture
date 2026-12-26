@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923.2 342.0" width="923.2pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>A person uses the agent orchestrator, which reaches the model only through the model gateway and exchanges the person's token at the delegation service for a short-lived token naming the person and the agent. The orchestrator calls tools only through the tool gateway, which reads the agent's tools and limits from the agent registry, asks the policy decision point before every write, and calls the business APIs with a token exchanged for each, recording every call in the append-only agent audit log shown with them.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="265.2" y="2.0" width="426.0" height="298.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="180.0" y1="84.0" x2="283.2" y2="84.0" stroke="#707070" stroke-width="1"/>
+<polygon points="283.2,84.0 275.2,88.0 275.2,80.0" fill="#707070"/>
+<line x1="443.2" y1="70.0" x2="513.2" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="513.2,70.0 505.2,74.0 505.2,66.0" fill="#707070"/>
+<polyline points="443.2,95.0 497.2,95.0 497.2,128.0 713.2,128.0 713.2,95.0 743.2,95.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="743.2,95.0 735.2,99.0 735.2,91.0" fill="#707070"/>
+<line x1="363.2" y1="120.0" x2="363.2" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="363.2,170.0 359.2,162.0 367.2,162.0" fill="#707070"/>
+<line x1="513.2" y1="220.0" x2="443.2" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="443.2,220.0 451.2,216.0 451.2,224.0" fill="#707070"/>
+<line x1="283.2" y1="220.0" x2="180.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,220.0 188.0,216.0 188.0,224.0" fill="#707070"/>
+<polyline points="443.2,195.0 497.2,195.0 497.2,162.0 713.2,162.0 713.2,195.0 743.2,195.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="743.2,195.0 735.2,199.0 735.2,191.0" fill="#707070"/>
+<rect x="20.0" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="71.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Person</text>
+<text x="100.0" y="83.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="100.0" y="94.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Staff member or customer;</text>
+<text x="100.0" y="105.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">confirms writes</text>
+<rect x="283.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="363.2" y="51.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Agent orchestrator</text>
+<text x="363.2" y="63.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Own workload</text>
+<text x="363.2" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">identity]</text>
+<text x="363.2" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Holds the token; never shows</text>
+<text x="363.2" y="97.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">it to the model</text>
+<rect x="513.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="593.2" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model gateway</text>
+<text x="593.2" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Guardrails,</text>
+<text x="593.2" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">budgets]</text>
+<text x="593.2" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Every model call</text>
+<rect x="743.2" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="823.2" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Delegation service</text>
+<text x="823.2" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="823.2" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Token exchange: person</text>
+<text x="823.2" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">subject, agent actor</text>
+<rect x="513.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="593.2" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Agent registry</text>
+<text x="593.2" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Catalogue]</text>
+<text x="593.2" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Tools, scopes, limits,</text>
+<text x="593.2" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">versions</text>
+<rect x="283.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="363.2" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Tool gateway</text>
+<text x="363.2" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: mTLS, token</text>
+<text x="363.2" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">checks]</text>
+<text x="363.2" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Only route to tools</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Policy decision point</text>
+<text x="100.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Per call and aggregate limits</text>
+<rect x="743.2" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="823.2" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Business APIs, audit log</text>
+<text x="823.2" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="823.2" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Authorize; record calls</text>
+<circle cx="100.0" cy="34.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<rect x="192.0" y="69.0" width="61.2" height="30.0" fill="#FFFFFF"/>
+<text x="222.6" y="78.0" font-size="8.0" text-anchor="middle" fill="#444444">Requests,</text>
+<text x="222.6" y="88.0" font-size="8.0" text-anchor="middle" fill="#444444">confirmations</text>
+<text x="222.6" y="96.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="452.0" y="60.0" width="52.4" height="20.0" fill="#FFFFFF"/>
+<text x="478.2" y="69.0" font-size="8.0" text-anchor="middle" fill="#444444">Model calls</text>
+<text x="478.2" y="77.4" font-size="6.4" text-anchor="middle" fill="#444444">[Gateway API]</text>
+<rect x="586.3" y="129.0" width="43.6" height="30.0" fill="#FFFFFF"/>
+<text x="608.1" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Exchanges</text>
+<text x="608.1" y="148.0" font-size="8.0" text-anchor="middle" fill="#444444">token</text>
+<text x="608.1" y="156.4" font-size="6.4" text-anchor="middle" fill="#444444">[RFC 8693]</text>
+<rect x="315.0" y="135.0" width="96.4" height="20.0" fill="#FFFFFF"/>
+<text x="363.2" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Tool calls with token</text>
+<text x="363.2" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[mTLS]</text>
+<rect x="451.8" y="205.0" width="56.8" height="30.0" fill="#FFFFFF"/>
+<text x="480.2" y="214.0" font-size="8.0" text-anchor="middle" fill="#444444">Tools and</text>
+<text x="480.2" y="224.0" font-size="8.0" text-anchor="middle" fill="#444444">limits</text>
+<text x="480.2" y="232.4" font-size="6.4" text-anchor="middle" fill="#444444">[Configuration]</text>
+<rect x="201.2" y="210.0" width="42.7" height="20.0" fill="#FFFFFF"/>
+<text x="222.6" y="219.0" font-size="8.0" text-anchor="middle" fill="#444444">Asks</text>
+<text x="222.6" y="227.4" font-size="6.4" text-anchor="middle" fill="#444444">[AuthZ API]</text>
+<rect x="633.2" y="131.0" width="48.0" height="30.0" fill="#FFFFFF"/>
+<text x="657.2" y="140.0" font-size="8.0" text-anchor="middle" fill="#444444">Authorized</text>
+<text x="657.2" y="150.0" font-size="8.0" text-anchor="middle" fill="#444444">calls</text>
+<text x="657.2" y="158.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="269.2" y="271.8" width="78.8" height="23.2" fill="#FFFFFF"/>
+<text x="271.2" y="284.0" font-size="9.0" text-anchor="start" fill="#444444">AI platform</text>
+<text x="271.2" y="294.0" font-size="8.0" text-anchor="start" fill="#444444">[Software System]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="314.0" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="33.0" cy="310.5" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#2C79C4" stroke="#438DD5" stroke-width="1"/>
+<text x="124.4" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="180.0" y="308.0" width="26.0" height="14.0" rx="6" ry="6" fill="#757575" stroke="#999999" stroke-width="1"/>
+<text x="211.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="332.6" y="309.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="363.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="414.8" y1="315.0" x2="440.8" y2="315.0" stroke="#707070" stroke-width="1"/>
+<polygon points="440.8,315.0 432.8,319.0 432.8,311.0" fill="#707070"/>
+<text x="445.8" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

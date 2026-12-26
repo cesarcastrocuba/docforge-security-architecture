@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.0 590.0" width="678.0pt" height="590.0pt" role="img">
+<title>Diagram</title>
+<desc>Data-flow diagram. An employee gives a task to the agent. The agent, its tool servers, the central settings and the project folder are in a container on the laptop. The only way out is the company proxy, which passes prompts to the model provider, packages and pushes to the allowed hosts, and the activity to the agent log. Beside it, a personal agent on a private computer read company mail until 2 November, with a token from an old consent at the identity provider.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="152.0" width="426.0" height="286.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="125.8" y1="87.0" x2="294.6" y2="197.1" stroke="#707070" stroke-width="1"/>
+<polygon points="294.6,197.1 285.8,196.1 290.1,189.4" fill="#707070"/>
+<line x1="308.5" y1="182.3" x2="162.4" y2="87.0" stroke="#707070" stroke-width="1"/>
+<polygon points="162.4,87.0 171.3,88.0 166.9,94.7" fill="#707070"/>
+<line x1="289.2" y1="230.0" x2="176.8" y2="230.0" stroke="#707070" stroke-width="1"/>
+<polygon points="176.8,230.0 184.8,226.0 184.8,234.0" fill="#707070"/>
+<line x1="176.8" y1="210.0" x2="289.2" y2="210.0" stroke="#707070" stroke-width="1"/>
+<polygon points="289.2,210.0 281.2,214.0 281.2,206.0" fill="#707070"/>
+<line x1="144.1" y1="353.0" x2="300.7" y2="250.8" stroke="#707070" stroke-width="1"/>
+<polygon points="300.7,250.8 296.2,258.5 291.9,251.8" fill="#707070"/>
+<line x1="358.0" y1="353.0" x2="358.0" y2="269.3" stroke="#707070" stroke-width="1"/>
+<polygon points="358.0,269.3 362.0,277.3 354.0,277.3" fill="#707070"/>
+<line x1="338.0" y1="269.3" x2="338.0" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="338.0,353.0 334.0,345.0 342.0,345.0" fill="#707070"/>
+<line x1="406.8" y1="210.0" x2="519.2" y2="210.0" stroke="#707070" stroke-width="1"/>
+<polygon points="519.2,210.0 511.2,214.0 511.2,206.0" fill="#707070"/>
+<line x1="588.0" y1="170.7" x2="588.0" y2="87.0" stroke="#707070" stroke-width="1"/>
+<polygon points="588.0,87.0 592.0,95.0 584.0,95.0" fill="#707070"/>
+<line x1="568.0" y1="87.0" x2="568.0" y2="170.7" stroke="#707070" stroke-width="1"/>
+<polygon points="568.0,170.7 564.0,162.7 572.0,162.7" fill="#707070"/>
+<line x1="519.2" y1="230.0" x2="406.8" y2="230.0" stroke="#707070" stroke-width="1"/>
+<polygon points="406.8,230.0 414.8,226.0 414.8,234.0" fill="#707070"/>
+<line x1="578.0" y1="270.0" x2="578.0" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="578.0,353.0 574.0,345.0 582.0,345.0" fill="#707070"/>
+<line x1="530.7" y1="189.2" x2="374.1" y2="87.0" stroke="#707070" stroke-width="1"/>
+<polygon points="374.1,87.0 383.0,88.0 378.6,94.7" fill="#707070"/>
+<line x1="198.0" y1="520.0" x2="268.0" y2="520.0" stroke="#707070" stroke-width="1"/>
+<polygon points="268.0,520.0 260.0,524.0 260.0,516.0" fill="#707070"/>
+<line x1="428.0" y1="530.0" x2="519.2" y2="530.0" stroke="#707070" stroke-width="1"/>
+<polygon points="519.2,530.0 511.2,534.0 511.2,526.0" fill="#707070"/>
+<line x1="519.2" y1="510.0" x2="428.0" y2="510.0" stroke="#707070" stroke-width="1"/>
+<polygon points="428.0,510.0 436.0,506.0 436.0,514.0" fill="#707070"/>
+<rect x="38.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Employee</text>
+<rect x="498.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Model provider</text>
+<ellipse cx="118.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="118.0" y="217.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Approved</text>
+<text x="118.0" y="231.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">tool servers</text>
+<ellipse cx="348.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Agent</text>
+<ellipse cx="578.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="578.0" y="217.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Company</text>
+<text x="578.0" y="231.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">proxy</text>
+<path d="M 198.0,353.0 L 38.0,353.0 L 38.0,387.0 L 198.0,387.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 Central settings</text>
+<path d="M 428.0,353.0 L 268.0,353.0 L 268.0,387.0 L 428.0,387.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="348.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Project folder</text>
+<rect x="498.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="578.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Allowed hosts</text>
+<path d="M 428.0,53.0 L 268.0,53.0 L 268.0,87.0 L 428.0,87.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="348.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D3 Agent log</text>
+<rect x="268.0" y="498.2" width="160.0" height="43.5" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="348.0" y="517.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Personal agent (private</text>
+<text x="348.0" y="531.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">computer)</text>
+<ellipse cx="578.0" cy="520.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="578.0" y="517.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4. Company</text>
+<text x="578.0" y="531.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">mail</text>
+<path d="M 198.0,498.2 L 38.0,498.2 L 38.0,541.8 L 198.0,541.8" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="118.0" y="517.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D4 Consents (identity</text>
+<text x="118.0" y="531.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">provider)</text>
+<rect x="149.4" y="118.6" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="169.0" y="127.6" font-size="8.0" text-anchor="middle" fill="#444444">task,</text>
+<text x="169.0" y="137.6" font-size="8.0" text-anchor="middle" fill="#444444">approval</text>
+<rect x="200.8" y="107.6" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="216.0" y="116.6" font-size="8.0" text-anchor="middle" fill="#444444">result</text>
+<rect x="222.2" y="231.0" width="21.6" height="12.0" fill="#FFFFFF"/>
+<text x="233.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">call</text>
+<rect x="217.8" y="197.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="233.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">result</text>
+<rect x="191.8" y="295.9" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="222.4" y="304.9" font-size="8.0" text-anchor="middle" fill="#444444">rules, limits</text>
+<rect x="352.0" y="305.2" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="365.0" y="314.2" font-size="8.0" text-anchor="middle" fill="#444444">files</text>
+<rect x="313.6" y="305.2" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="331.0" y="314.2" font-size="8.0" text-anchor="middle" fill="#444444">changes</text>
+<rect x="456.4" y="197.0" width="52.4" height="12.0" fill="#FFFFFF"/>
+<text x="482.6" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">prompt, log</text>
+<rect x="579.8" y="122.8" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="595.0" y="131.8" font-size="8.0" text-anchor="middle" fill="#444444">prompt</text>
+<rect x="545.8" y="122.8" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="561.0" y="131.8" font-size="8.0" text-anchor="middle" fill="#444444">answer</text>
+<rect x="467.4" y="231.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="482.6" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">answer</text>
+<rect x="534.2" y="305.5" width="87.6" height="12.0" fill="#FFFFFF"/>
+<text x="578.0" y="314.5" font-size="8.0" text-anchor="middle" fill="#444444">packages and pushes</text>
+<rect x="443.8" y="132.1" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="452.4" y="141.1" font-size="8.0" text-anchor="middle" fill="#444444">log</text>
+<rect x="206.8" y="514.0" width="52.4" height="12.0" fill="#FFFFFF"/>
+<text x="233.0" y="523.0" font-size="8.0" text-anchor="middle" fill="#444444">old consent</text>
+<rect x="447.4" y="531.0" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="473.6" y="540.0" font-size="8.0" text-anchor="middle" fill="#444444">old token,</text>
+<text x="473.6" y="550.0" font-size="8.0" text-anchor="middle" fill="#444444">until 2 Nov</text>
+<rect x="443.0" y="487.0" width="61.2" height="22.0" fill="#FFFFFF"/>
+<text x="473.6" y="496.0" font-size="8.0" text-anchor="middle" fill="#444444">mail, until 2</text>
+<text x="473.6" y="506.0" font-size="8.0" text-anchor="middle" fill="#444444">Nov</text>
+<rect x="24.0" y="419.8" width="117.9" height="13.2" fill="#FFFFFF"/>
+<text x="26.0" y="432.0" font-size="9.0" text-anchor="start" fill="#C0392B">Container on the laptop</text>
+</g>
+</svg>
