@@ -131,6 +131,25 @@ Note:
 
 ---
 
+<!-- layout: comparison -->
+Kicker: What it costs
+# The seats cost more than the work, and we have not yet measured the time saved
+
+| Illustrative figures | Pilot | After the extension |
+| :--- | :--- | :--- |
+| Seats: engineers and office staff | 120 and 120 | 320 and 520 |
+| Licence and use, per month | 16,800 euros | 52,800 euros {.highlight} |
+| Work of our teams to run it, per month | 14 person-days | 18 person-days |
+| Work to build it | 125 person-days, spent | 40 person-days more |
+| Red team, twice a year | 20 person-days each | 20 person-days each |
+
+Source: [@desk-assumptions]
+
+Note:
+A seat is planned at 100 euros a month for an engineer and 40 euros for office staff. These are the budgets per user, not a provider's price. The extension adds 36,000 euros a month. At 500 euros for an internal day, an engineer's seat pays for itself with 1.6 hours saved a month, an office seat with about 40 minutes. We cannot tell you that this happens: the pilot counted who uses the agent, not what it saves. We will ask both groups before the review in June. The build took 125 person-days instead of the 90 we had estimated, because the container was not in the plan. A ban would need about 15 days and no seats, and would send the agents back to private computers.
+
+---
+
 <!-- layout: cards -->
 Kicker: What we ask you to decide
 # Extend to engineers after the January test, to office staff after a price check

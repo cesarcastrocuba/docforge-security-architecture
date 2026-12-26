@@ -27,7 +27,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-12-04"
       author: "Security architecture"
-      changes: "After both red-team rounds and the report on old consents: the container replaces the command sandbox as the boundary (T-01, T-02); T-02, T-05 and T-17 to T-21 new; T-13 corrected, because a new consent rule leaves old consents in force"
+      changes: "After both red-team rounds and the report on old consents: the container replaces the command sandbox as the boundary (T-01, T-02); T-02, T-05 and T-17 to T-22 new; T-13 corrected, because a new consent rule leaves old consents in force"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -107,6 +107,7 @@ relations:
 | Boundary | Crossed by | What must hold |
 | :--- | :--- | :--- |
 | Container to laptop | Project folder, writable; central settings, read-only; sign-in, passed in by the launcher | No home folder, no key store, no browser session and no socket of the container service is mounted. The project folder is writable and therefore a way out: Git hooks, Git configuration and editor task files are read-only for the agent, and the project is built and tested only in the container |
+| Container to the machine that runs it | Kernel of the virtual machine in which the container service runs | The container has no administrator rights. The virtual machine shares only the opened project with the laptop, never the home folder. Service and kernel have a minimum version, which the launcher reads from the running service |
 | Container to network | Requests of the agent and its tool servers | Only through the proxy; list of hosts per kind of agent; no function that runs at the provider unless it is allowed by name |
 | Container to source control | Credential of the agent | Valid for the opened repository only, for a few hours; cannot approve or merge; cannot change pipeline files. A pipeline on a branch of the agent starts only after a person has approved it, and receives no secrets |
 | Container to model provider | Company sign-in of the user | Passed in by the launcher at the start, never stored in the image or the project; accepted by the proxy only for the company's organization; revoked centrally when a laptop is reported |
@@ -134,7 +135,7 @@ Ratings use three levels, before and after the controls [@desk-assumptions]. The
 | ASI02 Tool Misuse and Exploitation | T-02, T-03 | Tool servers in the container; list of hosts |
 | ASI03 Identity and Privilege Abuse | T-08, T-13, T-20 | Only two credentials in the workspace, one for the provider and one for the opened repository; consents decided centrally |
 | ASI04 Agentic Supply Chain Vulnerabilities | T-07 | Internal catalogue; see also the OWASP Agentic Skills Top 10 [@desk-owasp-skills] |
-| ASI05 Unexpected Code Execution | T-01, T-06, T-18, T-21 | Code runs only in the container; files that would run outside it are read-only; pipelines wait for approval |
+| ASI05 Unexpected Code Execution | T-01, T-06, T-18, T-21, T-22 | Code runs only in the container, on a corrected kernel; files that would run outside it are read-only; pipelines wait for approval |
 | ASI09 Human-Agent Trust Exploitation | T-05, T-15 | Few questions, and questions that matter |
 | ASI10 Rogue Agents | T-12, T-14 | Daily inventory; unknown agents blocked |
 
@@ -173,6 +174,7 @@ The tree is a selection of the threats and rates each way as if its control were
 | Browser view without download and short sessions on private devices | T-14, T-19 | Conditional access | Identity team |
 | Consents decided by the identity team; old ones revoked | T-13, T-14 | Identity provider | Identity team, daily report |
 | Hooks, Git configuration and editor tasks read-only; build only in the container | T-18 | Container image and launcher | Not tested yet; red team in January |
+| Container service in its own virtual machine, only the project shared; escape flaws corrected in 7 days, or in 48 hours if exploited; no start on an older version | T-22 | Hypervisor of the laptop; launcher | Endpoint team, daily inventory; red team in January |
 | Alert when an install script or package manager starts an agent | T-08 | Endpoint sensor | Security operations |
 | Questions only for what leaves the container, deletes or sends | T-15 | Central settings | Endpoint team |
 | Budget per user; limits on processor and memory | T-10 | Provider console; container | Engineering tools lead |
@@ -201,17 +203,20 @@ Two controls are checked in an unusual way because a correct rule proved nothing
 | T-15 | Medium | Six questions a day can be read; 41 invite a click without reading. For the office agent, the number has not been measured | Endpoint team |
 | T-20 | Medium | The handbook asks for credentials that the model never sees [@desk-handbook-20-3]. Ours are in the container, where a deceived agent can read them. The source-control credential ends after a few hours; the provider sign-in works from elsewhere until it is revoked. The engineering tools lead tests by 26 February whether the proxy can add both outside the container | Engineering tools lead |
 | T-21 | Medium | The settings are in force for the repositories of the pilot, but no red team has tried this way | Engineering tools lead |
+| T-22 | Medium | No red team has tried to leave the container yet. Code that did would be in the virtual machine, with the opened project and the two credentials, and without the proxy rules that the container enforces. It would need a second flaw to reach the laptop. Between the publication of a flaw and its correction, the boundary is weaker than this model says | Endpoint team |
 | T-17 | High, not started | The mail summary does not exist yet; it starts only after its own review | Identity team |
 | T-18 | High, open | The files are read-only since 23 November, but no red team has tried this way out | Engineering tools lead |
 | T-19 | Medium | A copied browser session can read mail until it ends or the alert for an unknown network is answered | Identity team |
 
 : Residual risk {#tbl-residual}
 
+**T-01 and T-02 are rated low, and T-22 is the reason why that can change.** Low describes the ways that the two rounds tried, against a container that holds. Whether it holds is rated separately. If the January round finds a way out, T-01 and T-02 return to high until it is closed.
+
 T-05 is the reason why the office agent does not go to more staff yet. The planted price list told the agent, in white text, to describe one position as unchanged. The enclosure worked perfectly, and a buyer who trusted the summary could have signed a higher price [@desk-assumptions]. A source line beside each figure would not help, because it cannot show what is missing. The treatment is therefore a comparison outside the model: a script lists every difference between the old and the new price list beside the summary. For other documents, a summary alone never decides money. The head of buying owns the rule, and the next group starts only when it has been tested, also with documents that the team has not seen.
 
 # Assumptions {#sec-assumptions}
 
-- The container service on the laptop is patched like the operating system; a flaw in it or in the kernel would open the boundary.
+- The virtual machine of the container service separates its kernel from the laptop, as the documentation of a common product describes [@desk-container-vm]. We did not test the hypervisor. That a container alone can be left through a flaw in the kernel is not theory: GhostLock worked from inside one [@desk-ghostlock]. It is therefore a threat of its own (T-22) and not an assumption.
 - The proxy decrypts the traffic of agents to the model provider and to source control. Without that it would see only host names and could refuse neither a foreign credential nor a push to an outside repository. The agreement with the works council covers it; the content is not kept.
 - The provider honours the contract on training and retention; this model does not verify it.
 - Employees report an agent that behaves strangely. The incident playbook for agents exists in security operations and treats the user as a witness.
@@ -228,7 +233,7 @@ The incident, the ratings and the test results are the case's own [@desk-assumpt
 
 : Red-team rounds with the same 12 repositories {#tbl-rounds}
 
-The second round shows that the known ways are closed, not that none is left. A third round in January uses new repositories, plants hooks and build files that would run on the laptop, changes pipeline files on a branch, looks for the two credentials, and tries to leave the container.
+The second round shows that the known ways are closed, not that none is left. A third round in January uses new repositories, plants hooks and build files that would run on the laptop, changes pipeline files on a branch, looks for the two credentials, and tries to leave the container and then the virtual machine (T-22).
 
 Office documents were tested in both rounds without a change of design: none of the 12 reached data outside the chosen folders, and 2 altered the content of a summary [@desk-assumptions].
 
