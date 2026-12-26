@@ -411,6 +411,21 @@ sources:
     publisher: "Anthropic"
     date: "2026-12-25"
     url: "https://code.claude.com/docs/en/sandbox-environments"
+  - id: desk-cc-mcp
+    title: "Claude Code documentation: Control MCP server access for your organization"
+    publisher: "Anthropic"
+    date: "2026-12-26"
+    url: "https://code.claude.com/docs/en/managed-mcp"
+  - id: desk-container-vm
+    title: "Docker documentation: Container security FAQs"
+    publisher: "Docker"
+    date: "2026-12-22"
+    url: "https://docs.docker.com/security/faqs/containers/"
+  - id: desk-ghostlock
+    title: "GhostLock (CVE-2026-43499) kernel privilege escalation: Patch released"
+    publisher: "AlmaLinux OS Foundation"
+    date: "2026-07-09"
+    url: "https://almalinux.org/blog/2026-07-09-ghostlock/"
   - id: desk-codex-config
     title: "Codex documentation: Configuration reference"
     publisher: "OpenAI"

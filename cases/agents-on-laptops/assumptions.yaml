@@ -59,6 +59,21 @@ assumptions:
     used_in: [threat-model, tech-standards, deck]
     why: "Proposal of the case."
     status: proposed
+  - id: effort
+    value: "person-days of the retailer's own teams. Estimate of 25 September for each option, to build and then per month: ban 15 and 2; user's settings 10 and 1; managed agents 90 and 9; provider's cloud 60 and 6. Managed agents, build: settings and checks 25, catalogue 20, proxy 25, first red team 20. The container added 35: image and launcher 25, repeated red team 10; so 125 were spent by 4 December. Running since then 14 per month: image and list of hosts 5, catalogue 4, inventory and settings 3, consents 2; 18 per month expected after the extension. Red team twice a year, 20 each, on top. Work for the extension 40: January round 20, comparison of prices 12, move of 200 engineers 8"
+    used_in: [case, adr, deck]
+    why: "Needed to compare the options and to ask for the extension; the handbook gives no effort."
+    status: proposed
+  - id: seat-cost
+    value: "planning figures for licence and use together, equal to the budget per user: 100 euros per engineer and month, 40 euros per office user and month; not the price of any provider. Pilot, 120 and 120 seats: 16,800 euros per month. Extension, 320 and 520 seats: 52,800 euros per month, 36,000 more. Internal rate 500 euros per day of eight hours, so a seat pays for itself with 1.6 hours saved per engineer and month or about 40 minutes per office user. Time saved was not measured in the pilot; both groups are asked before the review of June 2027"
+    used_in: [adr, deck]
+    why: "Needed to ask a board for more seats."
+    status: proposed
+  - id: container-service
+    value: "the container service of the pilot laptops runs all containers in one Linux virtual machine with its own kernel; only the opened project is shared with it; containers run without administrator rights. A flaw that lets code leave a container is corrected within 7 days, within 48 hours if it is being exploited; the launcher reads the version of the running service and kernel and does not start an agent on an older one. Escape itself has not been tested before the January round"
+    used_in: [adr, threat-model, tech-standards]
+    why: "The handbook does not describe the container service of a laptop."
+    status: proposed
   - id: exemptions
     value: "security research (4 people) may run personal agents on a separate test network until 31 March 2027; the engineering tools lead tests new releases on one laptop"
     used_in: [tech-standards]

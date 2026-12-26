@@ -133,7 +133,9 @@ makers' documentation in December 2026 and changes often.
 
 Engineers work in a container that contains the project and little else, so tools must be
 added to an image before an agent can use them. Employees lose a kind of agent
-that some of them liked, and get only part of its function back.
+that some of them liked, and get only part of its function back. The chosen option needs more
+work from the retailer's own teams than any other: 125 person-days to build, and 14 a month
+to run *(assumed)*.
 
 ## What happened
 
