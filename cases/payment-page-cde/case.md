@@ -161,3 +161,4 @@ Architecture Handbook* v1.0.0.
 These cases of other handbooks take up a related subject.
 
 - *Software architecture cases*: [Extracting Payment from the core](https://cesarcastrocuba.github.io/docforge-software-architecture/site/payment-extraction/index.html)
+- *Cloud and network architecture cases*: [A network for the order platform in two regions, private paths to models and an entry that moves checkout in steps](https://cesarcastrocuba.github.io/docforge-cloud-network-architecture/site/two-region-network/index.html)
