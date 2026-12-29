@@ -2,8 +2,8 @@
 title: Day-1 security for the acquired chain
 summary: The retailer protects both estates from the day it closes the acquisition of a 40-store chain, then turns a 30-day gap assessment into security work packages for the integration tranches.
 source:
-  title: Security Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd
+  title: Security Architecture Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd
   section: "19.6"
 ---
 # Day-1 security for the acquired chain
@@ -133,7 +133,8 @@ card-acquiring bank accepted the compensating control for the webshop on 21 Febr
 the end of January 2026 *(assumed)*. To
 ease the first application moves the integration used two two-way directory trusts, which
 it had refused for closing day; they were removed by month 9, and the acquired directory
-was switched off in month 19 *(handbook 6.6)*. The roadmap was reviewed after one year
+was switched off in month 23, on 28 September 2026, once the last acquired store tills
+had stopped signing in to it *(handbook 6.6)*. The roadmap was reviewed after one year
 and records both.
 
 ## Principles the design is reviewed against
@@ -145,7 +146,7 @@ and records both.
 ## Provenance
 
 The figures come from Sections 2.6, 6.6, 7.6, 8.6, 11.6 and 19.6 of the *Security
-Architecture Handbook* v1.0.0. The business integration is the enterprise
+Architecture Handbook* v1.14.0. The business integration is the enterprise
 architecture cases' acquisition integration.
 
 ## Related cases in the library

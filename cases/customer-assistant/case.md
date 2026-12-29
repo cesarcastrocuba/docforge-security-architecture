@@ -2,8 +2,8 @@
 title: Security of the customer service assistant
 summary: The retailer lets its customer assistant act on orders, returns and goodwill vouchers with the customer's own delegated access and four narrow tools, protects the customer data it touches, and learns from a weekend in which staff-only codes leaked through the policy index.
 source:
-  title: Security Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd
+  title: Security Architecture Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch20-security-architecture-for-ai-systems.qmd
   section: "20.6"
 ---
 # Security of the customer service assistant
@@ -24,8 +24,8 @@ the consolidated customer policy set, and tools that read the signed-in customer
 orders *(handbook 20.6)*. The contact centre's internal order assistant already runs
 on the same platform *(handbook 20.6)*.
 
-The assistant reads the signed-in customer's own orders. The profiles of all about 7.2
-million customers stay in the customer data product, already protected with keyed
+The assistant reads the signed-in customer's own orders. The profiles behind all about 7.2
+million customer accounts stay in the customer data product, already protected with keyed
 pseudonyms, masked contact fields, purpose-based access and a consent-filtered
 re-identification interface *(handbook 14.6)*. Erasure requests run through the central privacy request service, which every
 new application holding personal data must join *(handbook 16.6)*.
@@ -143,7 +143,7 @@ staff *(handbook 20.6)*.
 ## Provenance
 
 The figures come from Sections 14.6, 16.6 and 20.6 of the *Security Architecture
-Handbook* v1.0.0. The AI platform, the launch date and the return-period incident of
+Handbook* v1.14.0. The AI platform, the launch date and the return-period incident of
 March 2026 are those of the enterprise architecture cases' generative AI case.
 
 ## Related cases in the library

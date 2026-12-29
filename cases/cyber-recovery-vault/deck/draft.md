@@ -62,13 +62,13 @@ Kicker: What the vault holds
 Source: [@vault-handbook, Section 21.6]
 
 Note:
-It cost about 1.9 million euros over about ten months and runs at about 420,000 euros a year.
+It cost about 1.9 million euros over about ten months and runs at about 420,000 euros a year. The build cost is the estimate before optimism bias. Part of the contingency paid for unplanned work: the move to keys generated in our own HSM in September and the re-encryption of the monthly copies. The business case promised a full loss simulation for the yearly risk review. It has not been run; it is now due at next year's review.
 
 ---
 
 <!-- layout: section -->
 # What the exercises showed
-Two full exercises, one failure
+Two full exercises, one failure, one real restore
 
 ---
 
@@ -97,7 +97,7 @@ events:
 Source: [@vault-handbook, Section 21.6]
 
 Note:
-Data took seven hours and identity six; identity comes first, so everything waits for it. The orders were test orders, card payments ran in the provider's test environment, and a controller played the bank. The restore is proven; the live connections to the provider and the bank are not.
+Data took seven hours and identity six; identity comes first, so everything waits for it. The orders were test orders, card payments ran in the provider's test environment, and a controller played the bank. The restore is proven; the live connections to the provider and the bank are not. Between the exercises the vault was used once for real: in early October its clean room restored click and collect in just under fourteen hours. That service had joined the vault's scope in September, the first outside the minimum viable company.
 
 ---
 

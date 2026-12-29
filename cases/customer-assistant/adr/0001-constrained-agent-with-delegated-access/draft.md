@@ -33,7 +33,7 @@ The forces:
 
 - **Value.** The business case rests on resolving order contacts without staff; an assistant that only answers cannot resolve order-specific questions [@asst-handbook-20-6].
 - **Injection is not preventable in the model.** Input screening reduces attempts; it does not stop all of them [@asst-handbook-20-6].
-- **Data.** Order and contact data of about 7.2 million customers sits behind the Orders API and the customer data product [@asst-handbook-14-6]. The assistant needs only the orders of the person it talks to, so it gets no access to the customer data product.
+- **Data.** Order and contact data of about 7.2 million customer accounts sits behind the Orders API and the customer data product [@asst-handbook-14-6]. The assistant needs only the orders of the person it talks to, so it gets no access to the customer data product.
 - **Money.** Goodwill vouchers are money; the policy sets the amounts.
 - **Cost.** Floods of expensive requests on sale days cost money per token [@asst-handbook-20-6].
 

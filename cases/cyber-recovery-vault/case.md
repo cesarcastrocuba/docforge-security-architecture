@@ -2,8 +2,8 @@
 title: Cyber recovery vault for important business services
 summary: The retailer builds a vault and clean room to restore its minimum viable company within 24 hours after a destructive attack on central systems, using the risk quantification that already decided its store ransomware investment.
 source:
-  title: Security Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
+  title: Security Architecture Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
   section: "21.6"
 ---
 # Cyber recovery vault for important business services
@@ -35,9 +35,10 @@ severe-scenario objective of 24 hours to restore it *(handbook 21.4)*.
 - **A board objective that cannot be met.** A recovery exercise estimated about five
   days to rebuild workforce identity, PKI, the secrets manager, the order platform and
   the payment integration after a full compromise *(handbook 21.6)*.
-- **Regulation.** The operational resilience regulation applies from 1 January 2026
-  and expects tested recovery within impact tolerances, as the enterprise
-  architecture cases' resilience plan describes *(assumed)*.
+- **Regulation.** NIS2 sets continuity duties (Article 21), for which the board
+  set an impact tolerance per important business service. The board expects
+  tested recovery within those tolerances, as the enterprise architecture cases'
+  resilience plan describes *(assumed)*.
 - **Insurance and ransom.** The board will not pay a ransom except under conditions
   the crisis committee sets with legal advice; recovery must not depend on paying
   *(handbook 21.3)*.
@@ -89,8 +90,8 @@ enterprise architecture cases hold.
 
 ## 8. Requirements
 
-1. Justify the investment against its alternatives, quantified in the same terms as
-   the store decision.
+1. Justify the investment against its alternatives, with the store decision's
+   expected-loss reasoning in a simpler point-estimate form.
 2. State the recovery plan for the minimum viable company's central systems: tolerances,
    sequence, roles and test results.
 3. Plan the full exercise that proves the 24-hour objective, including what the first
@@ -130,7 +131,9 @@ and objectives, and the recovery plan's per-service objectives are illustrative;
 The vault costs about 1.9 million euros to build and about 420,000 euros a year to run,
 and its scope must be kept current whenever an important service gains a dependency
 *(handbook 21.6)*. Keys for the data in scope can no longer be generated in the cloud
-provider's key service, because such keys cannot be exported to escrow *(assumed)*.
+provider's key service, because a key generated inside a cloud key service normally
+cannot be exported to escrow *(handbook 21.6)*. The order database and the customer
+data product moved to keys from the retailer's own HSM in September 2026 *(assumed)*.
 
 ## What happened
 
@@ -165,8 +168,18 @@ second time: the vault's scope has to follow every new dependency.
 
 The cyber recovery vault is not the immutable backup vault of the store systems in the
 enterprise architecture cases. The figures come from Sections 4.6, 10.6, 15.3 and 21.1 to 21.6 of the *Security Architecture
-Handbook* v1.0.0. The important business services and the store recovery domain are
+Handbook* v1.14.0. The important business services and the store recovery domain are
 those of the enterprise architecture cases' operational resilience case.
+
+The vault was used once for real between the two exercises: on 4 October 2026 its
+clean room restored click and collect, which the CISO had added to the vault's scope
+in September 2026 as the first service outside the minimum viable company. The
+detection and incident response cases tell that restore (INC-2026-044) and the
+ransomware incident INC-2026-039 of 18 September 2026. The cloud and network
+architecture cases time the rebuild of the order platform from its own manifests
+and code in March and September 2028. The November 2026 exercise restored that
+platform from the vault's copies of data and golden images, so the two sets of
+figures measure different things.
 
 ## Related cases in the library
 

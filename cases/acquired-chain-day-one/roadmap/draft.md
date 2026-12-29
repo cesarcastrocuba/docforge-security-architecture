@@ -79,7 +79,7 @@ One gap has no bridge. The webshop stays public until January 2026 on a platform
 
 At the end of the third tranche the acquired stores, staff and customers use the acquirer's security architecture:
 
-- one workforce identity provider driven by human resources, with the acquired directory switched off after 30 days without authentication traffic [@day1-handbook-6-6];
+- one workforce identity provider driven by human resources, with the acquired directory switched off once the last acquired store tills stop signing in to it [@day1-handbook-6-6];
 - one customer identity platform, with acquired accounts merged only after proof of control of the email [@day1-handbook-8-6];
 - the site template with validated point-to-point encryption terminals in every store [@day1-handbook-11-6];
 - just-in-time privilege instead of standing administrator rights [@day1-handbook-7-6];
@@ -101,20 +101,20 @@ Months 6 to 15, May 2025 to January 2026. Identity, privilege, customers and sto
 
 ## T3 Consolidated Operations {#sec-plateau-t3}
 
-Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved. The acquired platform's contract ends at month 14 [@day1-handbook-8-6] and is extended by one month, to 31 January 2026, for the switch-off [@day1-assumptions]. The hosting partner then deletes the customer data it holds, backups included, and confirms it in writing. The acquired directory is switched off after 30 days without authentication traffic, around month 19 [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic on the acquired directory for 30 days, no flow left in the zone.
+Months 15 to 24, February to October 2026. The webshop is dismantled: it is switched off in January 2026, once its customers have moved. The acquired platform's contract ends at month 14 [@day1-handbook-8-6] and is extended by one month, to 31 January 2026, for the switch-off [@day1-assumptions]. The hosting partner then deletes the customer data it holds, backups included, and confirms it in writing. The acquired directory is switched off around month 23, September 2026, once the last acquired store tills have stopped signing in to it [@day1-handbook-6-6], and the connection zone is closed. **Gate:** no authentication traffic left on the acquired directory, the store tills included, and no flow left in the zone.
 
 # Work Packages {#sec-work_packages}
 
 <!-- roadmap-plan -->
 
-Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 19, because 19 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; in the plan, a dependency means that a package may start once the other has started, so the T3 gate checks the end. In the same way, only the switch-off in SW-08 waits for the end of SW-04. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
+Two orders shape the packages. First, risk before tidiness: standing privilege is removed in the acquired directory in T2 (SW-05) although the directory is switched off around month 23, because 23 months is too long to leave paths to administrator rights open [@day1-handbook-7-6]. Second, the connection zone cannot close while acquired users still sign in to the acquired directory, so SW-08 cannot finish before SW-03; in the plan, a dependency means that a package may start once the other has started, so the T3 gate checks the end. In the same way, only the switch-off in SW-08 waits for the end of SW-04. SW-07 answers continuity gaps of the control matrix (A.5.30, A.8.13, A.8.14) rather than one of the 18 standards.
 
 SW-06 runs from December 2024 to June 2025. It can start before SW-02 is finished, because it brings its own network. It starts in the first tranche because the PCI DSS assessment in July 2025 will not wait for the second. It passes the T2 gate, together with the packages that need its result.
 
 | Package | Effort and cost | Basis |
 | :--- | :--- | :--- |
 | SW-01 and SW-02, Day-1 programme | About 1.3 million euros over the first six months, including licences, the retainer and a temporary team of eight | [@day1-handbook-19-6] |
-| SW-03 One workforce identity | Part of a 20-month consolidation of about 9,000 days across both organizations | [@day1-handbook-6-6] |
+| SW-03 One workforce identity | Part of a 23-month consolidation of about 9,000 days across both organizations | [@day1-handbook-6-6] |
 | SW-04 Customer account merge | About 11 months and 1,400 days | [@day1-handbook-8-6] |
 | SW-05 Standing privilege | Part of an eight-month programme of about 1,600 days | [@day1-handbook-7-6] |
 | SW-06 Site template and P2PE | Seven months, about 1.1 million euros | [@day1-handbook-11-6] |
@@ -195,7 +195,7 @@ The first year closed on 1 November 2025 without a security incident that crosse
 | :--- | :--- | :--- |
 | SW-01 | End of 2025 | Practice, awareness and the joint response plan in place; clauses signed as contracts renew |
 | SW-02 | First quarter of 2025 | Done. Detection from 61% to 99% in three weeks, exposed services from 14 to none, and a dormant remote access tool of a former supplier found and removed [@day1-handbook-19-6]. The web application firewall has stood in front of the webshop since 31 January 2025. On 21 February 2025 the card-acquiring bank accepted the compensating control for the webshop's missing patches in writing, until 31 January 2026; the partner's contract had been amended by the end of January [@day1-assumptions] |
-| SW-03 | Second quarter of 2026 | On course; both temporary trusts removed; directory still in use. Files are classified and labelled when their owner moves them; about half have moved (A.5.12, A.5.13) |
+| SW-03 | Third quarter of 2026 | On course; both temporary trusts removed; directory still in use. Files are classified and labelled when their owner moves them; about half have moved (A.5.12, A.5.13) |
 | SW-04 | End of 2025 | On course to finish before the platform contract ends in December; no margin beyond that month. The webshop's tests have used masked copies since 28 March 2025, inside tranche 1, and the hosting partner confirmed in writing that the old copies are deleted (A.8.11, A.8.33) |
 | SW-05 | End of 2025 | In its last region |
 | SW-06 | End of June 2025 | Done in 40 stores. The segmentation test in August found an unmanaged signage player on a statically configured terminal port; 14 more static exceptions were removed by 26 September [@day1-handbook-11-6] |
