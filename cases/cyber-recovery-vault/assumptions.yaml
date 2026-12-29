@@ -10,7 +10,7 @@ assumptions:
     why: "The security cases reuse the architecture trilogy's enterprise; the security handbook leaves the company unnamed and gives no dates."
     status: proposed
   - id: calendar
-    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027; recovery plan 1.1 approved by the risk committee on 4 December 2026, the date of the deck; click and collect added to the vault's scope in September 2026 and restored from its clean room on 4 October 2026, and the ransomware incident of 18 September 2026, as the detection and incident response cases tell them"
+    value: "store ransomware option approved in April 2025; vault business case approved 19 September 2025; build from October 2025 to July 2026; first full exercise in August 2026; second on Saturday 7 November 2026 from 06:00; next in May 2027; recovery plan 1.1 approved by the risk committee on 4 December 2026, the date of the deck; click and collect added to the vault's scope in September 2026 and restored from its clean room on 4 October 2026, and the ransomware incident of 18 September 2026, with label printing restored from the clean room at hour 20 and the northern warehouse system at hour 31, as the detection and incident response cases tell them"
     used_in: [case, business-case, bcdr, exercise-plan, deck]
     why: "The handbook gives about ten months of build and two exercises, not dates."
     status: proposed

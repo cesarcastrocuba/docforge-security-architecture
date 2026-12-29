@@ -2,8 +2,8 @@
 title: AI agents on employee laptops
 summary: After a stolen token from an employee's private always-on agent opens a company mailbox, the retailer allows two kinds of managed agent inside an isolated workspace, keeps personal agents away from company accounts, and finds in the pilot that a command sandbox and a new consent rule protect less than it assumed.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch13-platform-and-workload-security.qmd
+  title: Security Architecture Handbook (release v1.14.1)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.1/manuscript/chapters/ch13-platform-and-workload-security.qmd
   section: "13.5"
 ---
 # AI agents on employee laptops
@@ -168,7 +168,7 @@ threat review first.
 ## Provenance
 
 The design follows Sections 13.5 and 20.3 of the *Security Architecture Handbook*
-v1.14.0. Quillmere and its devices are those of the other security cases.
+v1.14.1. Quillmere and its devices are those of the other security cases.
 
 ## Related cases in the library
 

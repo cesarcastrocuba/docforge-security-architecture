@@ -68,7 +68,7 @@ It cost about 1.9 million euros over about ten months and runs at about 420,000 
 
 <!-- layout: section -->
 # What the exercises showed
-Two full exercises, one failure, one real restore
+Two full exercises, one failure, two real restores
 
 ---
 
@@ -97,7 +97,7 @@ events:
 Source: [@vault-handbook, Section 21.6]
 
 Note:
-Data took seven hours and identity six; identity comes first, so everything waits for it. The orders were test orders, card payments ran in the provider's test environment, and a controller played the bank. The restore is proven; the live connections to the provider and the bank are not. Between the exercises the vault was used once for real: in early October its clean room restored click and collect in just under fourteen hours. That service had joined the vault's scope in September, the first outside the minimum viable company.
+Data took seven hours and identity six; identity comes first, so everything waits for it. The orders were test orders, card payments ran in the provider's test environment, and a controller played the bank. The restore is proven; the live connections to the provider and the bank are not. Between the exercises the vault was used twice for real. In the September ransomware incident it restored the northern distribution centre's label printing and warehouse system; the warehouse system took thirty-one hours, because its restore had not been rehearsed since an upgrade. In early October its clean room restored click and collect in just under fourteen hours. That service had joined the vault's scope in September, the first outside the minimum viable company.
 
 ---
 
@@ -126,7 +126,7 @@ The vault's scope drifts as the estate changes. The fix makes escrow automatic, 
 
 <!-- layout: cards -->
 Kicker: What remains open
-# Three gaps stand between the exercise and a real night
+# Three gaps stand between the exercise and a full real recovery
 
 ## Store trading
 - Signed-in staff: 3 to 4 hours; no new sign-ins

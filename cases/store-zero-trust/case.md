@@ -2,8 +2,8 @@
 title: Zero trust access for store and warehouse staff
 summary: The retailer replaces store-network trust with per-session decisions for staff on shared handhelds and back-office PCs, using an enforcement gateway in each site that keeps trading through a lost connection, after consolidating its directories and removing standing privilege.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch10-zero-trust-architecture.qmd
+  title: Security Architecture Handbook (release v1.14.1)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.1/manuscript/chapters/ch10-zero-trust-architecture.qmd
   section: "10.6"
 ---
 # Zero trust access for store and warehouse staff
@@ -178,7 +178,7 @@ cyber recovery plan.
 ## Provenance
 
 The figures come from Sections 6.6, 7.6, 10.1, 10.4, 10.6 and 11.6 and Appendix A
-of the *Security Architecture Handbook* v1.14.0. The documents are dated in 2025, when
+of the *Security Architecture Handbook* v1.14.1. The documents are dated in 2025, when
 the work happens in the story; the handbook they cite was published later, so its
 citations carry the release date. The reference architecture's current version is dated
 July 2026, after the rollout, and is the only document here that reports results. The architecture trilogy's enterprise is reused, not copied: see the

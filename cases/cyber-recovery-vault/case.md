@@ -2,8 +2,8 @@
 title: Cyber recovery vault for important business services
 summary: The retailer builds a vault and clean room to restore its minimum viable company within 24 hours after a destructive attack on central systems, using the risk quantification that already decided its store ransomware investment.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
+  title: Security Architecture Handbook (release v1.14.1)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.1/manuscript/chapters/ch21-cyber-resilience-architecture.qmd
   section: "21.6"
 ---
 # Cyber recovery vault for important business services
@@ -168,14 +168,17 @@ second time: the vault's scope has to follow every new dependency.
 
 The cyber recovery vault is not the immutable backup vault of the store systems in the
 enterprise architecture cases. The figures come from Sections 4.6, 10.6, 15.3 and 21.1 to 21.6 of the *Security Architecture
-Handbook* v1.14.0. The important business services and the store recovery domain are
+Handbook* v1.14.1. The important business services and the store recovery domain are
 those of the enterprise architecture cases' operational resilience case.
 
-The vault was used once for real between the two exercises: on 4 October 2026 its
-clean room restored click and collect, which the CISO had added to the vault's scope
-in September 2026 as the first service outside the minimum viable company. The
-detection and incident response cases tell that restore (INC-2026-044) and the
-ransomware incident INC-2026-039 of 18 September 2026. The cloud and network
+The vault was used twice for real between the two exercises. In the ransomware
+incident INC-2026-039 of 18 September 2026, its clean room restored the northern
+distribution centre's label printing at hour 20 and its warehouse system at hour 31,
+seven hours over the objective, because that restore had not been rehearsed since an
+upgrade. On 4 October 2026 the clean room restored click and collect (INC-2026-044),
+which the CISO had added to the vault's scope in September 2026 as the first service
+outside the minimum viable company. The detection and incident response cases tell
+both incidents. The cloud and network
 architecture cases time the rebuild of the order platform from its own manifests
 and code in March and September 2028. The November 2026 exercise restored that
 platform from the vault's copies of data and golden images, so the two sets of

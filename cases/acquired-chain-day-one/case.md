@@ -2,8 +2,8 @@
 title: Day-1 security for the acquired chain
 summary: The retailer protects both estates from the day it closes the acquisition of a 40-store chain, then turns a 30-day gap assessment into security work packages for the integration tranches.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd
+  title: Security Architecture Handbook (release v1.14.1)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.1/manuscript/chapters/ch19-third-party-and-ecosystem-security.qmd
   section: "19.6"
 ---
 # Day-1 security for the acquired chain
@@ -146,7 +146,7 @@ and records both.
 ## Provenance
 
 The figures come from Sections 2.6, 6.6, 7.6, 8.6, 11.6 and 19.6 of the *Security
-Architecture Handbook* v1.14.0. The business integration is the enterprise
+Architecture Handbook* v1.14.1. The business integration is the enterprise
 architecture cases' acquisition integration.
 
 ## Related cases in the library

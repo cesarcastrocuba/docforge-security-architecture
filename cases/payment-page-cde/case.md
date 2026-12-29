@@ -2,8 +2,8 @@
 title: Card data environment and payment page scripts
 summary: The retailer shrinks its PCI DSS scope in 40 acquired stores and takes control of the scripts on its payment page, then proves both to the assessor from one common control set.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch17-application-and-api-security.qmd
+  title: Security Architecture Handbook (release v1.14.1)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.1/manuscript/chapters/ch17-application-and-api-security.qmd
   section: "17.6"
 ---
 # Card data environment and payment page scripts
@@ -154,7 +154,7 @@ The network team removed 14 more static exceptions by 26 September *(date assume
 ## Provenance
 
 The figures come from Sections 5.6, 11.6 and 17.6 and Appendix A of the *Security
-Architecture Handbook* v1.14.0.
+Architecture Handbook* v1.14.1.
 
 ## Related cases in the library
 
