@@ -189,3 +189,4 @@ These cases of other handbooks take up a related subject.
 
 - *Detection and incident response cases*: [Data theft at a distribution centre](https://cesarcastrocuba.github.io/docforge-detection-response/site/distribution-centre-theft/index.html)
 - *Enterprise cloud strategy cases*: [A new WAN for 220 stores, two colocation hubs and addresses that no longer overlap](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/store-network/index.html)
+- *Cloud and network architecture cases*: [Mutual TLS for 38 services without a release freeze, and a night-time agent that may only do six things](https://cesarcastrocuba.github.io/docforge-cloud-network-architecture/site/mesh-and-agents/index.html)
