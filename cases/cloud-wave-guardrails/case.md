@@ -2,8 +2,8 @@
 title: Security guardrails for the first cloud migration wave
 summary: The retailer secures the first wave of its data centre exit, 31 applications, with guardrails, migration patterns and a short list of full reviews instead of a review per application, and writes down the principles that hold the approach together.
 source:
-  title: Security Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch12-cloud-security-architecture.qmd
+  title: Security Architecture Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch12-cloud-security-architecture.qmd
   section: "12.6"
 ---
 # Security guardrails for the first cloud migration wave
@@ -156,7 +156,7 @@ and new remediating rules now run two weeks in notification mode *(handbook 12.6
 ## Provenance
 
 The figures come from Sections 9.6, 12.2 to 12.6, 13.6 and 15.6 of the *Security
-Architecture Handbook* v1.0.0. The data centre exit is the enterprise architecture
+Architecture Handbook* v1.14.0. The data centre exit is the enterprise architecture
 cases' programme.
 
 ## Related cases in the library

@@ -61,7 +61,7 @@ Before the programme, store devices trusted the store network: any device on it 
 
 Four facts shape the design:
 
-- **Shared devices, no personal ones.** About 1,900 handhelds are shared across shifts, next to about 900 back-office PCs and about 1,300 tills and self-checkouts; most staff have no corporate mailbox and no personal corporate device [@zt-handbook-a6] [@zt-handbook-10-6] [@zt-assumptions].
+- **Shared devices, no personal ones.** About 2,900 handhelds are shared across shifts, next to about 900 back-office PCs and about 1,300 tills and self-checkouts across the 220 stores; most staff have no corporate mailbox and no personal corporate device [@zt-handbook-a6] [@zt-handbook-10-6] [@zt-assumptions].
 - **The link can fail for hours.** Store sales tolerate 2 hours with offline tills, so a design that stops when the cloud is unreachable fails the business [@zt-handbook-10-6].
 - **One identity per person.** The directory consolidation makes the cloud identity provider the only provider for interactive sign-in, with one identity per person from the human resources system [@zt-handbook-6-6].
 - **Revocation must reach the store.** A leaver, a lost badge or a reported device must lose access within a stated time, including in a store whose link is down [@zt-handbook-10-4].

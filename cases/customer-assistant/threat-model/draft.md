@@ -51,7 +51,7 @@ Version 1.2 had named that path. It rated T-07 as a medium residual, noted that 
 
 | Asset | Why it matters | Where it lives |
 | :--- | :--- | :--- |
-| Customers' orders and contact data | About 7.2 million customers; GDPR [@asst-handbook-14-6] | Orders API; the customer data product, which the assistant cannot reach |
+| Customers' orders and contact data | About 7.2 million customer accounts; GDPR [@asst-handbook-14-6] | Orders API; the customer data product, which the assistant cannot reach |
 | Goodwill vouchers | Money, within a published policy | Voucher service behind the policy engine |
 | Discretionary goodwill codes | Money outside the policy engine: whoever has a code can redeem it | Staff tool; until June 2026 also a guide in the policy set |
 | Policy content | What the assistant tells customers is binding in practice | Policy set; customer index |

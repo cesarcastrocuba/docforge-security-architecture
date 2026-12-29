@@ -2,8 +2,8 @@
 title: Delegated authority for the contact-centre agent
 summary: The retailer's first production agent acts for each contact-centre employee through token exchange and policy-checked tools, and its pattern becomes the standard for every agent that acts.
 source:
-  title: Security Architecture Handbook (release v1.1.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.1.0/manuscript/chapters/ch09-workload-and-machine-identity.qmd
+  title: Security Architecture Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch09-workload-and-machine-identity.qmd
   section: "9.5"
 ---
 # Delegated authority for the contact-centre agent
@@ -146,7 +146,7 @@ damaged item, still rests on the staff member who confirms it.
 ## Provenance
 
 The figures come from Sections 6.3, 7.2, 9.1, 9.5, 14.6, 20.1, 20.2 and 20.3 of the
-*Security Architecture Handbook* v1.1.0. Quillmere and its contact volumes are those of
+*Security Architecture Handbook* v1.14.0. Quillmere and its contact volumes are those of
 the enterprise architecture cases.
 
 ## Related cases in the library

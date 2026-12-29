@@ -81,7 +81,7 @@ relations:
 | Area | Baseline | Constraint |
 | :--- | :--- | :--- |
 | Store network | 46 broad rules; any device on it reaches every store application | Payment terminals already segmented [@zt-handbook-10-6] |
-| Devices | About 1,900 shared handhelds and 900 back-office PCs [@zt-handbook-a6]; about 1,300 tills and self-checkouts [@zt-assumptions] | Handhelds and tills shared across shifts; no personal corporate devices |
+| Devices | About 2,900 shared handhelds and 900 back-office PCs [@zt-handbook-a6]; about 1,300 tills and self-checkouts across the 220 stores [@zt-assumptions] | Handhelds and tills shared across shifts; no personal corporate devices |
 | Identities | Three workforce directories being consolidated into one cloud provider [@zt-handbook-6-6] | Store wave needs one identity per person for its staff |
 | Privilege | Store managers are local administrators; store support holds standing rights [@zt-handbook-7-6] | Removed by the privileged access programme |
 | Posture | Not used in access decisions; the device-management service updates handheld posture once a day | A rule cannot require a fresher signal than its source |
@@ -154,7 +154,7 @@ Wave 3 was cut to 32 stores when the plan was re-baselined in September, and the
 | Item | Plan | Basis |
 | :--- | :--- | :--- |
 | Cutover rate | Up to 8 stores a week: two crews, two nights a week, two stores a night | Overnight work only; no store closes |
-| Device enrolment | 2 weeks ahead of each store; at most 11 handhelds, 5 PCs and 8 tills in an average store | About 1,900 handhelds, 900 PCs and 1,300 tills over 180 stores, an upper bound because the distribution centres' handhelds are in the 1,900 [@zt-handbook-a6] |
+| Device enrolment | 2 weeks ahead of each store; at most 14 handhelds, 5 PCs and 6 tills in an average store | About 2,400 handhelds, 900 PCs and 1,050 tills over 180 stores, prorated from about 2,900 handhelds and 1,300 tills over 220 stores; an upper bound, because the distribution centres' handhelds are in the 2,900 [@zt-handbook-a6] [@zt-assumptions] |
 | Staff enrolment | One shift briefing per store | Badge and PIN for every rostered person |
 | Central team | Security architecture 2, network 4, end-user computing 2, store support rota | For the programme's duration |
 | Hardware | 184 gateway pairs and four cache services | One pair per site [@zt-handbook-10-6] |

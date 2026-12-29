@@ -31,7 +31,7 @@ document_control:
     - version: "1.0.0"
       date: "2025-09-19"
       author: "Chief security architect"
-      changes: "Options, six-year appraisal with sensitivities and delivery plan for the risk committee"
+      changes: "Options, appraisal of the decision year and five years of operation with sensitivities and delivery plan for the risk committee"
 ---
 
 # Executive Summary {#sec-executive_summary}
@@ -67,11 +67,11 @@ The main dependency is the minimum viable company's dependency map, which sets t
 
 <!-- options-longlist -->
 
-Benefits are the reduction in expected annual loss from a destructive attack on central systems. The store decision used calibrated ranges and a simulation against the committee's tolerance [@vault-handbook-4-6]; this case uses a simpler form of the same reasoning, with point estimates of how often such an attack succeeds and what each day of lost central systems costs, and a full simulation is planned for the next yearly risk review. The case assumes a 10% annual probability and about 4.5 million euros of loss for each day the minimum viable company runs degraded, so today's five days carry an expected loss of about 2.25 million euros a year. The vault brings recovery to about one day and the expected loss to about 0.45 million, a reduction of about 1.8 million euros a year. Strengthening the existing backups protects the copies but still leaves identity, PKI and keys to rebuild from a compromised production estate, so recovery stays near four days and the reduction is about 0.45 million euros a year [@vault-assumptions].
+Benefits are the reduction in expected annual loss from a destructive attack on central systems. The store decision used calibrated ranges and a simulation against the committee's tolerance [@vault-handbook-4-6]; this case uses a simpler form of the same reasoning, with point estimates of how often such an attack succeeds and what each day of lost central systems costs, and a full simulation is planned for the next yearly risk review. The benefit starts in year 2: the vault is built until month 10 and first exercised in month 11, so year 1 carries its running cost and no benefit. The case assumes a 10% annual probability and about 4.5 million euros of loss for each day the minimum viable company runs degraded, so today's five days carry an expected loss of about 2.25 million euros a year. The vault brings recovery to about one day and the expected loss to about 0.45 million, a reduction of about 1.8 million euros a year. Strengthening the existing backups protects the copies but still leaves identity, PKI and keys to rebuild from a compromised production estate, so recovery stays near four days and the reduction is about 0.45 million euros a year [@vault-assumptions].
 
 <!-- economic-appraisal -->
 
-The appraisal covers six years from the decision, discounted at 3.5%, with optimism bias of 10% for strengthening backups and 20% for the vault, which has never been built here. The recovery-as-a-service option was rejected on control, before any quotation was asked for, so its value and affordability are not assessed: the copies of the order database, customer data and payroll exports would sit in the provider's custody, and recovery would depend on the provider's capacity at the moment a sector-wide attack hits many of its customers [@vault-handbook-21-6].
+The appraisal covers the decision year and five years of operation, discounted at 3.5%, with optimism bias of 10% for strengthening backups and 20% for the vault, which has never been built here. The recovery-as-a-service option was rejected on control, before any quotation was asked for, so its value and affordability are not assessed: the copies of the order database, customer data and payroll exports would sit in the provider's custody, and recovery would depend on the provider's capacity at the moment a sector-wide attack hits many of its customers [@vault-handbook-21-6].
 
 ## What would change the answer {#sec-sensitivity}
 
@@ -79,19 +79,19 @@ The vault's benefit rests on two estimates nobody can verify: how often such an 
 
 | Input changed | Vault (O-4) | Strengthened backups (O-2) |
 | :--- | ---: | ---: |
-| None: 10% a year, 4.5 million euros a day | 3,572 | 1,304 |
-| Attack probability 5% | −492 | 289 |
-| Attack probability 7.5% | 1,540 | 797 |
-| Attack probability 15% | 7,635 | 2,320 |
-| Loss of 2 million euros a day | −944 | 176 |
-| Loss of 3 million euros a day | 862 | 627 |
-| Vault recovers in two days, not one | 1,540 | 1,304 |
-| Vault build costs 50% more | 2,432 | 1,304 |
-| Vault contingency of 285 spent in full, on top of the 20% bias | 3,287 | 1,304 |
+| None: 10% a year, 4.5 million euros a day | 1,832 | 1,304 |
+| Attack probability 5% | −1,362 | 289 |
+| Attack probability 7.5% | 235 | 797 |
+| Attack probability 15% | 5,026 | 2,320 |
+| Loss of 2 million euros a day | −1,716 | 176 |
+| Loss of 3 million euros a day | −297 | 627 |
+| Vault recovers in two days, not one | 235 | 1,304 |
+| Vault build costs 50% more | 692 | 1,304 |
+| Vault contingency of 285 spent in full, on top of the 20% bias | 1,547 | 1,304 |
 
 : Net present value in EUR thousand when one input changes {#tbl-sensitivity}
 
-The vault pays for itself above an attack probability of about 5.6% a year, and beats the cheaper option above about 6.3%. Below that, strengthened backups are the better investment on money alone. They still leave recovery near four days, so the committee would be choosing to miss its own 24-hour objective. The recommendation holds on value if the committee believes in one successful attack in 16 years or more often, and on the objective in every case.
+The vault pays for itself above an attack probability of about 7% a year, and beats the cheaper option above about 8.8%. Below that, strengthened backups are the better investment on money alone. They still leave recovery near four days, so the committee would be choosing to miss its own 24-hour objective. The recommendation holds on value if the committee believes in one successful attack in 11 years or more often, and on the objective in every case.
 
 ## How the benefits arise {#sec-benefits_map}
 

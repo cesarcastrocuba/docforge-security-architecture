@@ -35,7 +35,7 @@ Kicker: What the attack-path analysis found
 - Most of them through store systems
 
 ## Devices
-- About 1,900 shared handhelds
+- About 2,900 shared handhelds
 - 900 back-office PCs, 1,300 tills
 
 ## Network
@@ -159,12 +159,12 @@ Kicker: What it takes
 
 ## Store work
 - Up to 8 stores a week, overnight only
-- Up to 11 handhelds, 5 PCs, 8 tills each
+- Up to 14 handhelds, 5 PCs, 6 tills each
 
 Source: [@zt-assumptions]
 
 Note:
-Handheld and PC counts come from the handbook's Appendix A.6; the till count is inferred from the number of payment terminals. Team sizes, crews and the cutover rate are planning figures, not handbook facts. Hardware and licence costs come to the steering group with the pilot's business case; we do not quote a figure before the vendor selection for the gateway is done.
+Handheld and PC counts come from the handbook's Appendix A.6; the till count is the whole-estate figure of the cloud and network architecture handbook, prorated for our own stores. Team sizes, crews and the cutover rate are planning figures, not handbook facts. Hardware and licence costs come to the steering group with the pilot's business case; we do not quote a figure before the vendor selection for the gateway is done.
 
 ---
 
