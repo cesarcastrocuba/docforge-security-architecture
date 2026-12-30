@@ -2,10 +2,10 @@
 title: "Security Principles for Migrated Cloud Workloads"
 subtitle: "The rules every workload of the data centre exit is designed and reviewed against"
 doc_type: principles
-scope: "Workloads migrated from the owned data centre into the migration unit of the landing zone, from wave 1 on"
+scope: "Workloads migrated from the owned data centre into the migration unit of the landing zone, from wave 2 on"
 owner: "Chief security architect"
 language: en
-date: "2025-11-14"
+date: "2026-11-14"
 data:
   principles: "data/principles.yaml"
 document_control:
@@ -20,22 +20,22 @@ document_control:
     - "Design authority"
   history:
     - version: "1.0.0"
-      date: "2025-02-21"
+      date: "2026-02-21"
       author: "Chief security architect"
       changes: "Seven principles for the migration unit, agreed with the platform team and the migration programme"
     - version: "1.1.0"
-      date: "2025-04-25"
+      date: "2026-04-25"
       author: "Chief security architect"
       changes: "CSP-08 after the product-image outage in the second week; CSP-02 implications: content through the content delivery network and the designated-public tag with approval"
     - version: "1.2.0"
-      date: "2025-11-14"
+      date: "2026-11-14"
       author: "Chief security architect"
-      changes: "Use of the principles in wave 1; review questions sharpened for waves 2 and 3"
+      changes: "Use of the principles in wave 2; review questions sharpened for waves 3 and 4"
 ---
 
 # Purpose and Scope {#sec-purpose}
 
-Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved 31 applications between April and October 2025, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
+Quillmere's cloud strategy moves 75% of its workloads to the cloud within three years, up from 35%, together with the exit from its owned data centre. Wave 1 moved seven applications; wave 2 moved 31, among them the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. These principles say how those workloads, and the workloads of waves 2 and 3, are secured. They bind every migrated workload, the patterns and guardrails of the migration unit, and every exception to them.
 
 They sit below the enterprise principles and the information security policy, and above the cloud standards that make them testable. Each one passed the same tests as the enterprise principles: a sensible team could choose the opposite, it decided at least one real question in the wave, and its costs are stated. "Migrated workloads must be secure" was rejected because it decides nothing. The wording is the security architecture team's own; the handbook gives the guardrails, not a principle set [@cloud-assumptions].
 
@@ -79,7 +79,7 @@ When two principles conflict, the exception or the design record names both and 
 
 All 31 applications migrated on schedule; 27 fitted a pattern and four needed exceptions, each with an owner and an expiry [@cloud-handbook-12-6]. The four exceptions are the pricing engine's optimisation solver, which needs its own compute cluster until it moves to the container platform; the refunds service, which authenticates to the payment provider with a vaulted API key until it adopts the private-key client authentication the order service already uses [@cloud-handbook-9-6]; a reporting component that needs a file share; and a supplier-facing transfer service that accepts inbound connections from fixed partner addresses [@cloud-assumptions].
 
-| Principle | Questions it decided in wave 1 |
+| Principle | Questions it decided in wave 2 |
 | :--- | :--- |
 | CSP-01 | 25 workloads deployed from a template without a review; 2 personal-data applications fitted a pattern and were still threat-modelled |
 | CSP-02 | 2 support designs with public IPs changed to access through the hub |
@@ -90,7 +90,7 @@ All 31 applications migrated on schedule; 27 fitted a pattern and four needed ex
 | CSP-07 | 4 exceptions registered; none expired unreviewed |
 | CSP-08 | 18 remediating rules sent back to two weeks in notification mode after the outage; 2 of them changed before they remediated again |
 
-: Questions decided in wave 1 (illustrative counts) {#tbl-usage}
+: Questions decided in wave 2 (illustrative counts) {#tbl-usage}
 
 The counts are illustrative [@cloud-assumptions]. CSP-08 was added after the second week, when a remediation rule removed public read access from the bucket that served product images, and the images disappeared from the website for about 25 minutes [@cloud-handbook-12-6]. Public content then moved behind the content delivery network with origin access control, and CSP-02's implications changed with it. The principle also applied to the rules already in use, since the other 17 had passed the same incomplete rehearsal. From 25 April all 18 only alerted for two weeks, now against production, and the platform on-call fixed by hand what they reported. The chief information security officer accepted the slower correction for those two weeks. Sixteen rules returned to remediation unchanged on 9 May; two would have removed access a migrated application needed, and returned after a change. After the wave, posture management showed no publicly accessible storage, no exposed management ports and customer-managed keys on all personal-data storage, with under one critical finding per migrated account against 14 in the older accounts [@cloud-handbook-12-6]. Use is reviewed after each wave: a principle that decides nothing is merged or removed.
 

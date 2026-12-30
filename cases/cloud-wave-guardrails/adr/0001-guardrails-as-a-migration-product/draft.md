@@ -1,9 +1,9 @@
 ---
-title: "Secure the first migration wave with guardrails as a migration product"
+title: "Secure the second migration wave with guardrails as a migration product"
 doc_type: "adr"
 adr_id: 1
 status: "accepted"
-date: "2025-02-07"
+date: "2026-02-07"
 decision_makers:
   - "Chief information security officer"
   - "Design authority"
@@ -11,7 +11,7 @@ consulted:
   - "Head of cloud platform"
   - "Migration programme"
   - "Data protection officer"
-  - "Owners of the wave 1 applications"
+  - "Owners of the wave 2 applications"
 informed:
   - "Security operations"
   - "Domain security architects"
@@ -25,7 +25,7 @@ language: "en"
 
 # Context and Problem Statement {#sec-context}
 
-The data centre exit moves 31 applications in its first wave, from April to October 2025: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
+The first wave of the data centre exit moved seven applications; its second wave moves 31: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
 
 How should the wave be secured so that every application moves on its date, and none arrives with the exposures that its data centre network used to hide?
 
@@ -61,12 +61,12 @@ The forces:
 
 # Decision Drivers {#sec-decision_drivers}
 
-- Every wave 1 application migrates on its planned date.
+- Every wave 2 application migrates on its planned date.
 - No public IP address on a virtual machine and no exposed management port at any time, from the first cut-over.
 - No storage left public: public access that nobody approved lasts minutes, not weeks.
 - Customer-managed keys on every personal-data store.
 - Full threat models for the pricing engine and the two personal-data applications, which the business cannot afford to get wrong.
-- The same controls reusable for waves 2 and 3 without redesign.
+- The same controls reusable for waves 3 and 4 without redesign.
 
 # Considered Options {#sec-considered_options}
 
@@ -121,7 +121,7 @@ relations:
 ## Consequences {#sec-consequences}
 
 - Good, because review effort goes to the three applications where a mistake costs most, instead of being spread over 31.
-- Good, because the controls are code: the same unit and templates serve waves 2 and 3.
+- Good, because the controls are code: the same unit and templates serve waves 3 and 4.
 - Good, because public IP addresses, management ports and tagged personal data without a customer-managed key are denied before deployment, so those three targets hold from the first cut-over.
 - Neutral, because public storage is found after deployment. A bucket opened by mistake stays readable until the rule acts, within about five minutes [@cloud-assumptions]. The chief information security officer accepts that window until public content no longer needs a public bucket; the rule can then become a denial.
 - Bad, because the key policy trusts a tag. The tag policy refuses storage without a data class, but it cannot tell whether the class is right: personal data in a store tagged as something else is not denied. A detective rule looks for it and the owner corrects the tag and the key.
@@ -167,4 +167,4 @@ The decision is confirmed when, after the wave, posture management shows no publ
 
 # More Information {#sec-more_information}
 
-The principles that every migrated workload is reviewed against are in the case's principles document; the Annex A controls the unit provides are in its control matrix; the go-live check of the unit is its readiness review. The decision is revisited before wave 2 with the wave's measures. The wave calendar and the decision's date are the case's own [@cloud-assumptions].
+The principles that every migrated workload is reviewed against are in the case's principles document; the Annex A controls the unit provides are in its control matrix; the go-live check of the unit is its readiness review. The decision is revisited before wave 3 with the wave's measures. The wave calendar and the decision's date are the case's own [@cloud-assumptions].

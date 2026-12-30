@@ -1,12 +1,12 @@
 ---
-title: Security guardrails for the first cloud migration wave
-summary: The retailer secures the first wave of its data centre exit, 31 applications, with guardrails, migration patterns and a short list of full reviews instead of a review per application, and writes down the principles that hold the approach together.
+title: Security guardrails for the second cloud migration wave
+summary: The retailer secures the second wave of its data centre exit, 31 applications, with guardrails, migration patterns and a short list of full reviews instead of a review per application, and writes down the principles that hold the approach together.
 source:
-  title: Security Architecture Handbook (release v1.14.0)
-  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.0/manuscript/chapters/ch12-cloud-security-architecture.qmd
+  title: Security Architecture Handbook (release v1.14.2)
+  url: https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.14.2/manuscript/chapters/ch12-cloud-security-architecture.qmd
   section: "12.6"
 ---
-# Security guardrails for the first cloud migration wave
+# Security guardrails for the second cloud migration wave
 
 This is the brief the security architecture team works from. Facts marked
 *(handbook 12.6)* or similar come from the section of the *Security Architecture
@@ -17,11 +17,12 @@ in `assumptions.yaml`.
 
 Quillmere Retail Group's cloud strategy moves 75% of its workloads to the cloud
 within three years, up from 35%, together with the exit from its owned data centre
-*(handbook 12.6)*. The first migration wave covers 31 applications, among them the
-ERP's reporting components, the pricing engine, store replenishment and several
-customer-facing services *(handbook 12.6)*. The wave runs from April to October 2025, the period of wave 1 of the data centre exit in
-the enterprise architecture cases, which follow its seven important-service applications in
-detail; this case secures all 31 *(assumed)*.
+*(handbook 12.6)*. The first wave moved seven applications; the second migration wave
+covers 31, among them the ERP's reporting components, the pricing engine, store
+replenishment and several customer-facing services *(handbook 12.6)*. The first wave is
+wave 1 of the data centre exit in the enterprise architecture cases, which follow its
+seven important-service applications in detail; this case secures the 31 of the second
+*(assumed)*.
 
 The landing zone already exists: 42 accounts *(handbook 12.6)* in organizational units for
 production, non-production, sandbox, payment-related and shared services, with 21
@@ -50,7 +51,7 @@ applications with legacy dependencies *(handbook 12.6)*.
 | Landing zone | 42 accounts, 21 preventive policies, logs to an archive account *(handbook 12.2)* |
 | Human access | Just-in-time administrative roles; no human access keys *(handbook 12.3)* |
 | Posture | A CNAPP across all accounts; 12 critical rules driven to zero after its first scan *(handbook 12.4)* |
-| Legacy accounts | About 14 critical findings per account in the accounts that predate the landing zone *(handbook 12.6; assumed for February 2025)* |
+| Legacy accounts | About 14 critical findings per account in the accounts that predate the landing zone *(handbook 12.6; assumed for February 2026)* |
 | Workload identity | The order service runs without static secrets, a pattern other services may follow *(handbook 9.6)* |
 | Runtime | Restricted pod security and signed-image admission on the container platform *(handbook 13.6)* |
 | Cryptography | Post-quantum plan approved: procurement clauses now, hybrid key exchange at the edge first *(handbook 15.6)* |
@@ -76,7 +77,7 @@ to, in this wave and the next two?*
 
 In scope: the organizational unit for migrated workloads, its preventive policies,
 detective rules and remediations, the three migration patterns, the exception path and
-the go-live check of the first wave. Out of scope: the migration strategy per
+the go-live check of the second wave. Out of scope: the migration strategy per
 application and the data centre exit plan, which the enterprise architecture cases
 cover, and the post-quantum migration itself.
 
@@ -100,7 +101,7 @@ cover, and the post-quantum migration itself.
 3. State which ISO/IEC 27001:2022 Annex A controls the migration unit provides, and
    what each workload still owns.
 4. Check before the first cut-over that guardrails, patterns and processes are ready.
-5. Report the wave's results and what changes for waves 2 and 3.
+5. Report the wave's results and what changes for waves 3 and 4.
 
 ## 9. Constraints
 
@@ -156,7 +157,7 @@ and new remediating rules now run two weeks in notification mode *(handbook 12.6
 ## Provenance
 
 The figures come from Sections 9.6, 12.2 to 12.6, 13.6 and 15.6 of the *Security
-Architecture Handbook* v1.14.0. The data centre exit is the enterprise architecture
+Architecture Handbook* v1.14.2. The data centre exit is the enterprise architecture
 cases' programme.
 
 ## Related cases in the library

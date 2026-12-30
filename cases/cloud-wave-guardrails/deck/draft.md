@@ -1,11 +1,11 @@
 ---
 title: "Thirty-one applications moved, none exposed"
-subtitle: "Security results of migration wave 1"
+subtitle: "Security results of migration wave 2"
 author: "Security architecture"
 doc_type: "presentation"
 language: "en"
 template: "modern"
-date: "2025-11-21"
+date: "2026-11-21"
 topic: "Cloud migration security"
 variants: [full, condensed]
 ---
@@ -13,10 +13,10 @@ variants: [full, condensed]
 <!-- layout: title -->
 Kicker: Design authority
 # Thirty-one applications moved, none exposed
-Security results of migration wave 1
+Security results of migration wave 2
 
 Note:
-Wave 1 of the data centre exit ended in October [@cloud-assumptions]. We report what the guardrails did, the one outage they caused, and ask to carry the unit and its patterns into waves 2 and 3.
+Wave 2 of the data centre exit ended in October [@cloud-assumptions]. We report what the guardrails did, the one outage they caused, and ask to carry the unit and its patterns into waves 3 and 4.
 
 ---
 
@@ -173,7 +173,7 @@ Rehosted virtual machines are where the unit is weakest: the malware agent comes
 
 <!-- layout: cards -->
 Kicker: What we ask you to approve
-# The same unit and patterns for waves 2 and 3
+# The same unit and patterns for waves 3 and 4
 
 ## Mandatory
 - Every migrated workload in the unit
@@ -190,7 +190,7 @@ Kicker: What we ask you to approve
 Source: [@cloud-assumptions]
 
 Note:
-Changes to the patterns for waves 2 and 3 should be minor; we bring any new pattern to this board before it is used.
+Changes to the patterns for waves 3 and 4 should be minor; we bring any new pattern to this board before it is used.
 
 ---
 
