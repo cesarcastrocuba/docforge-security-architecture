@@ -1,4 +1,4 @@
-summary: "The go-live review of the migration unit and its patterns before the first cut-over of wave 1."
+summary: "The go-live review of the migration unit and its patterns before the first cut-over of wave 2."
 section: "12.6"
 shows:
   - "A Well-Architected checklist with security weighted for a landing zone, generated from a CSV file"

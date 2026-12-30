@@ -1,4 +1,4 @@
-summary: "The eight security principles migrated workloads are designed and reviewed against, with the review question and evidence for each, after the first wave."
+summary: "The eight security principles migrated workloads are designed and reviewed against, with the review question and evidence for each, after the second wave."
 section: "12.6, 9.6, 13.6, 15.6"
 shows:
   - "TOGAF principles generated from a YAML file, grouped by domain"

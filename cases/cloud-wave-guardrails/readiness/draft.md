@@ -1,10 +1,10 @@
 ---
-title: "Readiness Review: The Migration Unit Before Wave 1"
-subtitle: "Go-live review of the guardrails, patterns and processes that secure the first migration wave"
+title: "Readiness Review: The Migration Unit Before Wave 2"
+subtitle: "Go-live review of the guardrails, patterns and processes that secure the second migration wave"
 doc_type: "readiness"
 service: "Migration organizational unit and patterns 1.0"
-review_date: "2025-03-28"
-launch_date: "2025-04-07"
+review_date: "2026-03-28"
+launch_date: "2026-04-07"
 decision: "go-with-conditions"
 reviewers:
   - "Chief security architect"
@@ -13,7 +13,7 @@ reviewers:
   - "Security operations lead"
   - "Data protection officer"
 language: "en"
-date: "2025-03-28"
+date: "2026-03-28"
 data:
   checklist: "data/checklist.csv"
 document_control:
@@ -27,14 +27,14 @@ document_control:
     - "Design authority"
   history:
     - version: "1.0.0"
-      date: "2025-03-28"
+      date: "2026-03-28"
       author: "Chief security architect"
       changes: "Review of the migration unit before the first cut-over"
 ---
 
 # Summary and Decision {#sec-summary_and_decision}
 
-The panel recommends **go with conditions** for the first cut-overs on 7 April 2025. The unit's three new preventive policies deny what they should, the 52 detective rules run against the unit with an owner each, the three pattern templates pass every policy, and the pricing engine's threat model is approved [@cloud-handbook-12-6]. Statuses and results are illustrative [@cloud-assumptions].
+The panel recommends **go with conditions** for the first cut-overs on 7 April 2026. The unit's three new preventive policies deny what they should, the 52 detective rules run against the unit with an owner each, the three pattern templates pass every policy, and the pricing engine's threat model is approved [@cloud-handbook-12-6]. Statuses and results are illustrative [@cloud-assumptions].
 
 The condition is about order, not about the unit. The two applications that hold personal data at scale move in June, and they may not move until their threat models and impact assessments are complete (SE-09) and security operations has the runbook for a compromised workload identity (SE-10). The other open items are medium or low and have owners and dates.
 
@@ -74,11 +74,11 @@ SE-04 is the item the panel discussed longest. The remediating rules have been r
 
 | Step | When | Rollback |
 | :--- | :--- | :--- |
-| First four applications that fit the rehosted pattern | 2025-04-07 | Return to the data centre copy, kept until decommissioning |
-| Replatformed web applications, in weekly groups | From 2025-04-14 | Same |
-| Pricing engine, under its exception | May 2025 | Same; the CISO approves the cut-over |
-| The two personal-data applications | June 2025, when SE-09 and SE-10 are met | Same; the data protection officer can veto |
-| Remaining applications | To October 2025 | Same |
+| First four applications that fit the rehosted pattern | 2026-04-07 | Return to the data centre copy, kept until decommissioning |
+| Replatformed web applications, in weekly groups | From 2026-04-14 | Same |
+| Pricing engine, under its exception | May 2026 | Same; the CISO approves the cut-over |
+| The two personal-data applications | June 2026, when SE-09 and SE-10 are met | Same; the data protection officer can veto |
+| Remaining applications | To October 2026 | Same |
 
 : Launch steps {#tbl-launch}
 
