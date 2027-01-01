@@ -8,6 +8,7 @@ version: "1.0.0"
 status: "Approved"
 owner: "Chief security architect"
 review_date: "2026-10-16"
+print_look: "book"
 language: "en"
 date: "2026-04-17"
 data:

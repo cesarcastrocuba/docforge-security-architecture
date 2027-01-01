@@ -11,6 +11,7 @@ version: "1.1.0"
 status: approved
 owner: "Security architecture"
 review_date: "2026-09-18"
+print_look: "book"
 language: en
 date: "2026-03-20"
 data:

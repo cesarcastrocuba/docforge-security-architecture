@@ -4,6 +4,7 @@ subtitle: "STRIDE per element for the agent that acts for contact-centre staff, 
 doc_type: "threat-model"
 system: "Contact-centre order agent on the AI platform"
 version: "2.0.0"
+print_look: "book"
 language: "en"
 date: "2026-02-27"
 data:
