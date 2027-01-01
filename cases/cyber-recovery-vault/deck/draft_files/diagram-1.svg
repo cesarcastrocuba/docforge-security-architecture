@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736.0 196.0" width="736.0pt" height="196.0pt" role="img">
+<title>Diagram</title>
+<desc>Timeline of the second full exercise. The destructive attack is declared at hour 0. Identity is restored at hour 6, PKI and secrets at hour 9, platforms and data at hour 16. Online ordering takes its first orders at hour 20, and the central systems of the minimum viable company are restored at hour 22.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="20.0" y1="75.0" x2="716.0" y2="75.0" stroke="#475467" stroke-width="1"/>
+<polygon points="716.0,75.0 708.0,79.0 708.0,71.0" fill="#475467"/>
+<line x1="78.0" y1="82.0" x2="78.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="194.0" y1="82.0" x2="194.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="310.0" y1="82.0" x2="310.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="426.0" y1="82.0" x2="426.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="542.0" y1="82.0" x2="542.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="658.0" y1="82.0" x2="658.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<rect x="22.0" y="20.0" width="112.0" height="22.0" fill="#EAF2FB" stroke="#2B6CB0" stroke-width="1"/>
+<text x="78.0" y="34.4" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Respond</text>
+<rect x="138.0" y="20.0" width="576.0" height="22.0" fill="#FDF2E9" stroke="#B54708" stroke-width="1"/>
+<text x="426.0" y="34.4" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Recover</text>
+<rect x="24.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="78.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+0h</text>
+<polygon points="78.0,68.0 85.0,75.0 78.0,82.0 71.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="25.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="78.0" y="128.2" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Attack declared</text>
+<rect x="140.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="194.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+6h</text>
+<rect x="187.0" y="68.0" width="14.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="141.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1"/>
+<text x="194.0" y="128.2" font-size="8.5" text-anchor="middle" fill="#1A202C">Identity restored</text>
+<rect x="256.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="310.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+9h</text>
+<rect x="303.0" y="68.0" width="14.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="257.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1"/>
+<text x="310.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">PKI and secrets</text>
+<text x="310.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">restored</text>
+<rect x="372.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="426.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+16h</text>
+<rect x="419.0" y="68.0" width="14.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="373.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1"/>
+<text x="426.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">Platforms and data</text>
+<text x="426.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">restored</text>
+<rect x="488.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="542.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+20h</text>
+<polygon points="542.0,68.0 549.0,75.0 542.0,82.0 535.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="489.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="542.0" y="128.2" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">First online orders</text>
+<rect x="604.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="658.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">T+22h</text>
+<polygon points="658.0,68.0 665.0,75.0 658.0,82.0 651.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="605.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="658.0" y="122.9" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Central systems</text>
+<text x="658.0" y="133.5" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">restored</text>
+<g class="diagram-legend">
+<rect x="20.0" y="162.0" width="26.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1"/>
+<text x="51.0" y="172.0" font-size="8.0" text-anchor="start" fill="#444444">Response action</text>
+<rect x="133.0" y="162.0" width="26.0" height="14.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="164.0" y="172.0" font-size="8.0" text-anchor="start" fill="#444444">Milestone</text>
+</g>
+</g>
+</svg>
