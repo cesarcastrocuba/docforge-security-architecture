@@ -25,7 +25,7 @@ language: "en"
 
 # Context and Problem Statement {#sec-context}
 
-The first wave of the data centre exit moved seven applications; its second wave moves 31: the ERP's reporting components, the pricing engine, store replenishment and several customer-facing services [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
+The first wave of the data centre exit moved seven applications; its second wave moves 31: test and development systems, internal applications such as the pricing engine, and the first SaaS cut-overs; customer-facing services, store replenishment and the ERP follow in later waves [@cloud-handbook-12-6] [@cloud-assumptions]. The landing zone has 42 accounts and 21 preventive policies, but they were written for new cloud-native development; migrated applications bring legacy dependencies and designs that assumed a private data centre network [@cloud-handbook-12-2] [@cloud-handbook-12-6]. The security architecture practice has eight weeks before the first migration. Two applications hold personal data at scale, and the pricing engine is a crown jewel [@cloud-handbook-12-6].
 
 How should the wave be secured so that every application moves on its date, and none arrives with the exposures that its data centre network used to hide?
 

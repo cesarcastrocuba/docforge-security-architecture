@@ -18,8 +18,7 @@ in `assumptions.yaml`.
 Quillmere Retail Group's cloud strategy moves 75% of its workloads to the cloud
 within three years, up from 35%, together with the exit from its owned data centre
 *(handbook 12.6)*. The first wave moved seven applications; the second migration wave
-covers 31, among them the ERP's reporting components, the pricing engine, store
-replenishment and several customer-facing services *(handbook 12.6)*. The first wave is
+covers 31, among them test and development systems, internal applications such as the pricing engine, and the first SaaS cut-overs; customer-facing services, store replenishment and the ERP follow in later waves *(handbook 12.6)*. The first wave is
 wave 1 of the data centre exit in the enterprise architecture cases, which follow its
 seven important-service applications in detail; this case secures the 31 of the second
 *(assumed)*.
